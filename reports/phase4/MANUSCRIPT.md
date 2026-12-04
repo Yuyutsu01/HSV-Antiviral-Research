@@ -115,11 +115,18 @@ host filters are applied. The two decompositions therefore partition the same
 is a correction of the other.
 
 Two intermediate denominators are worth stating because they are easy to
-conflate. Of the 1,143 retrieved, **943 have at least one target gene
-annotated** — the 1,143 less 168 records carrying no coding sequence at all and
-a further 32 whose annotation covers no target gene — and **848** of those also
-pass coding-sequence quality control. The analysed set is 599 after
-de-duplication and the strain and host filters. Sequence identity alone cannot
+conflate. Of the 1,143 retrieved, **974 yield at least one target-gene
+coding sequence** — the 1,143 less 169 whose annotation yields none, of which
+168 carry that as their terminal fate while one is recorded instead as a
+laboratory strain, because that filter is checked first — and **943 of those
+974 have at least one coding sequence passing quality control**. The effective
+population denominator is therefore 943 genomes rather than the 1,143 a
+length-filtered query returns, and 599 after de-duplication and the strain and
+host filters. An earlier version of this paragraph gave 943 as the annotated
+count and 848 as the number passing quality control; both are wrong. 848 is
+1,143 less the 168 with no coding sequence and the 127 whose terminal fate is a
+quality-control failure, which is not the same quantity, and the two correct
+counts are read directly off `data/interim/cds_qc.tsv`. Sequence identity alone cannot
 establish that two submissions came from different patients, so these are
 retained accessions rather than demonstrably independent isolates. The patient
 level matters more than it sounds — see §3.1.
@@ -552,7 +559,7 @@ Interpretive flags:
 | --- | --- | --- |
 | `reference_artifact` | 10 | Majority allele, no measured resistance |
 | `reclassify_as_polymorphism` | 7 | Catalogued as resistance-associated, above 1%, fold change at or below 2× |
-| `unphenotyped_but_common` | 41 | Above 1% in circulation, never phenotyped |
+| `unphenotyped_but_common` | 41 | Above 1% in circulation, no numeric fold change on record |
 | `consistent_rare` | 60 | Rare, as a resistance determinant should be |
 | `consistent_with_resistance` | 6 | Rare and phenotypically resistant |
 | `circulating_resistance_allele` | 3 | Between 1% and 50%, fold change above 2× — all three fail on inspection |
@@ -561,7 +568,118 @@ Interpretive flags:
 **The seven `reclassify_as_polymorphism` entries are the paper's concrete
 deliverable**, and the 41 `unphenotyped_but_common` entries are its clearest
 call to action: each is carried by more than 1% of circulating virus, so a
-laboratory will meet them and has no phenotype to interpret them with.
+laboratory will meet them and has no phenotype to interpret them with. Both
+sets are named below, cited to the primary studies their phenotype records come
+from rather than to the catalogue that collects them.
+
+The seven proposed for reclassification:
+
+| Substitution | Freq | Tier | Measured phenotype | Numeric source | Other records |
+| --- | --- | --- | --- | --- | --- |
+| HSV-1 UL30 P920S | 0.233 | A | ACV 1.05× (PRA); CDV 0.65× (PRA); FOS 0.73× (PRA) | Bestman-Smith and Boivin 2003 | — |
+| HSV-1 UL30 D672N | 0.203 | C | ACV 0.5× (PRA); GCV 0.3× (PRA); FOS 1.3× (PRA) | Kakiuchi et al. 2017 | resistant call in Sauerbrei et al. 2010 |
+| HSV-1 UL23 V348I | 0.092 | C | ACV 0.3× (yield reduction); FOS 0.8× (yield reduction) | Stránská et al. 2004 | resistant call in Sauerbrei et al. 2013 |
+| HSV-1 UL23 E43A | 0.025 | B | ACV 1.3× (dye uptake) | Labrunie et al. 2019 | polymorphism in Kaspar et al. 2017 |
+| HSV-1 UL23 I326V | 0.017 | B | ACV 1.3× (dye uptake) | Labrunie et al. 2019 | polymorphism in Kaspar et al. 2017 |
+| HSV-2 UL23 G150D | 0.013 | A | ACV 0.7× (PRA); ACV 0.6× (dye uptake); PCV 2× (dye uptake); PCV 0.3× (PRA) | Brunnemann et al. 2018 | polymorphism in Bohn-Wippert et al. 2015 |
+| HSV-2 UL30 T1200A | 0.012 | C | ACV 1× (PRA) | Glasgow et al. 2023 | — |
+
+Two of the seven carry a resistant call in a primary paper, and the
+reclassification rule does not resolve the conflict, because it reads numeric
+fold changes and is blind to qualitative calls. For HSV-1 UL30 D672N one study
+reports the carrying isolate as resistant to aciclovir, foscarnet, brivudine
+and penciclovir, while the study contributing the numeric values measures
+0.5-fold for aciclovir, 1.3-fold for foscarnet and 0.3-fold for ganciclovir,
+and a third lists D672N among natural polymorphisms in isolates it phenotyped
+as aciclovir- and foscarnet-sensitive by plaque reduction. For HSV-1 UL23
+V348I an aciclovir screening assay returns a resistant call against numeric
+values of 0.3-fold and 0.8-fold. In both cases the resistant call is a property
+of a clinical isolate carrying other substitutions as well, which is the
+attribution problem that defines tier C, whereas the numeric values are the
+per-substitution measurements. That reading is consistent but it is an argument
+rather than a measurement, so for these two the reclassification is a proposal
+for re-examination rather than a settled call.
+
+The 41 common substitutions with no numeric fold change on record:
+
+| Substitution | Freq | Primary sources | Qualitative record |
+| --- | --- | --- | --- |
+| HSV-2 UL23 N78D | 0.484 | Pardeiro et al. 2004; Chibo et al. 2004 | polymorphism |
+| HSV-1 UL30 P1124H | 0.438 | Chibo et al. 2004; Sauerbrei et al. 2010; Glasgow et al. 2023 | polymorphism |
+| HSV-1 UL23 C6G | 0.314 | Chibo et al. 2004; Morfin et al. 2000 | polymorphism |
+| HSV-2 UL30 E139K | 0.306 | Chibo et al. 2004 | polymorphism |
+| HSV-1 UL23 L42P | 0.243 | Kudo et al. 1998; Chibo et al. 2004; Sauerbrei et al. 2010 | polymorphism |
+| HSV-2 UL23 L140F | 0.214 | Pardeiro et al. 2004; Chibo et al. 2004 | polymorphism |
+| HSV-2 UL30 E678G | 0.200 | Chibo et al. 2004; Burrel et al. 2010 | resistant call in Chibo et al. 2004 |
+| HSV-1 UL23 G240E | 0.192 | Kudo et al. 1998; Chibo et al. 2004; van et al. 2013; Morfin et al. 2000 | polymorphism |
+| HSV-1 UL23 G251C | 0.184 | Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000 | polymorphism |
+| HSV-1 UL23 P268T | 0.167 | Kudo et al. 1998; Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000 | polymorphism |
+| HSV-1 UL23 V267L | 0.134 | Kudo et al. 1998; Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000 | polymorphism |
+| HSV-1 UL23 D286E | 0.121 | Kudo et al. 1998; Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000 | polymorphism |
+| HSV-2 UL30 T801P | 0.103 | Chibo et al. 2004 | polymorphism |
+| HSV-1 UL30 A1203T | 0.097 | Chibo et al. 2004; Sauerbrei et al. 2010; Glasgow et al. 2023 | polymorphism |
+| HSV-2 UL23 A27T | 0.081 | Pardeiro et al. 2004; Chibo et al. 2004 | polymorphism |
+| HSV-2 UL23 S29A | 0.081 | Pardeiro et al. 2004; Chibo et al. 2004 | polymorphism |
+| HSV-1 UL23 N376H | 0.079 | Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000; Duan et al. 2009 | polymorphism |
+| HSV-1 UL30 P1199Q | 0.073 | Burrel et al. 2010 | polymorphism |
+| HSV-1 UL23 A192V | 0.071 | Chibo et al. 2004; Morfin et al. 2000; Lee et al. 1999 | resistant call in Lee et al. 1999 |
+| HSV-1 UL23 R281Q | 0.063 | Kudo et al. 1998 | polymorphism |
+| HSV-1 UL30 N425T | 0.060 | Burrel et al. 2010 | polymorphism |
+| HSV-1 UL30 A646T | 0.050 | Stránská et al. 2004 | polymorphism |
+| HSV-2 UL30 P37L | 0.047 | Burrel et al. 2010 | polymorphism |
+| HSV-1 UL30 S1123L | 0.047 | Burrel et al. 2010 | polymorphism |
+| HSV-2 UL30 D676G | 0.040 | Burrel et al. 2010 | polymorphism |
+| HSV-1 UL30 A562T | 0.030 | Bohn et al. 2011 | polymorphism |
+| HSV-1 UL30 A1204T | 0.030 | Burrel et al. 2010 | polymorphism |
+| HSV-1 UL30 S1113C | 0.027 | Burrel et al. 2010 | polymorphism |
+| HSV-1 UL30 A1099T | 0.027 | Burrel et al. 2010 | polymorphism |
+| HSV-2 UL23 A215T | 0.025 | Chibo et al. 2004 | polymorphism |
+| HSV-2 UL23 R220K | 0.025 | Chibo et al. 2004 | polymorphism |
+| HSV-1 UL30 E1104D | 0.020 | Burrel et al. 2010 | polymorphism |
+| HSV-2 UL23 R26H | 0.019 | Chibo et al. 2004 | polymorphism |
+| HSV-1 UL30 E70D | 0.017 | Burrel et al. 2010 | polymorphism |
+| HSV-2 UL30 G324E | 0.016 | Burrel et al. 2010 | polymorphism |
+| HSV-1 UL30 R674H | 0.013 | Schmidt et al. 2015 | polymorphism |
+| HSV-1 UL30 P875S | 0.013 | Burrel et al. 2010 | polymorphism |
+| HSV-1 UL23 N376P | 0.013 | Kudo et al. 1998; Burrel et al. 2010 | polymorphism |
+| HSV-2 UL30 G12R | 0.012 | Burrel et al. 2012 | polymorphism |
+| HSV-2 UL30 D708N | 0.012 | Burrel et al. 2012 | polymorphism |
+| HSV-2 UL30 T903M | 0.012 | Burrel et al. 2010 | polymorphism |
+
+None of the 41 has a numeric fold change; each has instead one or more
+qualitative calls, and in 39 of the 41 every call is a polymorphism call. Two
+studies account for most of the records, one supplying records for 21 of the 41
+and the other for 15. The second of those reports its substitutions in a table
+of natural polymorphisms identified among 94 clinical isolates phenotyped by
+plaque reduction with aciclovir and foscarnet cut-offs of 7 and 330 µM
+respectively. The qualitative record is therefore not empty, and for most of
+these 41 it points the same way the frequency does. What is missing is a
+number. The two exceptions are HSV-2 UL30 E678G at 20.0% and HSV-1 UL23 A192V
+at 7.1%, each carrying a resistant call in one study alongside polymorphism
+calls in others, which places them first in the queue rather than outside it.
+
+**Where the tier and the phenotype value come from.** The tier retained for a
+mutation is the strongest across its records, while the fold change of Eq. 1 is
+the maximum across all records irrespective of tier, so the two need not come
+from the same record. Among these seven it happens twice: HSV-1 UL23 E43A and
+I326V are retained at tier B on a laboratory-selected record reporting only a
+qualitative call, while the 1.3-fold value attached to each comes from a
+clinical-isolate record. Equation 1 also ranges over numeric values only, so
+qualitative calls never enter it; across these 48 entries there are 131
+polymorphism calls and 7 resistant calls.
+
+**How far the primary sources were checked.** Every contributing catalogue
+record for these 48 entries was resolved to the paper it is attributed to,
+giving 21 distinct primary studies covering all 48 with none unattributed, and
+all 21 were confirmed against Crossref and PubMed. That is bibliographic
+verification and not the same as reading the measurement out of the paper: only
+4 of the 21 have free full text. Where full text was available the values were
+checked against it — for HSV-1 UL30 P920S the originating study reports
+aciclovir, cidofovir and foscarnet ratios of 1.05, 0.65 and 0.73 against its
+wild-type recombinant by plaque reduction, matching the catalogue exactly, and
+states "the absence of a phenotype of resistance to all tested drugs" for that
+mutant. For the other 17 the recorded value stands unread. The per-record trace
+is released as `data/release/primary_reference_table.tsv`.
 
 ### 3.1 The three apparent circulating resistance alleles
 
@@ -851,16 +969,22 @@ because HSV-2 structural features are inherited from HSV-1 geometry by
 alignment — so the HSV-1 → HSV-2 direction tests a model against features
 derived from its own training virus.
 
-| Direction | Test n | Floor | Structure AP | Lift |
-| --- | --- | --- | --- | --- |
-| HSV-2 → HSV-1 | 89 | 0.685 | **0.904** | **+0.218** |
-| HSV-1 → HSV-2 | 30 | 0.867 | 1.000 | +0.133 |
+| Direction | Train n | Test n | Floor | Structure AP (ridge) | Structure AP (forest) | Full model AP (ridge) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.904** (+0.218) | 0.824 (+0.139) | 0.632 (−0.053) |
+| HSV-1 → HSV-2 | 89 | 30 | 0.867 | 0.996 (+0.129) | 1.000 (+0.133) | 0.916 (+0.049) |
 
 The honest direction holds up: trained on 30 labels from the other virus,
-structure alone transfers at a lift larger than it achieves in
-cross-validation. The full model does not — it collapses to AP 0.632, below the
-floor, which is what overfitting 30 training rows across five feature groups
-looks like.
+structure alone transfers at a lift of +0.218, larger than the +0.185 it
+achieves in cross-validation on the full set. The full model does not — with
+ridge it collapses to 0.632, below the floor of 0.685, which is what
+overfitting 30 training rows across five feature groups looks like.
+
+Both estimators are reported for each direction. An earlier version of this
+table gave ridge for one direction and forest for the other, which is the
+higher of the two in each row: the estimators disagree by more than the
+difference between the directions, so choosing per row that way overstated the
+result.
 
 ### 5.6 External validation: the temporal hold-out
 
@@ -885,20 +1009,20 @@ Average-precision **lift over the test-set prevalence floor**, primary Tier A
 
 | Cut-off | Train → test | Structure | Frequency | Conservation | ESM-2 | Full |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2005 | 41 → 78 | **+0.195** | −0.077 | +0.085 | +0.118 | +0.110 |
-| 2008 | 47 → 72 | **+0.215** | +0.019 | +0.100 | +0.052 | +0.126 |
+| 2005 | 41 → 78 | **+0.195** | −0.077 | +0.085 | +0.118 | +0.149 |
+| 2008 | 47 → 72 | **+0.215** | +0.019 | +0.100 | +0.052 | +0.162 |
 | 2010 | 52 → 67 | **+0.218** | +0.020 | +0.062 | −0.011 | +0.123 |
 | **2012** | **59 → 60** | **+0.229** | +0.030 | +0.042 | +0.050 | +0.090 |
-| 2015 | 70 → 49 | **+0.170** | −0.006 | +0.162 | +0.101 | +0.066 |
+| 2015 | 70 → 49 | **+0.170** | −0.006 | +0.162 | +0.101 | +0.075 |
 
-Secondary set, 235 variants: structure lift **+0.245 to +0.349**, frequency
+Secondary set, 235 variants: structure lift **+0.254 to +0.349**, frequency
 **+0.001 to +0.025**.
 
 **Structure-only is the best model at every cut-off on both sets**, with a lift
 that never falls below +0.170 and no alternative reaching +0.163 at any split.
 Nothing else is stable: conservation ranges from +0.042 to +0.162 across the
-five splits, ESM-2 from −0.011 to +0.118, and the full model from +0.066 to
-+0.126 — all positive, none within reach of structure, and none holding a
+five splits, ESM-2 from −0.011 to +0.118, and the full model from +0.075 to
++0.162 — all positive, none within reach of structure, and none holding a
 consistent rank against each other. Frequency straddles zero throughout.
 
 This is the most persuasive single result in the project. Five independent
@@ -967,7 +1091,7 @@ the conservation distributions were equalised.
 | Leave-one-gene-out | Full | 0.621 | 0.624 | −0.003 |
 | Leave-one-gene-out | Full (forest) | 0.693 | 0.693 | +0.001 |
 
-**The gap is zero across all eight combinations**, range −0.016 to +0.003. The
+**The gap is zero across all eight combinations**, range −0.015 to +0.003. The
 structural signal is not a conservation proxy.
 
 The size matching is what makes that statement possible. Conservation matching
@@ -1266,11 +1390,21 @@ pipeline implements. The HSV phenotype references are a different matter and are
 labelled as such: each was taken from the `ref_doi` field of the frozen
 HerpesDRG snapshot for the specific variant being discussed, not from an
 independent literature search, and its bibliographic details were then resolved
-against Crossref. Citing them here asserts that the catalogue attributes the
-quoted value to that work — which is the claim §3.1 and §3.2 actually make, and
-all they need. It does not assert that the present authors have examined the
-primary measurements. Readers wishing to go behind the catalogue should treat
-the DOI as the starting point, not as a warrant.
+against Crossref and PubMed. Citing them here asserts that the catalogue
+attributes the quoted value to that work, which is the claim §3.1 and §3.2
+actually make.
+
+For the 48 entries §3 names individually — the 7 proposed for reclassification
+and the 41 common with no numeric fold change — this has been taken further.
+Every contributing record was resolved to its primary study, giving 21 distinct
+studies covering all 48 with none unattributed, and all 21 were confirmed to
+exist and to match their recorded title, journal, year and volume. Of those 21,
+4 have free full text and were read; where they were, the recorded values
+matched. The remaining 17 are behind subscriptions and the recorded value
+stands unread, so for those a transcription error inside the catalogue would
+not be caught here. For every phenotype reference outside that set of 48, the
+earlier statement still holds in full: the DOI is the starting point, not a
+warrant.
 
 Agresti A, Coull BA (1998) Approximate is better than "exact" for interval
 estimation of binomial proportions. *The American Statistician* 52:119–126.
@@ -1283,10 +1417,16 @@ doi:10.1016/S0022-2836(05)80360-2
 Berman HM, et al. (2000) The Protein Data Bank. *Nucleic Acids Research*
 28:235–242. doi:10.1093/nar/28.1.235
 
+Bestman-Smith J and Boivin G (2003) Drug resistance patterns of recombinant herpes simplex virus DNA polymerase mutants generated with a set of overlapping cosmids and plasmids. *J Virol* 77(14):7820–9. doi:10.1128/JVI.77.14.7820-7829.2003
+
 Bestman-Smith J, et al. (2001) Highly reliable heterologous system for
 evaluating resistance of clinical herpes simplex virus isolates to nucleoside
 analogues. *Journal of Virology* 75:3105–3110.
 doi:10.1128/JVI.75.7.3105-3110.2001 — *phenotype reference, via HerpesDRG*
+
+Bohn K, et al. (2011) Gene polymorphism of thymidine kinase and DNA polymerase in clinical strains of herpes simplex virus. *Antivir Ther* 16(7):989–97. doi:10.3851/IMP1852
+
+Bohn-Wippert K, et al. (2015) Resistance testing of clinical herpes simplex virus type 2 isolates collected over 4 decades. *Int J Med Microbiol* 305(7):644–51. doi:10.1016/j.ijmm.2015.08.014
 
 Breiman L (2001) Random forests. *Machine Learning* 45:5–32.
 doi:10.1023/A:1010933404324
@@ -1300,13 +1440,15 @@ mutations for antiviral resistance of recombinant herpes simplex virus type 2
 strains. *Antiviral Research* 152:53–57. doi:10.1016/j.antiviral.2018.02.004 —
 *phenotype reference, via HerpesDRG*
 
+Burrel S, et al. (2010) Genotypic characterization of UL23 thymidine kinase and UL30 DNA polymerase of clinical isolates of herpes simplex virus: natural polymorphism and mutations associated with resistance to antivirals. *Antimicrob Agents Chemother* 54(11):4833–42. doi:10.1128/AAC.00669-10
+
 Burrel S, et al. (2012) Impact of novel mutations of herpes simplex virus 1 and
 2 thymidine kinases on acyclovir phosphorylation activity. *Antiviral Research*
 96:386–390. doi:10.1016/j.antiviral.2012.09.016 — *phenotype reference, via
 HerpesDRG*
 
 Charles OJ, et al. (2024) HerpesDRG: a comprehensive resource for human
-herpesvirus antiviral drug resistance genotyping. *BMC Bioinformatics* 25.
+herpesvirus antiviral drug resistance genotyping. *BMC Bioinformatics* 25(1):279.
 doi:10.1186/s12859-024-05885-5
 
 Chibo D, et al. (2004) Molecular analysis of clinical isolates of acyclovir
@@ -1321,6 +1463,10 @@ Davis J, Goadrich M (2006) The relationship between precision–recall and ROC
 curves. *Proceedings of the 23rd International Conference on Machine Learning*
 233–240. doi:10.1145/1143844.1143874
 
+Deorowicz S, Debudaj-Grabysz A, Gudyś A (2016) FAMSA: fast and accurate multiple sequence alignment of huge protein families. *Scientific Reports* 6:33964. doi:10.1038/srep33964
+
+Duan R, et al. (2009) Acyclovir susceptibility and genetic characteristics of sequential herpes simplex virus type 1 corneal isolates from patients with recurrent herpetic keratitis. *J Infect Dis* 200(9):1402–14. doi:10.1086/606028
+
 Efron B (1979) Bootstrap methods: another look at the jackknife. *The Annals of
 Statistics* 7:1–26. doi:10.1214/aos/1176344552
 
@@ -1328,6 +1474,8 @@ Gaudreau A, et al. (1998) Phenotypic and genotypic characterization of
 acyclovir-resistant herpes simplex viruses from immunocompromised patients.
 *Journal of Infectious Diseases* 178:297–303. doi:10.1086/515626 — *phenotype
 reference, via HerpesDRG*
+
+Glasgow HL, et al. (2023) Genotypic testing improves detection of antiviral resistance in human herpes simplex virus. *J Clin Virol* 167:105554. doi:10.1016/j.jcv.2023.105554
 
 Harris CR, et al. (2020) Array programming with NumPy. *Nature* 585:357–362.
 doi:10.1038/s41586-020-2649-2
@@ -1356,9 +1504,19 @@ HerpesDRG*
 Jukes TH, Cantor CR (1969) Evolution of protein molecules. In: *Mammalian
 Protein Metabolism*, 21–132. doi:10.1016/B978-1-4832-3211-9.50009-7
 
+Kakiuchi S, et al. (2017) Association of the Emergence of Acyclovir-Resistant Herpes Simplex Virus Type 1 With Prognosis in Hematopoietic Stem Cell Transplantation Patients. *J Infect Dis* 215(6):865–873. doi:10.1093/infdis/jix042
+
+Kaspar M, et al. (2017) Stepwise characterization of non-synonymous mutations in the HSV-1 thymidine kinase gene by different functional assays. *J Virol Methods* 247:51–57. doi:10.1016/j.jviromet.2017.05.013
+
 Katoh K, Standley DM (2013) MAFFT multiple sequence alignment software version
 7: improvements in performance and usability. *Molecular Biology and Evolution*
 30:772–780. doi:10.1093/molbev/mst010
+
+Kudo E, et al. (1998) Polymorphisms of thymidine kinase gene in herpes simplex virus type 1: analysis of clinical isolates from herpetic keratitis patients and laboratory strains. *J Med Virol* 56(2):151–8. doi:10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7
+
+Labrunie T, et al. (2019) UL23, UL30, and UL5 characterization of HSV1 clinical strains isolated from hematology department patients. *Antiviral Res* 168:114–120. doi:10.1016/j.antiviral.2019.05.012
+
+Lee NY, et al. (1999) Role of genotypic analysis of the thymidine kinase gene of herpes simplex virus for determination of neurovirulence and resistance to acyclovir. *J Clin Microbiol* 37(10):3171–4. doi:10.1128/jcm.37.10.3171-3174.1999
 
 Lin Z, et al. (2023) Evolutionary-scale prediction of atomic-level protein
 structure with a language model. *Science* 379:1123–1130.
@@ -1373,9 +1531,13 @@ zero-shot prediction of the effects of mutations on protein function. *Advances
 in Neural Information Processing Systems* 34. Preprint:
 doi:10.1101/2021.07.09.450648
 
+Morfin F, et al. (2000) Genetic characterization of thymidine kinase from acyclovir-resistant and -susceptible herpes simplex virus type 1 isolated from bone marrow transplant recipients. *J Infect Dis* 182(1):290–3. doi:10.1086/315696
+
 Nei M, Gojobori T (1986) Simple methods for estimating the numbers of synonymous
 and nonsynonymous nucleotide substitutions. *Molecular Biology and Evolution*
 3:418–426. doi:10.1093/oxfordjournals.molbev.a040410
+
+Pardeiro M, et al. (2004) Characterisation of penciclovir resistant acyclovir sensitive herpes simplex virus type 2 isolated from an AIDS patient. *J Med Virol* 73(1):60–4. doi:10.1002/jmv.20061
 
 Pedregosa F, et al. (2011) Scikit-learn: machine learning in Python. *Journal of
 Machine Learning Research* 12:2825–2830.
@@ -1388,10 +1550,16 @@ Saito T, Rehmsmeier M (2015) The precision–recall plot is more informative tha
 the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS
 ONE* 10:e0118432. doi:10.1371/journal.pone.0118432
 
+Sauerbrei A, et al. (2010) Phenotypic and genotypic characterization of acyclovir-resistant clinical isolates of herpes simplex virus. *Antiviral Res* 86(3):246–52. doi:10.1016/j.antiviral.2010.03.002
+
+Sauerbrei A, et al. (2013) Screening of herpes simplex virus type 1 isolates for acyclovir resistance using DiviTum® assay. *J Virol Methods* 188(1-2):70–2. doi:10.1016/j.jviromet.2012.12.001
+
 Schalkwijk HH, et al. (2024) Combination of ganciclovir and trifluridine
 prevents drug-resistance emergence in HSV-1. *Antimicrobial Agents and
 Chemotherapy* 68. doi:10.1128/aac.00110-24 — *phenotype reference, via
 HerpesDRG*
+
+Schmidt S, et al. (2015) Sequence Analysis of Herpes Simplex Virus 1 Thymidine Kinase and DNA Polymerase Genes from over 300 Clinical Isolates from 1973 to 2014 Finds Novel Mutations That May Be Relevant for Development of Antiviral Resistance. *Antimicrob Agents Chemother* 59(8):4938–45. doi:10.1128/AAC.00977-15
 
 Schubert A, et al. (2014) Single nucleotide polymorphisms of thymidine kinase
 and DNA polymerase genes in clinical herpes simplex virus type 1 isolates
@@ -1405,9 +1573,13 @@ doi:10.1016/0022-2836(73)90011-9
 Spearman C (1904) The proof and measurement of association between two things.
 *The American Journal of Psychology* 15:72–101. doi:10.2307/1412159
 
+Stránská R, et al. (2004) Genotypic and phenotypic characterization of acyclovir-resistant herpes simplex viruses isolated from haematopoietic stem cell transplant recipients. *Antivir Ther* 9(4):565–75. doi:10.1177/135965350400900413
+
 Tien MZ, Meyer AG, Sydykova DK, Spielman SJ, Wilke CO (2013) Maximum allowed
 solvent accessibilities of residues in proteins. *PLoS ONE* 8:e80635.
 doi:10.1371/journal.pone.0080635
+
+van Velzen M, et al. (2013) Acyclovir-resistant herpes simplex virus type 1 in intra-ocular fluid samples of herpetic uveitis patients. *J Clin Virol* 57(3):215–21. doi:10.1016/j.jcv.2013.03.014
 
 Varma S, Simon R (2006) Bias in error estimation when using cross-validation for
 model selection. *BMC Bioinformatics* 7:91. doi:10.1186/1471-2105-7-91
