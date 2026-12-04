@@ -398,26 +398,38 @@ def figure3():
     # ---- panel B: the temporal hold-out
     tp = tem["label_sets"]["primary_tier_A"]["cutoffs"]
     cutoffs = sorted(tp, key=int)
-    series = [("structure", "Structure", C["structure"], "o"),
-              ("conservation_only", "Conservation", C["conservation"], "s"),
-              ("esm_only", "ESM-2", C["esm"], "^"),
-              ("full_model", "Full model", C["full"], "D"),
-              ("frequency_only", "Frequency", C["frequency"], "v")]
+    # Each series is a FEATURE GROUP, not a single estimator, and a group may
+    # have been fitted with both a ridge and a forest. The group's performance
+    # at a cut-off is its better estimator there: taking the worse one would
+    # understate the group, and -- the bug this replaces -- applying
+    # best-of-two to one group while taking a single named estimator for
+    # another makes the panel's series mutually incomparable. `structure` was
+    # resolved best-of-two while `full_model` silently used the ridge alone,
+    # so the plotted full model fell below Table 13 at three of five cut-offs.
+    # The rule is now the same for every group, and groups with one estimator
+    # are unaffected.
+    series = [("structure", "Structure", C["structure"], "o",
+               ("structure_only", "structure_only_forest")),
+              ("conservation_only", "Conservation", C["conservation"], "s",
+               ("conservation_only", "conservation_only_forest")),
+              ("esm_only", "ESM-2", C["esm"], "^",
+               ("esm_only", "esm_only_forest")),
+              ("full_model", "Full model", C["full"], "D",
+               ("full_model", "full_model_forest")),
+              ("frequency_only", "Frequency", C["frequency"], "v",
+               ("frequency_only", "frequency_only_forest"))]
     plotted["figure3B"] = {}
-    for key, label, col, mk in series:
+    for key, label, col, mk, candidates in series:
         ys = []
         for co in cutoffs:
             m = tp[co]["models"]
-            if key == "structure":
-                # The pre-declared comparison is the structure feature group,
-                # whose better estimator differs by cut-off; taking the worse
-                # one would understate it and cherry-picking per model would
-                # not be the group's performance.
-                v = max(m["structure_only"]["ap_lift_over_prevalence"],
-                        m["structure_only_forest"]["ap_lift_over_prevalence"])
-            else:
-                v = m[key]["ap_lift_over_prevalence"]
-            ys.append(v)
+            present = [m[c]["ap_lift_over_prevalence"]
+                       for c in candidates if c in m]
+            if not present:
+                raise KeyError(
+                    "no estimator for feature group %r at cut-off %s; "
+                    "looked for %r" % (key, co, candidates))
+            ys.append(max(present))
         lw = 1.8 if key == "structure" else 1.0
         z = 4 if key == "structure" else 2
         axB.plot([int(c) for c in cutoffs], ys, marker=mk, ms=3.6, color=col,
