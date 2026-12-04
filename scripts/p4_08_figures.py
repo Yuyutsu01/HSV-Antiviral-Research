@@ -363,9 +363,12 @@ def figure3():
                  lw=1.0, ls=(0, (2.5, 1.6)), zorder=3)
 
     # Which genes have a ligand-resolved site is the whole point of the panel,
-    # so it is marked on the axis itself rather than left to the caption. A
-    # dagger on the tick keeps it legible where two such genes sit adjacent.
-    nosite = {"HSV1:UL5", "HSV1:UL52"}
+    # so it is marked on the axis itself rather than left to the caption.
+    # UL5 was daggered here until the site flags were checked against
+    # master_variant_table.tsv: all 7 HSV-1 UL5 labels carry
+    # struct_site_resolved = 1, and only UL52's 6 carry 0. Daggering UL5 made
+    # the panel assert the very explanation the data withholds for it.
+    nosite = {"HSV1:UL52"}
     axA.set_xticks(x, [k.replace("HSV1:", "HSV-1\n").replace("HSV2:", "HSV-2\n")
                        + (" †" if k in nosite else "") for k in keys])
     axA.text(0.0, -0.30, "† no ligand-resolved active site",

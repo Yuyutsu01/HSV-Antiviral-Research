@@ -16,9 +16,8 @@ thymidine kinase; DNA polymerase; helicase–primase; aciclovir; pritelivir
 Catalogues of antiviral resistance mutations in herpes simplex virus are
 assembled from case reports and phenotyping studies. They record that a
 substitution was present in a resistant isolate, but not how common that
-substitution is in virus from people who were never treated. Without that
-denominator a natural polymorphism and a resistance determinant are
-indistinguishable.
+substitution is in circulating virus generally. Without that denominator a
+natural polymorphism and a resistance determinant are indistinguishable.
 
 We assembled allele frequencies for every catalogued HSV mutation in thymidine
 kinase (UL23), DNA polymerase (UL30), helicase (UL5) and primase (UL52) from
@@ -53,8 +52,9 @@ that matters is narrower: distance to the bound ligand and solvent accessibility
 reach an average precision of 0.916 against a no-skill floor of 0.731, while
 population frequency reaches 0.723 — **below its own floor**. The structural
 signal is confined to thymidine kinase, where a nucleoside pocket is resolved
-(AP 0.988); it disappears for helicase and primase, where it is not (0.567 and
-0.411). It survives a prospective test: across five temporal hold-outs
+(AP 0.988); it disappears for helicase and primase (0.567 and 0.411), and for
+primase the active site is demonstrably unresolved. It survives a prospective
+test: across five temporal hold-outs
 splitting the literature from 2005 to 2015, structure is the best feature group
 at every cut-off, at a lift of +0.170 to +0.229 against a best-of-the-rest that
 never exceeds +0.163. At the pre-declared 2-fold operating point the best
@@ -98,26 +98,47 @@ accession can be distinguished from an excluded one.
 | --- | --- |
 | Analysed | **599** |
 | Duplicate of an isolate already counted | 187 |
-| No target-gene CDS extracted | 168 |
-| Failed CDS quality control | 127 |
+| No coding sequence extracted | 168 |
+| No target gene, or target gene failed quality control | 127 |
 | Laboratory-adapted strain | 30 |
 | Serial isolate from an already-represented patient | 18 |
 | Non-human host | 14 |
 
-De-duplication operates at three levels: identical sequence across all four
-genes, strain name, and patient. The three remove 281, 5 and 18 records; the
-first is much the largest and is the reason the analysed set is 599 rather
-than the 943 records from which a target gene could be read at all. The
-patient level matters more than it sounds — see §3.1.
+The table assigns each accession the single **terminal** fate it reached in
+pipeline order, which is how `accession_list.tsv` records it: a record that is
+both a laboratory strain and a sequence duplicate is counted once, under
+whichever filter it met first. De-duplication itself operates at three levels —
+identical sequence across all four genes, strain name, and patient — removing
+281, 5 and 18 records **at their own stage**, before the laboratory-strain and
+host filters are applied. The two decompositions therefore partition the same
+544 excluded accessions differently, and both reconcile to 599; neither count
+is a correction of the other.
+
+Two intermediate denominators are worth stating because they are easy to
+conflate. Of the 1,143 retrieved, **943 have at least one target gene
+annotated** — the 1,143 less 168 records carrying no coding sequence at all and
+a further 32 whose annotation covers no target gene — and **848** of those also
+pass coding-sequence quality control. The analysed set is 599 after
+de-duplication and the strain and host filters. Sequence identity alone cannot
+establish that two submissions came from different patients, so these are
+retained accessions rather than demonstrably independent isolates. The patient
+level matters more than it sounds — see §3.1.
 
 Per-gene coverage: HSV-1 239–300 sequences, HSV-2 160–253.
 
 ### 2.3 Evidence tiers
 
-The catalogue holds 700 active entries for the four genes, of which 644 are
-single-residue substitutions; the remaining 56 are 30 nonsense, 24
-indel/frameshift and 2 other variants, which this work does not analyse. Every
-count in this paper is over the 644 unless stated otherwise.
+The catalogue holds 700 active entries, of which 644 are single-residue
+substitutions; the remaining 56 are 30 nonsense, 24 indel/frameshift and 2
+other variants, which this work does not analyse. Every count in this paper is
+over the 644 unless stated otherwise.
+
+Of those 644, **643 fall in the four analysed genes and one does not**: a
+single HSV-1 UL29 entry (P597L, Tier A) that no target-gene alignment covers,
+so its coverage is zero and no frequency can be estimated for it either way. It
+is retained in the released reclassification table for completeness and counted
+below under "not observed", which is where a reader comparing the table against
+these counts will find it; it is never a callable site.
 
 Tier is taken from `strain_generation`, keeping the strongest available per
 mutation. Across the 644 substitutions: **A, engineered** (recombinant BAC or
@@ -259,9 +280,9 @@ amino-acid properties, BLOSUM62 exchangeability, structure, and ESM-2. Each is
 run alone as a baseline and the staged models add them in that order.
 
 **Gene identity is excluded as a feature.** It predicts label prevalence
-directly — UL30 contributes 45 labels at a different base rate from UL52's 6 —
-so including it would let a model recover prevalence instead of biology. Gene
-is a grouping key only.
+directly — UL30 contributes 63 of the 119 labels (45 in HSV-1, 18 in HSV-2) at
+a different base rate from UL52's 6 — so including it would let a model recover
+prevalence instead of biology. Gene is a grouping key only.
 
 **The active site is defined by the ligands present in each structure, not by a
 list of catalytic residues.** A hand-written list would import the published
@@ -456,7 +477,7 @@ Of 644 catalogued substitutions, 128 occur in circulating virus (Figure 1A).
 
 | Band | n | |
 | --- | --- | --- |
-| Not observed | 516 | No population evidence either way |
+| Not observed | 516 | No population evidence either way — 515 callable and unobserved, plus the one UL29 entry with no coverage (§2.3) |
 | Singleton | 45 | One carrier |
 | Rare (<1%) | 21 | |
 | Uncommon (1–10%) | 36 | |
@@ -486,7 +507,7 @@ laboratory will meet them and has no phenotype to interpret them with.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | UL23 R222C | 0.046 | 11 | 3 | 0.73 | 0.0134 | 98× | Ascertainment artefact |
 | UL23 R176Q | 0.017 | 4 | 1 | 1.00 | 0.0 | 200× | Ascertainment artefact |
-| UL23 R41H | 0.051 | 12 | 5 | 0.33 | 0.0381 | 2.3× | Sound frequency, phenotype does not hold up |
+| UL23 R41H | 0.050 | 12 | 5 | 0.33 | 0.0381 | 2.3× | Sound frequency, phenotype does not hold up |
 
 R222C is the entry that would have mattered most: 98-fold resistance at
 an apparent 7.6% frequency would have been a surveillance finding. It is not.
@@ -537,8 +558,11 @@ on. Frequency and phenotype each need their own scrutiny, and
 
 **60 of the 128 observed variants are study-dominated.** Any use of these
 frequencies that ignores that column will overstate about half of them. The 11
-reference artefacts, by contrast, are all non-dominated at study shares around
-0.15 — they are real.
+majority alleles, by contrast — the 10 flagged `reference_artifact` and HSV-2
+UL23 G39E — all carry `study_dominated = 0`, at study shares from 0.13 to 0.47.
+They are real. The upper end of that range sits with the three HSV-2 UL30
+entries and G39E, where HSV-2's narrower submission base concentrates carriers
+without any one submission being able to halve the frequency.
 
 ### 3.2 Frequency and measured resistance are close to disjoint
 
@@ -574,12 +598,16 @@ visible once the denominator exists.
 
 ### 4.1 Thymidine kinase is under weaker constraint than polymerase
 
+All five virus–gene combinations whose estimate passes the reliability rule of
+§2.6:
+
 | Gene | pN/pS | 95% CI | Sd |
 | --- | --- | --- | --- |
 | HSV-1 UL23 | **0.371** | 0.338–0.407 | 620 |
 | HSV-1 UL30 | **0.173** | 0.161–0.185 | 1536 |
 | HSV-1 UL5 | 0.181 | 0.159–0.205 | 955 |
 | HSV-1 UL52 | 0.140 | 0.128–0.154 | 2014 |
+| HSV-2 UL30 | 0.491 | 0.409–0.612 | 275 |
 
 Difference UL23 − UL30: **+0.1980 [+0.1664, +0.2361]**, with UL23 higher in
 **100%** of 1,000 bootstrap resamples. The intervals do not approach each other
@@ -602,25 +630,41 @@ The HSV-2 contrast is withheld: UL23 has only 32 synonymous **differences**
 across 303 synonymous sites, and a pN/pS point estimate of 2.46 with an interval
 spanning 1.74–3.67. That is an artefact of a near-empty denominator rather than
 evidence of diversifying selection. HSV-2 UL5 and UL52 clear the $S_d$ minimum
-but fail the concentration criterion of §2.6, so all three HSV-2 rows in
-Figure 2 are flagged and none of them carries a claim.
+but fail the concentration criterion of §2.6, so those three HSV-2 rows in
+Figure 2 are flagged and none of them carries a claim. The Aim 2 contrast is
+therefore an HSV-1 result and is not claimed for HSV-2.
+
+HSV-2 UL30 is the one HSV-2 estimate that passes both criteria, and it is
+reported above rather than withheld. At 0.491 it is 2.8× the HSV-1 UL30
+estimate of 0.173, with non-overlapping intervals. This was not a pre-declared
+comparison and no mechanism is proposed for it here; it is recorded because the
+estimate is reliable by the stated rule and omitting it would misrepresent what
+the selection analysis returned. Taken with the failure of three of the four
+HSV-2 genes, it suggests the HSV-2 alignments carry a different and more
+concentrated variation structure than the HSV-1 ones, which is a question about
+the HSV-2 submission base rather than about polymerase constraint. It should not
+be read as a cross-type claim about purifying selection.
 
 ### 4.2 The helicase–primase baseline is effectively zero
 
-| Gene | Isolates | Carrying a catalogued substitution |
-| --- | --- | --- |
-| HSV-1 UL5 | 251 | **0** |
-| HSV-1 UL52 | 299 | **0** |
-| HSV-2 UL5 | 247 | 2 (0.8%) |
-| HSV-2 UL52 | 225 | **0** |
+| Gene | Isolates | Catalogued substitutions | Carrying one |
+| --- | --- | --- | --- |
+| HSV-1 UL5 | 251 | 13 | **0** |
+| HSV-1 UL52 | 299 | 7 | **0** |
+| HSV-2 UL5 | 247 | 5 | 2 (0.8%) |
+| HSV-2 UL52 | 225 | **0** | **0**, vacuously |
 
 Pritelivir and amenamevir are new enough that this is a genuine pre-therapeutic
 baseline, and it is the cleanest result in the project: there is essentially no
 pre-existing helicase–primase resistance in circulating HSV. Any future rise is
 measurable against this.
 
-One caveat against over-reading it: the catalogue lists only 8 HSV-1 UL5 and 6
-UL52 positions, so the test has little to find. A permutation test of whether
+The HSV-2 UL52 zero carries no information: the catalogue holds no HSV-2 UL52
+substitution to look for, so that row records an empty query rather than a
+measured absence.
+
+One caveat against over-reading the rest: the catalogue lists only 8 HSV-1 UL5
+and 6 UL52 positions, so the test has little to find. A permutation test of whether
 catalogued positions are more conserved than random ones is non-significant for
 HSV-1 UL5 (p = 0.54) and UL52 (p = 0.37). For HSV-2 UL5 catalogued positions
 come out 2.2× *more* variable than gene-wide — the opposite of constraint — but
@@ -692,11 +736,23 @@ undefined on it — a ranking metric needs both classes present. It is shown
 rather than dropped because omitting it would leave the breakdown summing to
 101 against a 119 used everywhere else.
 
-**The model works where the active site is resolved and fails where it is not.**
-Thymidine kinase, with a well-resolved nucleoside pocket, is essentially solved.
-Polymerase is intermediate. Helicase and primase — the two genes carrying
-`site_resolved = 0` or near it — show no skill, and primase scores *below* its
-prevalence floor and below frequency.
+**The model works where the active site is resolved and fails where it is not —
+but the two failing genes fail for different reasons, and only one of them
+fails for that reason.** Thymidine kinase, with a well-resolved nucleoside
+pocket, is essentially solved. Polymerase is intermediate. Helicase and primase
+both show no skill, and primase scores *below* its prevalence floor and below
+frequency.
+
+The distinction matters because `site_resolved` separates them. All 6 HSV-1
+UL52 labels carry `site_resolved = 0`, so for primase the ligand-distance
+feature genuinely has nothing to measure, and its AP of 0.411 against a 0.50
+floor is what that produces. **All 7 HSV-1 UL5 labels carry
+`site_resolved = 1`.** Helicase has a resolved site, and its AP of 0.567
+against a 0.57 floor therefore cannot be attributed to an unresolved active
+site. With 7 labels in one group the interval on that figure spans most of the
+available range, and the honest reading is that UL5 is uninformative rather
+than that the feature failed there. The unresolved-site explanation is
+established for UL52 alone.
 
 By drug mechanism class the same pattern appears: nucleoside analogues AP 0.916,
 pyrophosphate analogue 0.875, nucleotide analogue 0.927, but
@@ -706,7 +762,9 @@ This is mechanistically coherent rather than a curiosity: the feature is
 distance to a bound ligand, and where no ligand defines the site the feature
 measures nothing. It bounds the claim tightly, and it means the headline AP of
 0.916 should never be quoted as a property of HSV resistance prediction in
-general.
+general. The bound is set by UL52, where the site is demonstrably unresolved;
+for UL5 the claim is weaker, because the site is resolved and the group holds
+seven labels, so that row constrains nothing either way.
 
 ### 5.4 Good ranking, unusable decisions
 
@@ -775,7 +833,7 @@ Secondary set, 235 variants: structure lift **+0.245 to +0.349**, frequency
 **+0.001 to +0.025**.
 
 **Structure-only is the best model at every cut-off on both sets**, with a lift
-that never falls below +0.13 and no alternative reaching +0.163 at any split.
+that never falls below +0.170 and no alternative reaching +0.163 at any split.
 Nothing else is stable: conservation ranges from +0.042 to +0.162 across the
 five splits, ESM-2 from −0.011 to +0.118, and the full model from +0.066 to
 +0.126 — all positive, none within reach of structure, and none holding a
@@ -886,7 +944,7 @@ at |ρ| ≥ 0.5:
 | --- | --- | --- |
 | `freq_count` | `freq_frequency` | +1.000 |
 | `freq_count` | `freq_observed` | +0.998 |
-| `freq_frequency` | `freq_observed` | +0.998 |
+| `freq_frequency` | `freq_observed` | +0.997 |
 | **`cons_site_variability`** | **`freq_frequency`** | **+0.888** |
 | `cons_site_variability` | `freq_count` | +0.888 |
 | `cons_site_variability` | `freq_observed` | +0.886 |
@@ -918,10 +976,12 @@ The useful result of this project is not a model. It is a table.
 
 Aim 1's reclassification table changes what is known about 644 catalogued
 mutations by supplying the one thing the catalogue structurally cannot contain:
-how often each substitution occurs in virus that was never under drug pressure.
-Eleven entries turn out to describe the reference sequence rather than the
-virus. Seven should be reclassified. Forty-one are common enough that a
-laboratory will meet them and has nothing to go on.
+how often each substitution occurs across unselected public genome submissions.
+That is not the same as a treatment-naive baseline, and §8 states why no such
+baseline can be built from this metadata. Eleven entries turn out to describe
+the reference sequence rather than the virus. Seven should be reclassified.
+Forty-one are common enough that a laboratory will meet them and has nothing to
+go on.
 
 Aim 4 is worth reporting mainly for what it rules out. Population frequency does
 not predict phenotype — it scores below its own no-skill floor — and that is not
@@ -934,8 +994,9 @@ What does predict phenotype is structural context, and only where the structure
 resolves a site. That is a narrower claim than "machine learning predicts HSV
 resistance", and it comes with a built-in test for where it applies: if no
 ligand defines the active site, the feature measures nothing and the model
-should not be used. Helicase and primase are exactly that case, and they are
-also the genes where new drugs are arriving.
+should not be used. Primase is exactly that case, and helicase and primase are
+together the genes where new drugs are arriving — so the feature that carries
+the result is the one least able to speak to the targets that matter next.
 
 Four methodological results here generalise beyond HSV, and may outlast the
 biological ones. A grouped cross-validation scheme can manufacture negative
@@ -966,7 +1027,35 @@ Between-study assay variation is unmodelled; a per-study random effect is the
 honest treatment and is not implemented.
 
 **UL52 has no resolved active site** and its distance feature is not comparable
-to the other genes'. The breakdown in §5.3 shows the consequence directly.
+to the other genes'. The breakdown in §5.3 shows the consequence directly. UL5
+does have a resolved site, so its equally poor average precision is not
+explained by the site flag and is most likely a seven-label group reporting
+noise; the unresolved-site bound rests on UL52 alone.
+
+**Six of the 119 primary labels carry no resolved-site flag at all** — two each
+in HSV-1 UL23, HSV-1 UL30 and HSV-2 UL23 — where the structural annotation
+returned neither 0 nor 1. They are a twentieth of the primary set and are not
+excluded from the structure-only models reported in §5.
+
+**Treatment exposure cannot be stratified, and was pre-declared.** The protocol
+asked for frequencies stratified by a treatment-naive proxy. **None of the
+1,143 retrieved records carries antiviral treatment history**: GenBank source
+features populate strain for 738 records and host for 978, and treatment for
+none. The stratification is therefore not performed and is not claimed. These
+frequencies describe unselected public submissions, not a treatment-naive
+population. What partly substitutes is the Phase 0 decision to exclude targeted
+single-gene amplicons from the denominator, since those submissions are the
+ones enriched for treatment failure.
+
+**Geographic and clinical-source composition is not characterised.** The 599
+retained accessions are not a geographic sample of circulating HSV, and the
+`country` column of the released accession list is empty for every record, so
+no geographic breakdown accompanies these frequencies. Study identifiers are
+resolved for 468 of the 599 and show marked concentration — two HSV-2 studies
+contribute 199 of the 290 HSV-2 accessions — which is the composition the
+per-submission diagnostics of §2.5 are there to expose variant by variant. A
+frequency here is a frequency among retained public accessions with coverage at
+that site, and nothing stronger.
 
 **HSV-2 structural features are inherited from HSV-1** by alignment. Reasonable
 at 70–80% identity, but an assumption, and it makes the HSV-1 → HSV-2 transfer
@@ -1037,7 +1126,7 @@ is 5% frequency. The shaded region is common (>5%) and resistant above 5×, and
 it contains no substitution. Labelled points are those discussed in §3.1 and
 §3.2.
 
-![Per-gene pN/pS with bootstrap intervals, UL23 above UL30 in both viruses](figures/figure2_selection.png)
+![Per-gene pN/pS with bootstrap intervals, HSV-1 UL23 well above HSV-1 UL30 with non-overlapping intervals](figures/figure2_selection.png)
 
 *[Figure 2 as vector PDF](figures/figure2_selection.pdf)*
 
@@ -1057,8 +1146,10 @@ because that contrast needs both genes and UL23 fails.
 **Figure 3. The structural signal, and its boundaries.** (**A**) Average
 precision by virus and gene for the structure-only model and the frequency
 baseline, each against that gene's positive-class prevalence, which is the
-no-skill floor. Daggers mark the genes with no ligand-resolved active site,
-where the distance feature has nothing to measure. (**B**) Average-precision
+no-skill floor. The dagger marks UL52, the one gene with no ligand-resolved
+active site, where the distance feature has nothing to measure; UL5 scores just
+as poorly but does have a resolved site, so its row is not explained by the
+flag. (**B**) Average-precision
 lift over the test-set floor for each feature group across the five temporal
 hold-outs, training on substitutions first characterised before the cut-off year
 and testing on those characterised after. Structure is the best feature group at
