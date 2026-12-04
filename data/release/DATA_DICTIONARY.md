@@ -31,7 +31,7 @@ dropped by a filter.
 | `genes_analysed` | text | Semicolon-separated gene names |
 | `study_key` | text | Submission grouping used for leave-one-study-out; empty where unrecoverable |
 | `pubmed` | text | PubMed ID where the record carries one |
-| `collection_year`, `country`, `host` | text | As annotated in GenBank, not normalised |
+| `collection_year`, `country`, `host` | text | As annotated in GenBank, not normalised. `country` is taken from the source qualifier `/geo_loc_name` (formerly `/country`) and keeps GenBank's sub-national detail, e.g. `USA: Miami, FL`; empty where the record annotates no origin (182 of the 599 analysed) |
 | `is_lab_strain` | 0/1 | Laboratory-strain heuristic |
 | `strain` | text | Strain or isolate name as annotated |
 | `query_term`, `query_date` | text | The frozen query and when it ran |

@@ -130,7 +130,12 @@ def build_accession_list():
             "study_key": m.get("study_key", ""),
             "pubmed": m.get("pubmed", ""),
             "collection_year": m.get("collection_year", ""),
-            "country": m.get("country", ""),
+            # GenBank renamed the source qualifier /country to /geo_loc_name,
+            # and every record in the frozen query uses the new spelling: the
+            # interim table has country empty for all 1,143 and geo_loc_name
+            # populated for 709. Reading only "country" exported an empty
+            # column and lost the geographic breakdown entirely.
+            "country": m.get("country") or m.get("geo_loc_name", ""),
             "host": m.get("host", ""),
             "is_lab_strain": m.get("is_lab_strain", ""),
             "strain": m.get("strain", ""),
