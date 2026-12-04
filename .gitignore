@@ -24,3 +24,6 @@ reports/*.log
 # files stay on disk; nothing here is a result of this repository's pipeline
 # until it has been reproduced by it.
 data/extension/
+
+# Word lock files, created while the source .docx is open in Word.
+~$*
