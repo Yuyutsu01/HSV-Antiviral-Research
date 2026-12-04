@@ -281,14 +281,21 @@ adds five single-isolate variants, moves 21 in count or coverage with a largest
 frequency shift of 0.0137, and changes no catalogued entry. See
 `reports/phase4/msa_sensitivity.json`.
 
-**What that check does not cover.** It compares variant calls. The pN/pS
-analysis of Aim 2 also runs on pairwise alignment, against the population
-consensus assembled from it (`p2_02_selection.py`), and has not been re-derived
-under the multiple alignment. An earlier version of this section called a
-codon-aware MSA "a real dependency, not an optional refinement" for that
-analysis; what in fact happened is that Phase 2 was built on the same pairwise
-path, so the sensitivity of the selection estimates to the alignment scheme
-remains untested.
+**The selection analysis was checked separately.** Phase 2 was built on the
+same pairwise path, and an earlier version of this section called a codon-aware
+MSA "a real dependency, not an optional refinement" for it without that ever
+being acted on. It has now been acted on. The selection estimates were tested against the same alternative
+alignment, by re-deriving pN/pS with the codon mapping taken from the multiple
+alignment (`p2_04_selection_msa_check.py`, which imports its arithmetic from
+the selection script so that only the alignment differs, and whose pairwise
+control reproduces all eight committed per-gene values exactly). Every gene
+reported as an estimate is unchanged: the four HSV-1 genes move by exactly
+zero, HSV-2 UL30 by −0.0014, and the Aim 2 contrast is identical at **+0.1980
+[+0.1664, +0.2361], 100% support**. The multiple-alignment estimate falls
+inside the pairwise bootstrap interval for all eight virus–gene sets and no
+reliability status changes. The one material movement, HSV-2 UL23 from 2.4561
+to 2.0971, is in the gene that fails the reliability rule on both counts and
+carries no claim either way. See `reports/phase2/selection_msa_check.json`.
 
 ---
 

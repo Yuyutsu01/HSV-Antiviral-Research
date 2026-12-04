@@ -588,7 +588,9 @@ def main():
         cited = set()
         for m in re.finditer(
                 r"([A-Z][A-Za-z'\-]+)(?: et al\.| and [A-Z][A-Za-z'\-]+)?"
-                r" \(?(\d{4})\)?(?=[);,.:] |\) )", flat_body):
+                # The lookahead also accepts a citation that ends a markdown
+                # table cell (" | "), which the earlier form silently missed.
+                r" \(?(\d{4})\)?(?=[);,.:] |\) | \||$)", flat_body):
             if 1900 <= int(m.group(2)) <= 2026:
                 cited.add((m.group(1), m.group(2)))
         # "Katoh and Standley 2013" also matches on the second surname, which

@@ -58,7 +58,7 @@ a model.
 python scripts/run_all.py
 ```
 
-25 analysis stages in order, from a clean checkout, under a fixed seed. Stages
+26 analysis stages in order, from a clean checkout, under a fixed seed. Stages
 that need the network or a GPU are skipped when their outputs are already
 present, so everything downstream of them reproduces offline on CPU. Add
 `--force` to re-run them, `--list` to see the stages, `--dry-run` to see what
@@ -102,6 +102,20 @@ The aligner is pinned to a UPGMA guide tree on a single thread. This matters:
 *different* alignment, so an unpinned re-run would not reproduce the numbers
 above.
 
+The pN/pS estimates depend on the alignment in a different way — a variant call
+reports an amino-acid change at a reference position, while pN/pS compares whole
+codons, so a displaced gap can turn a synonymous difference into a
+nonsynonymous one — and are therefore checked separately by
+`p2_04_selection_msa_check.py`. It re-derives pN/pS with the mapping taken from
+the codon-aware alignment, importing its arithmetic from `p2_02_selection.py`
+so that only the alignment differs; run with the pairwise mapping as a control
+it reproduces all eight committed per-gene values exactly. Every gene reported
+as an estimate is unchanged: the four HSV-1 genes move by exactly zero, HSV-2
+UL30 by −0.0014, and the Aim 2 contrast is identical at **+0.1980 [+0.1664,
++0.2361], 100% support**. The only material movement is HSV-2 UL23, 2.4561 to
+2.0971, in the gene that fails the reliability rule on both counts and carries
+no claim either way.
+
 ## Layout
 
 | Path | What it holds |
@@ -126,8 +140,9 @@ above.
 | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates and the 41 common unphenotyped substitutions — drug, value, assay, strain generation, record-level tier, and the DOI of the primary study |
 | `data/release/DATA_DICTIONARY.md` | Column definitions for every released table, with enumerated values and their counts |
 
-Four checks in `reports/phase4/` are worth knowing about separately:
-`msa_sensitivity.json` (the alignment comparison above), `requery_check.json`
+The alignment comparisons live in `reports/phase4/msa_sensitivity.json`
+(variant calls) and `reports/phase2/selection_msa_check.json` (pN/pS). Three
+further checks are worth knowing about separately: `requery_check.json`
 (the frozen queries re-run after the freeze, with the counts beside the frozen
 ones), `primary_refs.json` (the primary-reference audit summarised), and
 `figures/figure_data.json` (every plotted value for all three figures).

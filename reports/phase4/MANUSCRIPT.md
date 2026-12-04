@@ -241,9 +241,18 @@ to a UPGMA guide tree on a single thread, because `pyfamsa` defaults to all
 available cores and a multi-threaded run returns a different alignment. The
 comparison is released as `reports/phase4/msa_sensitivity.json`.
 
-The residual limitation is that this covers variant calls. The pN/pS analysis
-of §4 also runs on the pairwise path and has not been re-derived under the
-multiple alignment.
+The selection estimates were tested against the same alternative
+alignment, by re-deriving pN/pS with the codon mapping taken from the multiple
+alignment (`p2_04_selection_msa_check.py`, which imports its arithmetic from
+the selection script so that only the alignment differs, and whose pairwise
+control reproduces all eight committed per-gene values exactly). Every gene
+reported as an estimate is unchanged: the four HSV-1 genes move by exactly
+zero, HSV-2 UL30 by −0.0014, and the Aim 2 contrast is identical at **+0.1980
+[+0.1664, +0.2361], 100% support**. The multiple-alignment estimate falls
+inside the pairwise bootstrap interval for all eight virus–gene sets and no
+reliability status changes. The one material movement, HSV-2 UL23 from 2.4561
+to 2.0971, is in the gene that fails the reliability rule on both counts and
+carries no claim either way. See `reports/phase2/selection_msa_check.json`.
 
 ### 2.5 Frequencies and ascertainment
 
@@ -1410,10 +1419,6 @@ Agresti A, Coull BA (1998) Approximate is better than "exact" for interval
 estimation of binomial proportions. *The American Statistician* 52:119–126.
 doi:10.1080/00031305.1998.10480550
 
-Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ (1990) Basic local alignment
-search tool. *Journal of Molecular Biology* 215:403–410.
-doi:10.1016/S0022-2836(05)80360-2
-
 Berman HM, et al. (2000) The Protein Data Bank. *Nucleic Acids Research*
 28:235–242. doi:10.1093/nar/28.1.235
 
@@ -1507,10 +1512,6 @@ Protein Metabolism*, 21–132. doi:10.1016/B978-1-4832-3211-9.50009-7
 Kakiuchi S, et al. (2017) Association of the Emergence of Acyclovir-Resistant Herpes Simplex Virus Type 1 With Prognosis in Hematopoietic Stem Cell Transplantation Patients. *J Infect Dis* 215(6):865–873. doi:10.1093/infdis/jix042
 
 Kaspar M, et al. (2017) Stepwise characterization of non-synonymous mutations in the HSV-1 thymidine kinase gene by different functional assays. *J Virol Methods* 247:51–57. doi:10.1016/j.jviromet.2017.05.013
-
-Katoh K, Standley DM (2013) MAFFT multiple sequence alignment software version
-7: improvements in performance and usability. *Molecular Biology and Evolution*
-30:772–780. doi:10.1093/molbev/mst010
 
 Kudo E, et al. (1998) Polymorphisms of thymidine kinase gene in herpes simplex virus type 1: analysis of clinical isolates from herpetic keratitis patients and laboratory strains. *J Med Virol* 56(2):151–8. doi:10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7
 

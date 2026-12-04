@@ -362,6 +362,34 @@ primary because they are what the pre-declared pipeline specifies; the
 comparison is released as `reports/phase4/msa_sensitivity.json`, produced by
 `scripts/p1_05_msa_check.py`.
 
+**The selection estimates were tested separately, because they depend on the
+alignment in a different way.** A variant call reports an amino-acid change at
+a reference position; pN/pS compares whole codons, and it is the protein
+alignment that decides which isolate codon sits at which reference position, so
+a displaced gap can turn a synonymous difference into a nonsynonymous one. The
+agreement above therefore does not carry over on its own. `p2_04_selection_msa_check.py`
+re-derives pN/pS with the mapping taken from the codon-aware alignment instead,
+importing every piece of the arithmetic from the selection script so that only
+the alignment differs; as a control, the same code run with the pairwise
+mapping reproduces all eight committed per-gene values exactly.
+
+**All five genes reported as estimates are unchanged.** The four HSV-1 genes
+move by **exactly zero** and HSV-2 UL30 by **−0.0014** (0.4907 to 0.4893). The
+Aim 2 contrast is identical to four decimal places under both schemes:
+**+0.1980, 95% CI +0.1664 to +0.2361, 100% of resamples**. Across all eight
+virus–gene sets the multiple-alignment estimate falls inside the pairwise
+bootstrap interval, and no gene changes its reliability status.
+
+The one material movement is in a gene that carries no claim. HSV-2 UL23 falls
+from 2.4561 to **2.0971**, a shift of −0.3590, which is both the largest effect
+anywhere and confined to the gene that fails the reliability rule twice over
+(32 pooled synonymous differences against a floor of 50, and a top-five-site
+share of 0.79 against a ceiling of 0.60). Under the multiple alignment it
+remains unreliable on both counts, so it is reported as flagged in either case.
+That the only sensitivity to the alignment appears exactly where the data are
+thinnest is what the reliability rule is for. The comparison is released as
+`reports/phase2/selection_msa_check.json`.
+
 ### 2.5 Frequency estimation and diagnostics for ascertainment
 
 A variant's frequency is its carrier count over the number of isolates with
@@ -1537,7 +1565,10 @@ no catalogued entry, with a largest frequency shift of 0.0137 confined almost
 entirely to one indel-prone stretch of HSV-2 UL52. The limitation is therefore
 bounded by measurement rather than argued, but it is not eliminated — a
 population with more indel diversity than HSV would not be expected to behave
-this well.
+this well. The selection estimates were tested against the same alternative
+alignment and are likewise unchanged for every gene the paper reports, with the
+only material movement in HSV-2 UL23, which carries no claim under either
+scheme.
 
 **Catalogue fidelity, and how far the primary sources were checked.** The
 internal consistency check verifies that the catalogue agrees with the
@@ -1650,10 +1681,11 @@ Table 19: Released artefacts
 | Feature correlation matrix | `data/processed/feature_correlation_matrix.tsv` | All pairwise rank correlations across the 17 model features |
 | Pre-declaration and compliance audit | `reports/phase4/PRE_DECLARATION.md` | The analysis plan as fixed before data acquisition, audited item by item, with deviations and the pre-declared items not done |
 | Alignment sensitivity | `reports/phase4/msa_sensitivity.json` | The codon-aware multiple alignment compared against the pairwise calls, variant by variant |
+| Selection alignment sensitivity | `reports/phase2/selection_msa_check.json` | pN/pS re-derived under the codon-aware alignment, per gene and for the Aim 2 contrast, with the pairwise control that reproduces the committed values |
 | Re-query check | `reports/phase4/requery_check.json` | The frozen queries re-run after the freeze, with the counts beside the frozen ones and what relaxing the length bound would admit |
 | Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates and the 41 common unphenotyped substitutions, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
 | Figure source values | `reports/phase4/figures/figure_data.json` | Every plotted value for all three figures, so each panel can be checked against its source |
-| Pipeline | `scripts/` | 27 files: 25 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver and one unit test |
+| Pipeline | `scripts/` | 28 files: 26 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver and one unit test |
 
 Analyses were carried out in Python 3.11 with NumPy 2.4, SciPy 1.17,
 scikit-learn 1.9 and Matplotlib 3.11, with Biopython 1.88 [7] for sequence

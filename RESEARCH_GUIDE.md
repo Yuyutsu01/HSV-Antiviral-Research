@@ -192,10 +192,18 @@ no frequency band, interpretive flag or result in the paper depends on the
 choice. The aligner is pinned to a single thread, because `pyfamsa` defaults to
 all cores and a multi-threaded run returns a different alignment.
 
-**What the check does not cover.** It compares variant calls. The pN/pS
-analysis of §5.2 also runs on pairwise alignment and has not been re-derived
-under the multiple alignment, so the sensitivity of the selection estimates to
-the alignment scheme is untested.
+**The selection estimates were tested too.** The selection estimates were tested against the same alternative
+alignment, by re-deriving pN/pS with the codon mapping taken from the multiple
+alignment (`p2_04_selection_msa_check.py`, which imports its arithmetic from
+the selection script so that only the alignment differs, and whose pairwise
+control reproduces all eight committed per-gene values exactly). Every gene
+reported as an estimate is unchanged: the four HSV-1 genes move by exactly
+zero, HSV-2 UL30 by −0.0014, and the Aim 2 contrast is identical at **+0.1980
+[+0.1664, +0.2361], 100% support**. The multiple-alignment estimate falls
+inside the pairwise bootstrap interval for all eight virus–gene sets and no
+reliability status changes. The one material movement, HSV-2 UL23 from 2.4561
+to 2.0971, is in the gene that fails the reliability rule on both counts and
+carries no claim either way. See `reports/phase2/selection_msa_check.json`.
 
 ### 5.2 pN/pS against the population consensus, not the reference
 
@@ -345,7 +353,7 @@ of **+0.185**, not a 0.916-sized achievement.
 
 ## 6. How the experiment runs
 
-The whole study is 21 scripted stages, driven by a single runner:
+The whole study is 26 scripted stages, driven by a single runner:
 
 ```bash
 python scripts/run_all.py
@@ -901,7 +909,7 @@ Expect roughly 100 minutes for the three slow modelling stages.
 | `data/processed/feature_correlation_matrix.tsv` | Published in full |
 | `reports/phase4/figures/` | The three manuscript figures, plus every plotted value as JSON |
 | `reports/phase0/` … `phase4/` | Per-phase reports, including bugs found and fixed |
-| `scripts/` | The 21 pipeline stages and the verifier |
+| `scripts/` | The 26 pipeline stages and the verifier |
 
 ---
 
