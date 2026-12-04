@@ -260,16 +260,35 @@ treatment history is unknown.
 
 ### Reference-anchored pairwise alignment, not a multiple alignment
 
-No MAFFT, MUSCLE or BLAST on the analysis machine. Each isolate protein is
-aligned pairwise to the reference with BLOSUM62, affine gaps, and free terminal
-gaps so partial CDS are not penalised. Within a species the sequences are
-98–99% identical, so this recovers the same columns an MSA would while mapping
-every residue directly onto a reference coordinate — which is the property that
+Each isolate protein is aligned pairwise to the reference with BLOSUM62, affine
+gaps, and free terminal gaps so partial CDS are not penalised. Within a species
+the sequences are closely related — median identity to the per-gene consensus
+runs from 99.5% to 99.9%, and the least similar full-length isolate in any gene
+is still 97.3% — so this recovers the same columns an MSA would while mapping
+every residue directly onto a reference coordinate, which is the property that
 matters here, because the labels are indexed against that same reference.
 
-**Phase 2 still needs a genuine codon-aware multiple alignment** for the dN/dS
-selection analysis in Aim 2. That is a real dependency, not an optional
-refinement.
+This is a design choice, not a constraint. An earlier version of this section
+said no MAFFT, MUSCLE or BLAST was available on the analysis machine; that was
+wrong, and it has been removed rather than quietly softened. A progressive
+multiple aligner installs as a Python extension (`pyfamsa`) and needs no
+external binary.
+
+**The choice is tested rather than argued.** `p1_05_msa_check.py` builds a
+codon-aware multiple alignment over the same data and compares the two schemes
+variant by variant: the MSA recovers all 747 pairwise variants, loses none,
+adds five single-isolate variants, moves 21 in count or coverage with a largest
+frequency shift of 0.0137, and changes no catalogued entry. See
+`reports/phase4/msa_sensitivity.json`.
+
+**What that check does not cover.** It compares variant calls. The pN/pS
+analysis of Aim 2 also runs on pairwise alignment, against the population
+consensus assembled from it (`p2_02_selection.py`), and has not been re-derived
+under the multiple alignment. An earlier version of this section called a
+codon-aware MSA "a real dependency, not an optional refinement" for that
+analysis; what in fact happened is that Phase 2 was built on the same pairwise
+path, so the sensitivity of the selection estimates to the alignment scheme
+remains untested.
 
 ---
 

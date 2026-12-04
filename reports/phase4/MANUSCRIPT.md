@@ -198,16 +198,45 @@ answer. It has a cost, declared here because it matters in §3.1: the maximum
 may come from a drug whose activation does not involve the mutated gene, in
 which case it is a measurement of assay noise rather than of resistance.
 
-### 2.4 Alignment, and a constraint worth declaring
+### 2.4 Alignment, and a sensitivity analysis of the alignment choice
 
-No multiple-sequence-alignment tool was available: neither MAFFT (Katoh and
-Standley 2013) nor BLAST (Altschul et al. 1990) could be installed in the
-environment this was developed in. Alignment is therefore reference-anchored
-and pairwise (Biopython `PairwiseAligner`, Cock et al. 2009), scored with
-BLOSUM62 (Henikoff and Henikoff 1992) and free terminal gaps. For coding sequences of 70–80% identity to a known reference
-this is adequate, and it makes every position directly comparable to reference
-coordinates without a column-mapping step. It is nonetheless a limitation, and
-indels are handled less well than a codon-aware MSA would handle them.
+Target coding sequences are identified from GenBank annotation rather than by
+similarity search, so no sequence is assigned to a gene by homology alone.
+Variant calls are then made against reference-anchored pairwise alignment
+(Biopython `PairwiseAligner`, Cock et al. 2009), scored with BLOSUM62 (Henikoff
+and Henikoff 1992) and free terminal gaps, which keeps every residue directly
+comparable to reference coordinates without a column-mapping step and stops
+partial coding sequences being penalised for starting late or ending early.
+Within a species the isolates are closely related: median identity to the
+per-gene consensus runs from 99.5% to 99.9%, and the least similar full-length
+isolate in any gene is 97.3%.
+
+An earlier version of this section stated that no multiple-sequence-alignment
+tool was available and that neither MAFFT nor BLAST could be installed. That
+was false. FAMSA (Deorowicz et al. 2016) installs as a Python extension through
+`pyfamsa` and needs no external binary, so the claim is replaced here by a
+measurement.
+
+**The two schemes agree.** A codon-aware multiple alignment was built over the
+same data in the standard pal2nal construction — each coding sequence
+translated, the reference and all isolate proteins aligned in one pass with
+FAMSA, and the codon alignment induced by expanding each aligned residue back
+to its own codon — and compared against the pairwise calls variant by variant.
+The multiple alignment recovers all 747 variants the pairwise path finds, loses
+none, and adds five, each seen in a single isolate. Of the 747 shared variants
+21 differ in count or coverage, the largest frequency shift anywhere is 0.0137
+(HSV-2 UL23 T270P, 5/143 to 3/141), and 12 of the 21 lie in one indel-prone
+stretch of HSV-2 UL52 between positions 574 and 600. The induced codon mapping
+returned no inconsistencies across all eight virus–gene sets. **No moved or
+added variant is catalogued**, so no frequency band, no interpretive flag and
+no result in this work depends on the alignment scheme. The aligner is pinned
+to a UPGMA guide tree on a single thread, because `pyfamsa` defaults to all
+available cores and a multi-threaded run returns a different alignment. The
+comparison is released as `reports/phase4/msa_sensitivity.json`.
+
+The residual limitation is that this covers variant calls. The pN/pS analysis
+of §4 also runs on the pairwise path and has not been re-derived under the
+multiple alignment.
 
 ### 2.5 Frequencies and ascertainment
 
@@ -1107,7 +1136,8 @@ column, which is why the defect survived to the release stage, and that is
 itself the point: a field nothing consumes is a field nothing tests.
 
 **HSV-2 structural features are inherited from HSV-1** by alignment. Reasonable
-at 70–80% identity, but an assumption, and it makes the HSV-1 → HSV-2 transfer
+at the measured 74–91% identity between the HSV-1 and HSV-2 references, but an
+assumption, and it makes the HSV-1 → HSV-2 transfer
 direction weaker evidence than it appears.
 
 **Pairwise rather than codon-aware multiple alignment**, for want of an MSA

@@ -1522,7 +1522,10 @@ why the defect survived to the release stage — and that is itself the point, s
 a field nothing consumes is a field nothing tests.
 
 **Inherited geometry.** HSV-2 structural features are inherited from HSV-1 by
-alignment. This is reasonable at 70–80% identity, but it is an assumption, and it
+alignment. This is reasonable at the identity the two references actually show
+over these genes — 74% for UL23, 83% for UL52, 89% for UL5 and 91% for UL30 —
+but it is an assumption, and it is weakest in UL23, where the inheritance has
+furthest to travel. It
 makes the HSV-1 → HSV-2 transfer direction weaker evidence than it appears, which
 is why Section 3.7.1 nominates the opposite direction as the honest one.
 

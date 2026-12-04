@@ -164,15 +164,38 @@ alternative, and the reason for rejecting it matters as much as the choice.
 **What we did.** Reference-anchored pairwise alignment with Biopython's
 `PairwiseAligner` (BLOSUM62, free terminal gaps).
 
-**Why.** No MSA tool (MAFFT, MUSCLE, Clustal) was available in the environment.
-For coding sequences at 70–80% identity to a known reference, pairwise
-alignment is adequate, and it has one real advantage: every position maps
-directly onto reference coordinates with no column-mapping step, so a catalogue
-entry naming "position 222" needs no translation.
+**Why.** Two reasons, and neither is tool availability. First, every position
+maps directly onto reference coordinates with no column-mapping step, so a
+catalogue entry naming "position 222" needs no translation — and since the
+labels are indexed against that same reference, this is the property the whole
+analysis rests on. Second, free terminal gaps stop the many partial coding
+sequences from being penalised for starting late or ending early. Within a
+species the isolates are nearly identical to begin with: median identity to the
+per-gene consensus runs 99.5% to 99.9%, and the least similar full-length
+isolate in any gene is 97.3%.
 
-**The cost, stated plainly.** Indels are handled less well than a codon-aware
-MSA would handle them. This is a genuine limitation and is declared as one
-rather than hidden.
+An earlier version of this section said no MSA tool was available in the
+environment. That was false and has been removed. FAMSA installs as a Python
+extension through `pyfamsa` and needs no external binary, which is how the
+check below was run.
+
+**The cost, and the measurement that bounds it.** Indels are handled less well
+than a codon-aware MSA would handle them, because each is resolved without
+reference to the rest of the population. That is a genuine limitation, so it is
+measured rather than declared and left. `p1_05_msa_check.py` builds the
+standard pal2nal construction over the same data — proteins aligned with FAMSA,
+codons induced from the protein alignment — and compares the two schemes
+variant by variant. The multiple alignment recovers all 747 pairwise variants,
+loses none, adds five single-isolate variants, moves 21 in count or coverage
+with a largest frequency shift of 0.0137, and changes no catalogued entry, so
+no frequency band, interpretive flag or result in the paper depends on the
+choice. The aligner is pinned to a single thread, because `pyfamsa` defaults to
+all cores and a multi-threaded run returns a different alignment.
+
+**What the check does not cover.** It compares variant calls. The pN/pS
+analysis of §5.2 also runs on pairwise alignment and has not been re-derived
+under the multiple alignment, so the sensitivity of the selection estimates to
+the alignment scheme is untested.
 
 ### 5.2 pN/pS against the population consensus, not the reference
 
@@ -806,7 +829,8 @@ Stated as the paper states them, without softening.
 - **UL52 has no resolved active site**, so its distance feature is not
   comparable to the other genes'.
 - **HSV-2 structural features are inherited from HSV-1** by alignment —
-  reasonable at 70–80% identity, but an assumption.
+  reasonable at the measured 74–91% identity between the HSV-1 and HSV-2
+  references, but an assumption.
 - **Pairwise rather than codon-aware multiple alignment.**
 - **Gate 2's 100% pass rate is narrower than it looks** — internal consistency,
   not fidelity to sources.
