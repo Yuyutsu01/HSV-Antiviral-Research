@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-04T20:06:44.130359+00:00",
+  "frozen_at": "2026-11-01",
+  "frozen_queries": {
+    "HSV1": {
+      "query_term": "txid10298[Organism:exp] AND 140000:200000[SLEN]",
+      "frozen_n": 597,
+      "n_now": 597,
+      "delta": 0,
+      "unchanged": true
+    },
+    "HSV2": {
+      "query_term": "txid10310[Organism:exp] AND 140000:200000[SLEN]",
+      "frozen_n": 546,
+      "n_now": 546,
+      "delta": 0,
+      "unchanged": true
+    }
+  },
+  "context": {
+    "any_length": {
+      "HSV1": 10865,
+      "HSV2": 8955
+    },
+    "under_10kb": {
+      "HSV1": 10230,
+      "HSV2": 8377
+    },
+    "tk_amplicons_under_10kb": {
+      "HSV1": 1010,
+      "HSV2": 288
+    },
+    "relaxed_band_100_140kb": {
+      "HSV1": 21,
+      "HSV2": 31
+    }
+  },
+  "relaxed_band_target_gene_annotation": {
+    "note": "records in the 100-140 kb band annotating >=1 target gene, counted by efetch on the checked_at date",
+    "HSV1": {
+      "records": 21,
+      "with_target_gene": 21
+    },
+    "HSV2": {
+      "records": 31,
+      "with_target_gene": 13
+    }
+  }
+}
