@@ -1,0 +1,442 @@
+{
+  "aligner": "FAMSA via pyfamsa 0.7.0, guide_tree=upgma, threads=1",
+  "schemes_compared": [
+    "reference_anchored_pairwise",
+    "codon_aware_msa"
+  ],
+  "genes": {
+    "HSV1:UL23": {
+      "n_isolates": 239,
+      "reference_length": 376,
+      "alignment_columns": 376,
+      "codon_mapping_errors": 0,
+      "variants_pairwise": 64,
+      "variants_msa": 64,
+      "variants_in_both": 64,
+      "only_pairwise": [],
+      "only_msa": [],
+      "shared_but_moved": []
+    },
+    "HSV1:UL30": {
+      "n_isolates": 300,
+      "reference_length": 1235,
+      "alignment_columns": 1300,
+      "codon_mapping_errors": 0,
+      "variants_pairwise": 177,
+      "variants_msa": 177,
+      "variants_in_both": 177,
+      "only_pairwise": [],
+      "only_msa": [],
+      "shared_but_moved": [
+        {
+          "variant": "D1103N",
+          "pairwise": {
+            "count": 1,
+            "coverage": 298
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 297
+          },
+          "freq_pairwise": 0.003356,
+          "freq_msa": 0.003367,
+          "delta_freq": 1.1e-05
+        }
+      ]
+    },
+    "HSV1:UL5": {
+      "n_isolates": 251,
+      "reference_length": 882,
+      "alignment_columns": 882,
+      "codon_mapping_errors": 0,
+      "variants_pairwise": 83,
+      "variants_msa": 83,
+      "variants_in_both": 83,
+      "only_pairwise": [],
+      "only_msa": [],
+      "shared_but_moved": []
+    },
+    "HSV1:UL52": {
+      "n_isolates": 299,
+      "reference_length": 1058,
+      "alignment_columns": 1062,
+      "codon_mapping_errors": 0,
+      "variants_pairwise": 170,
+      "variants_msa": 170,
+      "variants_in_both": 170,
+      "only_pairwise": [],
+      "only_msa": [],
+      "shared_but_moved": []
+    },
+    "HSV2:UL23": {
+      "n_isolates": 160,
+      "reference_length": 376,
+      "alignment_columns": 473,
+      "codon_mapping_errors": 0,
+      "variants_pairwise": 32,
+      "variants_msa": 32,
+      "variants_in_both": 32,
+      "only_pairwise": [],
+      "only_msa": [],
+      "shared_but_moved": [
+        {
+          "variant": "A268V",
+          "pairwise": {
+            "count": 1,
+            "coverage": 143
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 142
+          },
+          "freq_pairwise": 0.006993,
+          "freq_msa": 0.007042,
+          "delta_freq": 4.9e-05
+        },
+        {
+          "variant": "T270P",
+          "pairwise": {
+            "count": 5,
+            "coverage": 143
+          },
+          "msa": {
+            "count": 3,
+            "coverage": 141
+          },
+          "freq_pairwise": 0.034965,
+          "freq_msa": 0.021277,
+          "delta_freq": -0.013688
+        }
+      ]
+    },
+    "HSV2:UL30": {
+      "n_isolates": 253,
+      "reference_length": 1240,
+      "alignment_columns": 1476,
+      "codon_mapping_errors": 0,
+      "variants_pairwise": 95,
+      "variants_msa": 98,
+      "variants_in_both": 95,
+      "only_pairwise": [],
+      "only_msa": [
+        {
+          "variant": "A1120G",
+          "count": 1,
+          "coverage": 251,
+          "frequency": 0.003984
+        },
+        {
+          "variant": "K1121D",
+          "count": 1,
+          "coverage": 251,
+          "frequency": 0.003984
+        },
+        {
+          "variant": "H1233A",
+          "count": 1,
+          "coverage": 253,
+          "frequency": 0.003953
+        }
+      ],
+      "shared_but_moved": [
+        {
+          "variant": "D677N",
+          "pairwise": {
+            "count": 2,
+            "coverage": 251
+          },
+          "msa": {
+            "count": 2,
+            "coverage": 252
+          },
+          "freq_pairwise": 0.007968,
+          "freq_msa": 0.007937,
+          "delta_freq": -3.2e-05
+        },
+        {
+          "variant": "D681A",
+          "pairwise": {
+            "count": 1,
+            "coverage": 253
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 252
+          },
+          "freq_pairwise": 0.003953,
+          "freq_msa": 0.003968,
+          "delta_freq": 1.6e-05
+        },
+        {
+          "variant": "D681G",
+          "pairwise": {
+            "count": 1,
+            "coverage": 253
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 252
+          },
+          "freq_pairwise": 0.003953,
+          "freq_msa": 0.003968,
+          "delta_freq": 1.6e-05
+        },
+        {
+          "variant": "A1105P",
+          "pairwise": {
+            "count": 2,
+            "coverage": 246
+          },
+          "msa": {
+            "count": 2,
+            "coverage": 243
+          },
+          "freq_pairwise": 0.00813,
+          "freq_msa": 0.00823,
+          "delta_freq": 0.0001
+        },
+        {
+          "variant": "P1110H",
+          "pairwise": {
+            "count": 2,
+            "coverage": 250
+          },
+          "msa": {
+            "count": 2,
+            "coverage": 248
+          },
+          "freq_pairwise": 0.008,
+          "freq_msa": 0.008065,
+          "delta_freq": 6.5e-05
+        },
+        {
+          "variant": "A1111T",
+          "pairwise": {
+            "count": 1,
+            "coverage": 247
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 246
+          },
+          "freq_pairwise": 0.004049,
+          "freq_msa": 0.004065,
+          "delta_freq": 1.6e-05
+        }
+      ]
+    },
+    "HSV2:UL5": {
+      "n_isolates": 247,
+      "reference_length": 881,
+      "alignment_columns": 915,
+      "codon_mapping_errors": 0,
+      "variants_pairwise": 36,
+      "variants_msa": 36,
+      "variants_in_both": 36,
+      "only_pairwise": [],
+      "only_msa": [],
+      "shared_but_moved": []
+    },
+    "HSV2:UL52": {
+      "n_isolates": 225,
+      "reference_length": 1066,
+      "alignment_columns": 1542,
+      "codon_mapping_errors": 0,
+      "variants_pairwise": 90,
+      "variants_msa": 92,
+      "variants_in_both": 90,
+      "only_pairwise": [],
+      "only_msa": [
+        {
+          "variant": "P580R",
+          "count": 1,
+          "coverage": 180,
+          "frequency": 0.005556
+        },
+        {
+          "variant": "E581A",
+          "count": 1,
+          "coverage": 183,
+          "frequency": 0.005464
+        }
+      ],
+      "shared_but_moved": [
+        {
+          "variant": "A574V",
+          "pairwise": {
+            "count": 1,
+            "coverage": 215
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 214
+          },
+          "freq_pairwise": 0.004651,
+          "freq_msa": 0.004673,
+          "delta_freq": 2.2e-05
+        },
+        {
+          "variant": "D575H",
+          "pairwise": {
+            "count": 1,
+            "coverage": 208
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 207
+          },
+          "freq_pairwise": 0.004808,
+          "freq_msa": 0.004831,
+          "delta_freq": 2.3e-05
+        },
+        {
+          "variant": "A577G",
+          "pairwise": {
+            "count": 1,
+            "coverage": 197
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 196
+          },
+          "freq_pairwise": 0.005076,
+          "freq_msa": 0.005102,
+          "delta_freq": 2.6e-05
+        },
+        {
+          "variant": "A578E",
+          "pairwise": {
+            "count": 1,
+            "coverage": 194
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 192
+          },
+          "freq_pairwise": 0.005155,
+          "freq_msa": 0.005208,
+          "delta_freq": 5.4e-05
+        },
+        {
+          "variant": "A578L",
+          "pairwise": {
+            "count": 1,
+            "coverage": 194
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 192
+          },
+          "freq_pairwise": 0.005155,
+          "freq_msa": 0.005208,
+          "delta_freq": 5.4e-05
+        },
+        {
+          "variant": "A579V",
+          "pairwise": {
+            "count": 2,
+            "coverage": 198
+          },
+          "msa": {
+            "count": 2,
+            "coverage": 192
+          },
+          "freq_pairwise": 0.010101,
+          "freq_msa": 0.010417,
+          "delta_freq": 0.000316
+        },
+        {
+          "variant": "E581R",
+          "pairwise": {
+            "count": 1,
+            "coverage": 181
+          },
+          "msa": {
+            "count": 2,
+            "coverage": 183
+          },
+          "freq_pairwise": 0.005525,
+          "freq_msa": 0.010929,
+          "delta_freq": 0.005404
+        },
+        {
+          "variant": "G583H",
+          "pairwise": {
+            "count": 1,
+            "coverage": 193
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 191
+          },
+          "freq_pairwise": 0.005181,
+          "freq_msa": 0.005236,
+          "delta_freq": 5.4e-05
+        },
+        {
+          "variant": "L585P",
+          "pairwise": {
+            "count": 1,
+            "coverage": 200
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 198
+          },
+          "freq_pairwise": 0.005,
+          "freq_msa": 0.005051,
+          "delta_freq": 5.1e-05
+        },
+        {
+          "variant": "R587Q",
+          "pairwise": {
+            "count": 2,
+            "coverage": 201
+          },
+          "msa": {
+            "count": 2,
+            "coverage": 200
+          },
+          "freq_pairwise": 0.00995,
+          "freq_msa": 0.01,
+          "delta_freq": 5e-05
+        },
+        {
+          "variant": "R588W",
+          "pairwise": {
+            "count": 1,
+            "coverage": 209
+          },
+          "msa": {
+            "count": 1,
+            "coverage": 208
+          },
+          "freq_pairwise": 0.004785,
+          "freq_msa": 0.004808,
+          "delta_freq": 2.3e-05
+        },
+        {
+          "variant": "L600P",
+          "pairwise": {
+            "count": 3,
+            "coverage": 225
+          },
+          "msa": {
+            "count": 3,
+            "coverage": 224
+          },
+          "freq_pairwise": 0.013333,
+          "freq_msa": 0.013393,
+          "delta_freq": 6e-05
+        }
+      ]
+    }
+  },
+  "totals": {
+    "variants_pairwise": 747,
+    "variants_msa": 752,
+    "variants_in_both": 747,
+    "shared_but_moved": 21,
+    "max_abs_delta_frequency": 0.013688
+  }
+}
