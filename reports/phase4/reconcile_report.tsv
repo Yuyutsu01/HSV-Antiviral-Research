@@ -520,11 +520,15 @@ table	3.2 quotes 7.5% rather than 7.6%	True	True	pass
 table	and no longer says 7.6%	False	False	pass
 table	3.2 separates the nine from the net eight	True	True	pass
 table	units carrying R222C in any sample	14	14	pass
+table	units the reading adds to the 11	['HSV1|25926637|10', 'HSV1|ACC:KX|20', 'HSV1|ACC:KX|914']	['HSV1|25926637|10', 'HSV1|ACC:KX|20', 'HSV1|ACC:KX|914']	pass
+table	and they are exactly the gap	3	3	pass
 table	which is a frequency of	0.059	0.059	pass
 table	3.2 gives that reading too	True	True	pass
 table	accessions the patient level collapsed	18	18	pass
 table	of which carry R222C	10	10	pass
-table	and the retained representative of two of their three patients does not	['HSV1|25926637|10', 'HSV1|ACC:KX|20', 'HSV1|ACC:KX|914']	['HSV1|25926637|10', 'HSV1|ACC:KX|20', 'HSV1|ACC:KX|914']	pass
+table	3.2 counts three of the four collapsed patients, not two of three	True	True	pass
+table	and it no longer says two of three	False	False	pass
+table	patient groups with an R222C discard whose kept sample is not one	['HSV1|25926637|10', 'HSV1|ACC:KX|20', 'HSV1|ACC:KX|914']	['HSV1|25926637|10', 'HSV1|ACC:KX|20', 'HSV1|ACC:KX|914']	pass
 table	3.2 says the retained sample need not carry it	True	True	pass
 table	and no longer calls every discard a repeat of a counted carrier	False	False	pass
 table	calibration slope baseline:conservation_only|ridge	0.17	0.17	pass

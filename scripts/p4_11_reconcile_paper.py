@@ -1188,22 +1188,35 @@ _groups=_ex.patient_groups(_recs,_meta)
 def _res(a):
     g=_recs.get(('HSV1',a))
     return g['UL23'][221] if g and 'UL23' in g and len(g['UL23'])>=222 else None
-_anyc=0
+_anyc=0; _added=[]
 for (v,a),g in _kept_on.items():
     if v!='HSV1' or 'UL23' not in g: continue
     _p=_groups.get((v,a))
     _sibs=[a] if _p is None else [x for (vv,x),pp in _groups.items()
                                   if vv==v and pp==_p]
-    if any(_res(x)=='C' for x in _sibs): _anyc+=1
+    if any(_res(x)=='C' for x in _sibs):
+        _anyc+=1
+        if _res(a)!='C': _added.append('|'.join(map(str,_p)))
 chk('units carrying R222C in any sample',_anyc,14)
+# The three the reading adds are the three collapsed patients whose
+# retained representative is wild-type, which is what 11 + 3 = 14 means.
+chk('units the reading adds to the 11',sorted(_added),
+    ['HSV1|25926637|10','HSV1|ACC:KX|20','HSV1|ACC:KX|914'])
+chk('and they are exactly the gap',_anyc-_c_on,len(_added))
 chk('which is a frequency of',round(_anyc/_n_on,3),0.059,0.0006)
 chk('3.2 gives that reading too',
-    'gives 14 of 239, or 5.9%' in PAPERTEXT,True)
+    'adds exactly those three to the 11, giving 14 of 239, or 5.9%'
+    in PAPERTEXT,True)
 _pc=R('data/interim/patient_collapse.tsv')
 chk('accessions the patient level collapsed',len(_pc),18)
 chk('of which carry R222C',
     sum(1 for r in _pc if _res(r['dropped_accession'])=='C'),10)
-chk('and the retained representative of two of their three patients does not',
+chk('3.2 counts three of the four collapsed patients, not two of three',
+    'for three of the four collapsed patients it does not carry it' in
+    PAPERTEXT,True)
+chk('and it no longer says two of three',
+    'two of these three patients it does not carry it' in PAPERTEXT,False)
+chk('patient groups with an R222C discard whose kept sample is not one',
     sorted({r['patient_key'] for r in _pc
             if _res(r['dropped_accession'])=='C'
             and _res(r['kept_representative'])!='C'}),

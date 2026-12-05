@@ -977,12 +977,16 @@ contributes 11 isolates in all.
 
 **Every patient is counted once, but the retained sample is the lowest
 accession of the group rather than the one carrying the substitution, and for
-two of these three patients it does not carry it.** R222C therefore loses not
-only repeat samples of patients already counted as carriers — which is what
-patient 5's two discards are — but the whole of two patients' carriage.
-Counting a unit as a carrier when any of its samples carries R222C gives 14 of
-239, or 5.9%, which is still below the uncollapsed 7.5% and still concentrated
-in one submission, so the verdict does not turn on the choice. The patient
+three of the four collapsed patients it does not carry it.** Four patient
+groups have an R222C sample among their discards; only patient 5, whose two
+discards are repeat samples of a patient already counted as a carrier, keeps a
+representative that carries it. The other three — patients 10 and 914, whose
+discards are among the nine above, and patient 20, whose three carriers are
+absent from the nine because the counterfactual removes all of them as
+sequence duplicates instead — lose their carriage entirely. Counting a unit as a carrier when any of its samples
+carries R222C therefore adds exactly those three to the 11, giving 14 of 239,
+or 5.9%, which is still below the uncollapsed 7.5% and still concentrated in
+one submission, so the verdict does not turn on the choice. The patient
 grouping is inferred from a naming convention rather than stated by submitters,
 so every collapse is listed in `data/interim/patient_collapse.tsv` and a reader
 who rejects the grouping can reverse it and recompute.
