@@ -210,6 +210,49 @@
       ],
       "tier_differs_from_fold_change_record": false
     },
+    "HSV1:UL23:R176Q": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "circulating_resistance_allele",
+      "fold_change_record_tier": "C_clinical_isolate",
+      "frequency": 0.016736,
+      "has_resistant_call": true,
+      "max_fold_change": "200",
+      "n_numeric_values": 3,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.jcv.2004.04.002",
+        "10.1128/JVI.75.7.3105-3110.2001",
+        "10.1177/095632029100200504"
+      ],
+      "qualitative_calls": [
+        "Polymorphism",
+        "Resistant"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:R222C": {
+      "entry_evidence_tier": "B_lab_selected",
+      "flag": "circulating_resistance_allele",
+      "fold_change_record_tier": "B_lab_selected",
+      "frequency": 0.046025,
+      "has_resistant_call": true,
+      "max_fold_change": "98",
+      "n_numeric_values": 9,
+      "n_qualitative_values": 6,
+      "primary_dois": [
+        "10.1016/j.antiviral.2014.03.015",
+        "10.1086/515626",
+        "10.1128/AAC.47.5.1707-1713.2003",
+        "10.1128/JVI.75.7.3105-3110.2001",
+        "10.1128/aac.00110-24"
+      ],
+      "qualitative_calls": [
+        "Polymorphism",
+        "Resistant"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
     "HSV1:UL23:R281Q": {
       "entry_evidence_tier": "C_clinical_isolate",
       "flag": "unphenotyped_but_common",
@@ -221,6 +264,25 @@
       "n_qualitative_values": 1,
       "primary_dois": [
         "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:R41H": {
+      "entry_evidence_tier": "A_engineered",
+      "flag": "circulating_resistance_allele",
+      "fold_change_record_tier": "A_engineered",
+      "frequency": 0.050209,
+      "has_resistant_call": false,
+      "max_fold_change": "2.3",
+      "n_numeric_values": 5,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1038/srep29903",
+        "10.7883/yoken.JJID.2018.176"
       ],
       "qualitative_calls": [
         "Polymorphism"
@@ -876,6 +938,39 @@
     "HSV1:UL23:V348I",
     "HSV1:UL30:D672N"
   ],
+  "section_3_2_alleles": {
+    "dois_not_in_the_section_3_1_set": [
+      "10.1016/j.antiviral.2014.03.015",
+      "10.1016/j.jcv.2004.04.002",
+      "10.1038/srep29903",
+      "10.1086/515626",
+      "10.1128/AAC.47.5.1707-1713.2003",
+      "10.1128/JVI.75.7.3105-3110.2001",
+      "10.1128/aac.00110-24",
+      "10.1177/095632029100200504",
+      "10.7883/yoken.JJID.2018.176"
+    ],
+    "n_entries": 3,
+    "n_records": 27,
+    "n_unique_primary_dois": 10,
+    "note": "Table 9's circulating_resistance_allele entries. Counted apart from the Section 3.1 set because every figure Section 2.3 quotes -- the qualitative call counts, the 21 distinct studies, the 4 with free full text -- was derived and verified over those 48 entries alone.",
+    "qualitative_call_counts": {
+      "Polymorphism": 5,
+      "Resistant": 5
+    },
+    "unique_primary_dois": [
+      "10.1016/j.antiviral.2003.08.018",
+      "10.1016/j.antiviral.2014.03.015",
+      "10.1016/j.jcv.2004.04.002",
+      "10.1038/srep29903",
+      "10.1086/515626",
+      "10.1128/AAC.47.5.1707-1713.2003",
+      "10.1128/JVI.75.7.3105-3110.2001",
+      "10.1128/aac.00110-24",
+      "10.1177/095632029100200504",
+      "10.7883/yoken.JJID.2018.176"
+    ]
+  },
   "unique_primary_dois": [
     "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7",
     "10.1002/jmv.20061",

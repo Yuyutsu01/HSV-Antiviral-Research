@@ -584,8 +584,9 @@ where the new drugs are arriving.
 
 #### Good ranking, unusable decisions
 
-At the pre-declared 2-fold operating point, the best model's Matthews
-correlation is **0.15**, and **8 of 22 models predict a single class for every
+At the pre-declared 2-fold operating point, the best-*ranking* model's Matthews
+correlation is **0.15** — the highest any model reaches is 0.31, and the two are
+not the same model — and **8 of 22 models predict a single class for every
 variant**.
 
 Calibration is not the problem — the five surviving models have slopes of
@@ -873,7 +874,7 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **276 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **279 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by

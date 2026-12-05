@@ -144,7 +144,8 @@ def trace_variant(arg):
                                         "primary_reference_table.tsv"))
            if match(r)]
     if not hit:
-        say("  this table covers only the variants named in Tables 7, 8 and 9")
+        say("  this table covers the variants named in Tables 7, 8 and 9 "
+            "only")
     for r in hit:
         say("  %-14s %-10s %-9s %-22s %s"
             % (r["drug"], r["value"], r["value_kind"], r["strain_generation"],

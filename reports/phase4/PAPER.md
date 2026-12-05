@@ -13,32 +13,35 @@ assembled from case reports and phenotyping studies, and they record that a
 substitution was recovered from a resistant isolate rather than how often it
 occurs in circulating virus generally. Without that denominator, a natural
 polymorphism and a resistance determinant cannot be told apart. We assembled
-allele frequencies for every catalogued substitution in thymidine kinase
-(UL23), DNA polymerase (UL30), helicase (UL5) and primase (UL52) from 599
-curated public genomes, and used them to re-read the catalogue. Of 644
-catalogued substitutions, 128 are present in circulating virus and 515 were
-sought and not found, one lying outside the aligned genes and so unassessed;
-eleven are the majority allele, so the reference sequence carries the
-minority residue at those positions, and a further fifteen exceed 10%. Seven
-entries meet our criteria for reclassification as polymorphisms, and 41 are
-common yet carry no measured fold change in the literature, which makes them
-the clearest priority for assay work. Three substitutions initially resembled circulating resistance
-alleles, but none survived scrutiny of per-submission contribution. Among the
-241 substitutions carrying a numeric phenotype, none exceeding 5% frequency
-exceeded 2.4-fold resistance, so no common strongly resistant allele is present
-in this predominantly North American sample. Thymidine kinase proved to be under
-markedly weaker purifying selection than polymerase (pN/pS 0.371 versus 0.173;
-difference +0.1980, 95% CI +0.1664 to +0.2361, higher in 100% of bootstrap
-resamples). No HSV-1 isolate among 251 UL5 and 299 UL52 sequences carried a
-catalogued helicase–primase substitution, establishing a pre-therapeutic
-baseline of effectively zero before pritelivir and amenamevir enter wide use.
-Finally, ligand distance and solvent accessibility ranked measured fold change
-far better than population frequency (average precision 0.916 versus 0.748
+allele frequencies for the catalogued substitutions of thymidine kinase (UL23),
+DNA polymerase (UL30), helicase (UL5) and primase (UL52) from 599 curated
+public genomes, and used them to re-read the catalogue. Of the 644 catalogued
+substitutions, 643 lie in those four genes; 128 are present in circulating
+virus and 515 were sought and not found, the remaining one lying outside the
+aligned genes and so unassessed. Eleven are the majority allele, so the
+reference sequence carries the minority residue there, and a further fifteen
+exceed 10%. Seven entries meet our criteria for reclassification as
+polymorphisms, and 41 exceed 1% yet carry no measured fold change in the
+catalogue, which makes them the clearest priority for assay work. Three
+substitutions initially resembled circulating resistance alleles; two are
+artefacts of per-submission contribution, and the third is a sound 5%
+polymorphism rejected on drug mechanism. Among the 241 substitutions carrying a
+numeric phenotype, none exceeding 5% frequency exceeded 2.4-fold resistance, so
+no common strongly resistant allele is present in this predominantly North
+American sample. In HSV-1, thymidine kinase proved to be under markedly weaker
+purifying selection than polymerase (pN/pS 0.371 versus 0.173; difference
++0.1980, 95% CI +0.1664 to +0.2361, higher in 100% of bootstrap resamples). No
+HSV-1 isolate among 251 UL5 and 299 UL52 sequences carried a catalogued
+helicase–primase substitution, establishing a pre-therapeutic baseline of
+effectively zero before pritelivir and amenamevir enter wide use. Finally,
+ligand distance and solvent accessibility ranked the two-fold resistant class
+far better than population frequency did (average precision 0.916 versus 0.748
 against a 0.731 no-skill floor), but the signal is concentrated in thymidine
 kinase (0.988) and absent for helicase (0.583) and primase (0.444); only for
-primase is the active site demonstrably unresolved. The best model reached a
-Matthews correlation of just 0.15 at the pre-declared two-fold threshold. Good
-ranking did not translate into usable decisions.
+primase is the active site demonstrably unresolved. The best-ranking model
+reached a Matthews correlation of just 0.15 at the pre-declared two-fold
+threshold, and no model exceeded 0.31. Good ranking did not translate into
+usable decisions.
 
 **Keywords:** herpes simplex virus; antiviral resistance; allele frequency;
 thymidine kinase; DNA polymerase; helicase–primase; aciclovir; pritelivir;
@@ -310,11 +313,18 @@ no entry left unattributed. All 21 were confirmed to exist and to match their
 recorded title, journal, year and volume through Crossref and PubMed, and are
 cited directly in the tables below. Four of the 21 carry free full text; the
 remaining 17 are behind subscriptions and were not read, so for those the
-phenotype value is the value the catalogue records against that paper. Where
-full text was available the recorded values were checked against it: for HSV-1
-UL30 P920S the originating study reports aciclovir, cidofovir and foscarnet
-ratios of 1.05, 0.65 and 0.73 against its wild-type recombinant by plaque
-reduction, matching the catalogue exactly, and states "the absence of a
+phenotype value is the value the catalogue records against that paper.
+
+Table 9's three alleles are in the same released table, with their 27 records
+and 10 studies, but they are counted apart and are not among the 21: nine of
+their studies are additional, and those nine have not been through the Crossref
+and PubMed resolution reported above. Section 3.2 cites each of them directly
+and argues from which drug each record measured.
+
+Where full text was available the recorded values were checked against it: for
+HSV-1 UL30 P920S the originating study reports aciclovir, cidofovir and
+foscarnet ratios of 1.05, 0.65 and 0.73 against its wild-type recombinant by
+plaque reduction, matching the catalogue exactly, and states "the absence of a
 phenotype of resistance to all tested drugs" for that mutant. The per-record
 trace is released as `data/release/primary_reference_table.tsv`. Section 5
 states the residual limitation this leaves.
@@ -973,7 +983,7 @@ A common strongly resistant allele circulating in a population these submissions
 do not represent, or at a site the catalogue does not list, would not appear
 here. The claim is about what this sample contains, not about HSV worldwide.
 
-### 3.4 Thymidine kinase is under weaker purifying selection than polymerase
+### 3.4 Thymidine kinase is under weaker purifying selection than polymerase in HSV-1
 
 Five of the eight virus–gene combinations pass the two-part reliability rule of
 Section 2.6 and are reported as estimates (Table 10); the other three are
@@ -1980,9 +1990,9 @@ Table 22: Released artefacts
 | Selection alignment sensitivity | `reports/phase2/selection_msa_check.json` | pN/pS re-derived under the codon-aware alignment, per gene and for the Aim 2 contrast, with the pairwise control that reproduces the committed values |
 | Re-query check | `reports/phase4/requery_check.json` | The frozen queries re-run after the freeze, with the counts beside the frozen ones and what relaxing the length bound would admit |
 | Label provenance | `data/release/tier_provenance_table.tsv` | One row per tier A label: the maximum fold change over all contributing records and over engineered records only, which record and drug each came from, and whether the 2× call differs between them |
-| Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates and the 41 common unphenotyped substitutions, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
+| Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates, the 41 common unphenotyped substitutions and Table 9’s three apparent circulating resistance alleles — 181 rows, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
 | Figure source values | `reports/phase4/figures/figure_data.json` | Every plotted value for all three figures, so each panel can be checked against its source |
-| Pipeline | `scripts/` | 29 files: 27 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver and one unit test |
+| Pipeline | `scripts/` | 33 files: 30 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver, one unit test and `trace.py`, a reading tool for checking a claim against the records behind it |
 
 Analyses were carried out in Python 3.11 with NumPy 2.4, SciPy 1.17,
 scikit-learn 1.9 and Matplotlib 3.11, with Biopython 1.88 [7] for sequence

@@ -176,6 +176,17 @@ def main():
     check("study_dominated among observed",
           sum(1 for r in rc if r["study_dominated"] == "1"), 60)
 
+    # The dictionary used to assert that all three fail ascertainment, which
+    # its own next paragraph denied and the table below refutes.
+    dd = (REL / "DATA_DICTIONARY.md").read_text(encoding="utf-8")
+    cra = [r for r in rc if r["flag"] == "circulating_resistance_allele"]
+    check("one of the three alleles passes per-submission scrutiny",
+          sum(1 for r in cra if r["study_dominated"] == "0"), 1)
+    check("the dictionary does not say all three fail ascertainment",
+          "All three fail ascertainment checks" in dd, False)
+    check("the dictionary gives R41H's reason as the drug, not marginality",
+          "an independent published audit labels it Sensitive" in dd, False)
+
     # the three alleles, as tabulated in the manuscript and data dictionary
     want = {"R222C": (0.046, 11, 3, 0.7273, 0.013393, "98"),
             "R176Q": (0.017, 4, 1, 1.0, 0.0, "200"),

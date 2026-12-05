@@ -282,7 +282,10 @@ for c in cells(22):
     chk('T22 exists %s'%p,os.path.exists(p),True)
 
 # ---- prose figures quoted outside any table, parsed from the document
-PAPERTEXT=open(PAPER,encoding='utf-8').read()
+PAPERRAW=open(PAPER,encoding='utf-8').read()
+# One logical line, so a rewrapped paragraph cannot move a line break into the
+# middle of a match and switch a check off without anything failing.
+PAPERTEXT=re.sub(r'\s+',' ',PAPERRAW)
 _gb=met['breakdowns']['gene']; _dc=met['breakdowns']['drug_class']
 _m=re.search(r'kinase \((\d\.\d+)\) and absent for helicase \((\d\.\d+)\)'
              r' and primase \((\d\.\d+)\)',PAPERTEXT)
@@ -291,7 +294,7 @@ if _m:
     chk('abstract HSV1:UL23 AP',float(_m.group(1)),_gb['HSV1:UL23']['best_model_ap'],0.0006)
     chk('abstract HSV1:UL5 AP',float(_m.group(2)),_gb['HSV1:UL5']['best_model_ap'],0.0006)
     chk('abstract HSV1:UL52 AP',float(_m.group(3)),_gb['HSV1:UL52']['best_model_ap'],0.0006)
-_m=re.search(r'nucleoside analogues (\d\.\d+),\s*\n?\s*nucleotide analogue '
+_m=re.search(r'nucleoside analogues (\d\.\d+), nucleotide analogue '
              r'(\d\.\d+), pyrophosphate analogue (\d\.\d+)',PAPERTEXT)
 chk('3.6.1 quotes the drug-class APs',bool(_m),True)
 if _m:
@@ -305,6 +308,75 @@ if _m:
         _dc['helicase_primase_inhibitor']['best_model_ap'],0.0006)
     chk('3.6.1 HPI class floor',float(_m.group(2)),
         _dc['helicase_primase_inhibitor']['prevalence'],0.0006)
+
+# ---- claims about *why* a result holds, which no value check can reach
+_abs=PAPERTEXT.split('## Abstract')[1].split('**Keywords:**')[0]
+
+# 3.2: two of the three apparent circulating resistance alleles fail on
+# per-submission contribution and the third fails on drug mechanism. The
+# abstract asserted all three failed the first way.
+_cra=[r for r in rec if r['flag']=='circulating_resistance_allele']
+chk('three alleles carry the circulating flag',len(_cra),3)
+_sound=[r['aa_change'] for r in _cra if r['study_dominated']=='0']
+chk('exactly one of the three passes per-submission scrutiny',len(_sound),1)
+chk('and it is R41H',_sound[0] if _sound else '',   'R41H')
+chk('the other two are study dominated',
+    sorted(r['aa_change'] for r in _cra if r['study_dominated']=='1'),
+    ['R176Q','R222C'])
+chk('the abstract does not blame all three on per-submission contribution',
+    'none survived scrutiny of per-submission' in _abs,False)
+
+# 3.2 turns on the 2.3x being a foscarnet reading, not an aciclovir one. If a
+# future catalogue refresh put 2.3 on aciclovir for R41H, the argument would
+# collapse and nothing else here would notice.
+_r41h=[r for r in R('data/raw/herpesdrg-db.tsv')
+       if r['status'].strip()=='A' and r['virus'].upper().replace('-','')=='HSV1'
+       and r['gene']=='UL23' and r['aa_change']=='R41H']
+chk('R41H has catalogue records',len(_r41h)>0,True)
+chk("R41H's 2.3 is the foscarnet value",
+    sorted({r['Foscarnet'].strip() for r in _r41h if r['Foscarnet'].strip()
+            and r['Foscarnet'].strip()[0].isdigit()}),['2.3'])
+chk('no aciclovir record for R41H reaches the two-fold threshold',
+    [v for v in (r['Aciclovir'].strip() for r in _r41h)
+     if v and v[0].isdigit() and float(v)>=2.0],[])
+
+# 3.6.2: 0.15 is the best-ranking model's coefficient; 0.31 is the highest any
+# model reaches. The abstract gave the first as if it were the second.
+_mods=met['models']
+_byap=max(_mods.values(),key=lambda v:v['average_precision'])
+_mccs=[v['mcc_at_2x'] for v in _mods.values() if v['mcc_at_2x'] is not None]
+_m=re.search(r'best-ranking model reached a Matthews correlation of just '
+             r'(\d\.\d+) at the pre-declared two-fold threshold, and no '
+             r'model exceeded (\d\.\d+)',_abs)
+chk('the abstract attributes the MCC to the best-ranking model',bool(_m),True)
+if _m:
+    chk('abstract MCC is that of the highest-AP model',
+        float(_m.group(1)),_byap['mcc_at_2x'],0.006)
+    chk('abstract names the highest MCC reached',
+        float(_m.group(2)),max(_mccs),0.006)
+
+# 3.4: the pN/pS contrast is HSV-1 only. The HSV-2 contrast was skipped, and
+# HSV-2 UL30 runs higher than HSV-1 UL23, so the unscoped reading is false.
+chk('the abstract scopes the pN/pS contrast to HSV-1',
+    bool(re.search(r'In HSV-1, thymidine kinase proved',_abs)),True)
+_sel={(r['virus'],r['gene']):r for r in R(
+    'data/processed/selection_by_gene.tsv')}
+chk('HSV-2 UL23 is unreliable, so the contrast could not be run there',
+    _sel[('HSV2','UL23')]['reliable'],'0')
+chk('HSV-2 UL30 runs higher than HSV-1 UL23',
+    float(_sel[('HSV2','UL30')]['pN_pS'])>float(_sel[('HSV1','UL23')]['pN_pS']),
+    True)
+
+# 3.1: "common" is >10% in the pipeline (freq_common), so the 41 are described
+# by the 1% threshold they actually meet.
+chk('the abstract describes the 41 by the 1% threshold',
+    '41 exceed 1% yet carry no measured fold change in the catalogue' in _abs,
+    True)
+_41=[r for r in rec if r['flag']=='unphenotyped_but_common']
+chk('all 41 exceed 1%',
+    all(float(r['frequency'])>0.01 for r in _41) and len(_41)==41,True)
+chk('but only 13 of them exceed the 10% common threshold',
+    sum(1 for r in _41 if float(r['frequency'])>0.10),13)
 
 # ---- prose claims with no table behind them
 import sys as _sys

@@ -111,7 +111,7 @@ STAGES = [
      "Frozen queries re-run, with the counts beside the frozen ones"),
     ("p4", "p4_10_primary_refs.py", "-",
      "data/release/primary_reference_table.tsv",
-     "Per-record primary-reference trace for the 48 named entries"),
+     "Per-record trace for the 48 named entries plus Table 9's three"),
     ("p4", "p4_11_reconcile_paper.py", "-",
      "reports/phase4/PAPER.md",
      "Gate: every table cell in PAPER.md against its source artefact"),

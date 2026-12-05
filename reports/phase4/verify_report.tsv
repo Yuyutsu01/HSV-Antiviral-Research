@@ -42,6 +42,9 @@ consistent_rare	60	60	pass
 consistent_with_resistance	6	6	pass
 circulating_resistance_allele	3	3	pass
 study_dominated among observed	60	60	pass
+one of the three alleles passes per-submission scrutiny	1	1	pass
+the dictionary does not say all three fail ascertainment	False	False	pass
+the dictionary gives R41H's reason as the drug, not marginality	False	False	pass
 R41H frequency	0.051	0.050209	pass
 R41H carriers	12	12	pass
 R41H studies	5	5	pass
@@ -274,4 +277,4 @@ the statistics section exists	True	True	pass
 the null's metric is named in 6.1	True	True	pass
 Phase 4 bootstrap size is stated	True	True	pass
 permutation replicate count is stated	True	True	pass
-guide states this gate's size	276	276	pass
+guide states this gate's size	279	279	pass

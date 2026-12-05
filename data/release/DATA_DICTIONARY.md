@@ -170,7 +170,7 @@ determinations.**
 | `reference_artifact` | 10 | Majority allele with no measured resistance: the reference sequence, not the virus, is the outlier |
 | `reclassify_as_polymorphism` | 7 | Catalogued as resistance-associated, common in circulation, fold change below threshold |
 | `consistent_with_resistance` | 6 | Rare and phenotypically resistant |
-| `circulating_resistance_allele` | 3 | Common **and** phenotypically resistant. **All three fail ascertainment checks** — see below |
+| `circulating_resistance_allele` | 3 | Common **and** phenotypically resistant. **Two fail ascertainment, one fails on phenotype** — see below |
 | `majority_allele_with_measured_resistance` | 1 | Majority allele with a measured fold change above threshold |
 
 ### Read `circulating_resistance_allele` with the ascertainment columns
@@ -183,14 +183,18 @@ reasons, and only two of the three fail on ascertainment**:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | HSV-1 UL23 R222C | 0.046 | 11 | 3 | 0.73 | 0.0134 | 98× | 8 of 11 carriers from one submission; frequency falls 3.4× on dropout |
 | HSV-1 UL23 R176Q | 0.017 | 4 | 1 | 1.00 | 0.0 | 200× | Every carrier from a single submission; drops to zero on dropout |
-| HSV-1 UL23 R41H | 0.051 | 12 | 5 | 0.33 | 0.0381 | 2.3× | **Ascertainment is sound.** It fails on phenotype: 2.3× is marginal against the 2× threshold, and an independent published audit labels it Sensitive |
+| HSV-1 UL23 R41H | 0.051 | 12 | 5 | 0.33 | 0.0381 | 2.3× | **Ascertainment is sound.** It fails on phenotype: the 2.3× is the foscarnet value of one recombinant-BAC study, and foscarnet needs no thymidine-kinase activation. For aciclovir, the drug UL23 does activate, the three studies give 0.8–1.1× |
 
 R222C and R176Q are ascertainment artefacts, and `study_dominated = 1` catches
 both. R41H is not an artefact — it is a genuine 5% polymorphism seen across five
 submissions — and `study_dominated = 0` correctly passes it. What disqualifies
-it is that its "resistance" rests on a fold change barely above the declared
-threshold, which is a question about the catalogue's phenotype, not about
-sequence ascertainment.
+it is the drug the fold change belongs to. Its three catalogue records give
+aciclovir 1.0×, 0.8× and a polymorphism call, penciclovir 1.1× and brivudine
+1.0×; the 2.3× that put it over the threshold is the foscarnet reading of one
+of them. Foscarnet inhibits the UL30 polymerase directly and needs no
+thymidine-kinase activation, so a UL23 substitution has no mechanism by which
+to shift it. That is a question about the catalogue's phenotype, and about the
+maximum-over-drugs rule that reads it, not about sequence ascertainment.
 
 So a flag of `circulating_resistance_allele` is an invitation to check both
 sides: `max_study_share` and `loso_min_freq` for whether the frequency is real,

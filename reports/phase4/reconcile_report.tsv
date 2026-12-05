@@ -261,6 +261,23 @@ table	3.6.1 pyrophosphate_analogue AP	0.875	0.875	pass
 table	3.6.1 quotes the HPI class figures	True	True	pass
 table	3.6.1 HPI class AP	0.592	0.5917	pass
 table	3.6.1 HPI class floor	0.571	0.5714	pass
+table	three alleles carry the circulating flag	3	3	pass
+table	exactly one of the three passes per-submission scrutiny	1	1	pass
+table	and it is R41H	R41H	R41H	pass
+table	the other two are study dominated	['R176Q', 'R222C']	['R176Q', 'R222C']	pass
+table	the abstract does not blame all three on per-submission contribution	False	False	pass
+table	R41H has catalogue records	True	True	pass
+table	R41H's 2.3 is the foscarnet value	['2.3']	['2.3']	pass
+table	no aciclovir record for R41H reaches the two-fold threshold	[]	[]	pass
+table	the abstract attributes the MCC to the best-ranking model	True	True	pass
+table	abstract MCC is that of the highest-AP model	0.15	0.1518	pass
+table	abstract names the highest MCC reached	0.31	0.3075	pass
+table	the abstract scopes the pN/pS contrast to HSV-1	True	True	pass
+table	HSV-2 UL23 is unreliable, so the contrast could not be run there	0	0	pass
+table	HSV-2 UL30 runs higher than HSV-1 UL23	True	True	pass
+table	the abstract describes the 41 by the 1% threshold	True	True	pass
+table	all 41 exceed 1%	True	True	pass
+table	but only 13 of them exceed the 10% common threshold	13	13	pass
 table	prose same-gene pairs within 50 residues	356	356	pass
 table	prose such pairs in different blocks	139	139	pass
 table	prose closest pair across a block boundary	3	3	pass
