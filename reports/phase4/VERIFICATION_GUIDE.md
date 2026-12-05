@@ -45,12 +45,12 @@ python scripts/p4_05_verify.py --report reports/phase4/verify_report.tsv
 
 | Gate | Checks | Reads | What it compares |
 | --- | --- | --- | --- |
-| `p4_11_reconcile_paper.py` | 485 | **PAPER.md** | Every cell of the numbered tables, plus 164 checks on prose: 28 figures quoted outside any table, and 136 on the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
+| `p4_11_reconcile_paper.py` | 499 | **PAPER.md** | Every cell of the numbered tables, plus 178 checks on prose: 28 figures quoted outside any table, and 150 on the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
 | `p4_05_verify.py` | 281 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, and the reference list of MANUSCRIPT.md |
 
 Each report row is `check`, the value read out of the document, the value read
 out of the artefact, and `pass` / `FAIL`. Open them in a spreadsheet, sort by
-`result`, and you have 766 individually inspectable comparisons.
+`result`, and you have 780 individually inspectable comparisons.
 
 **Gate 1 parses the tables out of PAPER.md on every run.** It does not read a
 stored snapshot. If you edit a number in the paper, the gate reads your edited
@@ -212,7 +212,7 @@ in that file still resolves, so you can download it yourself and compare.
 | Table | Subject | Check it against |
 | --- | --- | --- |
 | **4** | The cross-validation schemes | The group counts (6 genes, 44 position blocks) and per-fold sizes are not gated. Re-derive: group `model_dataset.tsv` tier A rows by `virus:gene` and by `virus:gene:floor(position/50)`. The three numbers in the paragraph below the table — 356 same-gene pairs within 50 residues, 139 of them in different blocks, closest 3 apart — **are** gated, in gate 1's prose block. |
-| **7** | The seven reclassifications, with their primary studies | `data/release/primary_reference_table.tsv`, 181 rows carrying every per-drug value, assay, strain generation and DOI. `trace.py --variant` prints the rows for one substitution. The *flag* is gated (gate 2 checks that exactly 7 carry `reclassify_as_polymorphism`); the per-record phenotype strings and the reference numbers in the last two columns are not. |
+| **7** | The seven reclassifications, with their primary studies | `data/release/primary_reference_table.tsv`, 168 rows carrying every per-drug value, assay, strain generation and DOI. `trace.py --variant` prints the rows for one substitution. The *flag* is gated (gate 2 checks that exactly 7 carry `reclassify_as_polymorphism`); the per-record phenotype strings and the reference numbers in the last two columns are not. |
 | **8** | The 41 common substitutions with no numeric fold change | Same table. The count 41 is gated; the rows are not. |
 
 Those three tables are where I would look first if I wanted to find an error
@@ -311,7 +311,7 @@ no gate mentions them.
    everything else.
 2. Run both gates with `--report`, then break one number on purpose and watch
    gate 1 fail (§1). Now you know the receipts mean something.
-3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 766
+3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 780
    rows, each one a number in a document beside the number in a file.
 4. `python scripts/run_all.py --from p4`, then `git status --short`. A clean
    tree means the phase 4 metrics re-derive. Add `--from p2` when you have the

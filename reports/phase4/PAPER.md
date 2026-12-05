@@ -349,8 +349,10 @@ catalogue record, and left that set with it.
 Table 9's three alleles are in the same released table, with their 22 records
 and 9 studies, but they are counted apart and are not among the 20: eight of
 their studies are additional, and those eight have not been through the
-Crossref and PubMed resolution reported above. Section 3.2 cites each of them
-directly and argues from which drug each record measured.
+Crossref and PubMed resolution reported above. Section 3.2 cites six of the
+eight directly and argues from which drug each record measured; the two behind
+R176Q are not cited, because that entry is rejected on ascertainment before its
+phenotype is reached.
 
 Where full text was available the recorded values were checked against it: for
 HSV-1 UL30 P920S the originating study reports aciclovir, cidofovir and
@@ -810,18 +812,18 @@ it is an argument rather than a measurement: for these two the reclassification
 is a proposal for re-examination rather than a settled call, and both would be
 resolved by measuring the substitution alone in a recombinant background.
 
-Table 8 names the 41 common but unphenotyped substitutions. None has a
-numeric fold change on record; each has instead one or more qualitative calls,
-and in 39 of the 41 every call is a polymorphism call. Two studies account for
-most of the records: one supplies records for 21 of the 41 and the other for
-15. The second of those, which is among the four whose full text could be read,
-reports its substitutions in a table of natural polymorphisms identified among
-94 clinical isolates phenotyped by plaque reduction with aciclovir and
-foscarnet cut-offs of 7 and 330 µM respectively. The
-qualitative record is therefore not empty, and for most of these 41 it points
-the same way the frequency does. What is missing is a number: no study has
-measured how much, if at all, each shifts susceptibility, and that is what a
-laboratory meeting one of them at 20% or 48% of circulating virus needs.
+Table 8 names the 41 common but unphenotyped substitutions. None has a numeric
+fold change on record; each has instead one or more qualitative calls, and in
+all 41 every call is a polymorphism call. Two studies account for most of the
+records: one supplies records for 18 of the 41 and the other for 15. The second
+of those, which is among the three whose full text could be read, reports its
+substitutions in a table of natural polymorphisms identified among 94 clinical
+isolates phenotyped by plaque reduction with aciclovir and foscarnet cut-offs
+of 7 and 330 µM respectively. The qualitative record is therefore not empty,
+and for most of these 41 it points the same way the frequency does. What is
+missing is a number: no study has measured how much, if at all, each shifts
+susceptibility, and that is what a laboratory meeting one of them at 20% or 48%
+of circulating virus needs.
 
 Table 8: The 41 substitutions between 1% and 50% frequency with no numeric fold change on record, with the primary studies their qualitative records come from
 
@@ -841,8 +843,8 @@ Table 8: The 41 substitutions between 1% and 50% frequency with no numeric fold 
 | HSV-1 UL23 D286E | 0.121 | [30][39][40][41] | polymorphism |
 | HSV-2 UL30 T801P | 0.103 | [39] | polymorphism |
 | HSV-1 UL30 A1203T | 0.097 | [30][37][39] | polymorphism |
-| HSV-2 UL23 A27T | 0.081 | [38][39] | polymorphism |
-| HSV-2 UL23 S29A | 0.081 | [38][39] | polymorphism |
+| HSV-2 UL23 A27T | 0.081 | [38] | polymorphism |
+| HSV-2 UL23 S29A | 0.081 | [38] | polymorphism |
 | HSV-1 UL23 N376H | 0.079 | [30][39][40][44] | polymorphism |
 | HSV-1 UL30 P1199Q | 0.073 | [42] | polymorphism |
 | HSV-1 UL23 A192V | 0.071 | [39][40] | polymorphism |
@@ -1902,7 +1904,10 @@ population with more indel diversity than HSV would not be expected to behave
 this well. The selection estimates were tested against the same alternative
 alignment and are likewise unchanged for every gene the paper reports, with the
 only material movement in HSV-2 UL23, which carries no claim under either
-scheme.
+scheme. That set is also the one whose multiple alignment does not reproduce
+between calls, as Section 2.4 records: its column count, its MSA pN/pS and the
+0.0137 shift are the figures of the committed run rather than values a re-run
+must return. Nothing the paper claims rests on them.
 
 **Catalogue fidelity, and how far the primary sources were checked.** The
 internal consistency check verifies that the catalogue agrees with the
@@ -2024,7 +2029,7 @@ Table 22: Released artefacts
 | Selection alignment sensitivity | `reports/phase2/selection_msa_check.json` | pN/pS re-derived under the codon-aware alignment, per gene and for the Aim 2 contrast, with the pairwise control that reproduces the committed values |
 | Re-query check | `reports/phase4/requery_check.json` | The frozen queries re-run after the freeze, with the counts beside the frozen ones and what relaxing the length bound would admit |
 | Label provenance | `data/release/tier_provenance_table.tsv` | One row per tier A label: the maximum fold change over all contributing records and over engineered records only, which record and drug each came from, and whether the 2× call differs between them |
-| Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates, the 41 common unphenotyped substitutions and Table 9’s three apparent circulating resistance alleles — 181 rows, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
+| Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates, the 41 common unphenotyped substitutions and Table 9’s three apparent circulating resistance alleles — 168 rows, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
 | Figure source values | `reports/phase4/figures/figure_data.json` | Every plotted value for all three figures, so each panel can be checked against its source |
 | Pipeline | `scripts/` | 33 files: 30 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver, one unit test and `trace.py`, a reading tool for checking a claim against the records behind it |
 

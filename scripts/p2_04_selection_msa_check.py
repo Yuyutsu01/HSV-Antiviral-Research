@@ -24,8 +24,9 @@ mistake. Only the reference-position -> isolate-codon mapping is swapped:
   msa       the mapping induced by a FAMSA protein alignment of the reference
             and all isolates together, with codons expanded from it in the
             pal2nal construction, exactly as in `p1_05_msa_check.py`
-            (UPGMA guide tree, single thread, so the alignment is
-            reproducible).
+            (UPGMA guide tree, single thread; that removes thread
+            scheduling as a source of variation but not tie-breaking
+            inside the aligner, and HSV-2 UL23 does vary between calls).
 
 Output
     reports/phase2/selection_msa_check.json

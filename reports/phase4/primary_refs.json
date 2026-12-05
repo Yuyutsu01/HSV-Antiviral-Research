@@ -944,7 +944,7 @@
     "n_entries": 3,
     "n_records": 22,
     "n_unique_primary_dois": 9,
-    "note": "Table 9's circulating_resistance_allele entries. Counted apart from the Section 3.1 set because every figure Section 2.3 quotes -- the qualitative call counts, the 21 distinct studies, the 4 with free full text -- was derived and verified over those 48 entries alone.",
+    "note": "Table 9's circulating_resistance_allele entries. Counted apart from the Section 3.1 set because every figure Section 2.3 quotes -- the qualitative call counts, the 20 distinct studies, the 3 with free full text -- was derived and verified over those 48 entries alone.",
     "qualitative_call_counts": {
       "Polymorphism": 3,
       "Resistant": 2

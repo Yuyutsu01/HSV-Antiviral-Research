@@ -339,9 +339,9 @@ def trace_refs(_arg=None):
     say("A DOI being well formed is not a DOI being correct. To check that the")
     say("reference exists and says what the sentence citing it claims, resolve")
     say("it: https://doi.org/<the DOI>. Nothing in this repository can do that")
-    say("for you, and nine of these are catalogue-sourced phenotype records")
-    say("rather than papers read for this study -- Section 'Data and code")
-    say("availability' says which.")
+    say("for you, and eight of these are catalogue-sourced phenotype records")
+    say("rather than papers read for this study -- Sections 2.3 and 3.2 say")
+    say("which, and how far the check on each was taken.")
     return 0 if not (gaps or missing or uncited or bad) else 1
 
 

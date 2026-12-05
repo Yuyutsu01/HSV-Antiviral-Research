@@ -708,9 +708,9 @@ chk('2.3 quotes the active study count',
     'giving **20 distinct primary studies**' in _s23,True)
 chk('2.3 quotes the active call counts',
     'there are 126 polymorphism calls and 5 resistant calls' in _s23,True)
-chk("2.3 quotes Table 9's active counts",
-    'with their 22 records and 9 studies' in _s23,True)
-
+chk("2.3 quotes Table 9's active counts",
+    'with their 22 records and 9 studies' in _s23,True)
+
 # The free-full-text count is an unrecorded manual determination; the gate
 # can only hold the arithmetic consistent, which is what went wrong.
 chk('2.3 counts the read and unread studies to 20',
@@ -724,6 +724,69 @@ chk('5 counts them to 20 as well',
     True)
 chk('and 2.3 does not still say 21',
     '21' in _s23,False)
+
+# Table 8's citation numbers, resolved through the reference list to DOIs and
+# compared with primary_refs.json. The totals alone did not catch two rows
+# still citing a study that only a withdrawn record supplied.
+_reflist={}
+for _ln in PAPERRAW.split('## References')[1].splitlines():
+    _m=re.match(r'^(\d+)\. ',_ln.strip())
+    if not _m: continue
+    _d=re.search(r'doi:(\S+)',_ln)
+    if _d: _reflist[int(_m.group(1))]=_d.group(1).rstrip('.')
+chk('reference entries carrying a parsable DOI',len(_reflist),51)
+_e=_pr['entries']
+_bad=[]
+for c in cells(8):
+    _name=c[0].replace('**','').strip()
+    _v,_g,_a=_name.split()
+    _key='HSV%s:%s:%s'%(_v.split('-')[1],_g,_a)
+    _want=sorted(_e[_key]['primary_dois'])
+    _got=sorted(_reflist[int(n)] for n in re.findall(r'\[(\d+)\]',c[2]))
+    if _want!=_got: _bad.append((_name,_got,_want))
+chk('every Table 8 row cites exactly its active primary studies',_bad,[])
+chk('and Table 8 has 41 rows',len(cells(8)),41)
+
+# The two studies the prose singles out, counted over the flagged entries
+# rather than quoted.
+_per={}
+for _k,_v in _e.items():
+    if _v['flag']!='unphenotyped_but_common': continue
+    for _d in _v['primary_dois']: _per[_d]=_per.get(_d,0)+1
+_top=sorted(_per.items(),key=lambda kv:(-kv[1],kv[0]))[:2]
+chk('the two studies supplying most of the 41',[n for _,n in _top],[18,15])
+chk('3.1 quotes those two counts',
+    'one supplies records for 18 of the 41 and the other for 15' in PAPERTEXT,
+    True)
+chk('and no longer exempts two of the 41',
+    'in 39 of the 41 every call is a polymorphism call' in PAPERTEXT,False)
+chk('3.1 says all 41 instead',
+    'and in all 41 every call is a polymorphism call' in PAPERTEXT,True)
+chk('3.1 counts the readable studies as three',
+    'which is among the three whose full text could be read' in PAPERTEXT,True)
+
+# Table 22 quotes the released trace's row count, which moved with the filter.
+_prtn=len(_prt)
+chk('released primary-reference trace rows',_prtn,168)
+chk('and it is the Section 3.1 and Table 9 records together',
+    _pr['n_records']+_pr['section_3_2_alleles']['n_records'],_prtn)
+chk('Table 22 quotes that row count',
+    'resistance alleles \u2014 %d rows, with drug,'%_prtn in PAPERTEXT,True)
+
+# 2.3's claim about what 3.2 cites, counted rather than asserted.
+_s32dois=set(_pr['section_3_2_alleles']['dois_not_in_the_section_3_1_set'])
+_cited32={_reflist[int(n)] for n in
+          re.findall(r'\[(\d+)\]',PAPERTEXT.split('### 3.2 ')[1]
+                     .split('### 3.3 ')[0]) if int(n) in _reflist}
+chk('additional studies cited in 3.2',len(_s32dois&_cited32),6)
+chk('2.3 says six of the eight rather than each',
+    'Section 3.2 cites six of the eight directly' in _s23,True)
+
+# 2.4 points at Section 5 for the reproducibility caveat, so Section 5 has to
+# carry it.
+_s5=PAPERTEXT.split('## 5. Limitations')[1].split('## 6. ')[0]
+chk('Section 5 records the alignment that does not reproduce',
+    'whose multiple alignment does not reproduce between calls' in _s5,True)
 
 # 2.3: P597L is flagged not_assessed, which is its own band and its own flag.
 _p597=[r for r in rec if r['aa_change']=='P597L']

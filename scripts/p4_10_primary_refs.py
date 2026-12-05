@@ -191,8 +191,8 @@ def main():
         "section_3_2_alleles": {
             "note": "Table 9's circulating_resistance_allele entries. Counted "
                     "apart from the Section 3.1 set because every figure "
-                    "Section 2.3 quotes -- the qualitative call counts, the 21 "
-                    "distinct studies, the 4 with free full text -- was "
+                    "Section 2.3 quotes -- the qualitative call counts, the 20 "
+                    "distinct studies, the 3 with free full text -- was "
                     "derived and verified over those 48 entries alone.",
             "n_entries": len(s32),
             "n_records": len(s32_rows),

@@ -625,8 +625,8 @@ The 41 common substitutions with no numeric fold change on record:
 | HSV-1 UL23 D286E | 0.121 | Kudo et al. 1998; Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000 | polymorphism |
 | HSV-2 UL30 T801P | 0.103 | Chibo et al. 2004 | polymorphism |
 | HSV-1 UL30 A1203T | 0.097 | Chibo et al. 2004; Sauerbrei et al. 2010; Glasgow et al. 2023 | polymorphism |
-| HSV-2 UL23 A27T | 0.081 | Pardeiro et al. 2004; Chibo et al. 2004 | polymorphism |
-| HSV-2 UL23 S29A | 0.081 | Pardeiro et al. 2004; Chibo et al. 2004 | polymorphism |
+| HSV-2 UL23 A27T | 0.081 | Pardeiro et al. 2004 | polymorphism |
+| HSV-2 UL23 S29A | 0.081 | Pardeiro et al. 2004 | polymorphism |
 | HSV-1 UL23 N376H | 0.079 | Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000; Duan et al. 2009 | polymorphism |
 | HSV-1 UL30 P1199Q | 0.073 | Burrel et al. 2010 | polymorphism |
 | HSV-1 UL23 A192V | 0.071 | Chibo et al. 2004; Morfin et al. 2000 | polymorphism |
@@ -654,8 +654,8 @@ The 41 common substitutions with no numeric fold change on record:
 | HSV-2 UL30 T903M | 0.012 | Burrel et al. 2010 | polymorphism |
 
 None of the 41 has a numeric fold change; each has instead one or more
-qualitative calls, and in 39 of the 41 every call is a polymorphism call. Two
-studies account for most of the records, one supplying records for 21 of the 41
+qualitative calls, and in all 41 every call is a polymorphism call. Two
+studies account for most of the records, one supplying records for 18 of the 41
 and the other for 15. The second of those reports its substitutions in a table
 of natural polymorphisms identified among 94 clinical isolates phenotyped by
 plaque reduction with aciclovir and foscarnet cut-offs of 7 and 330 µM

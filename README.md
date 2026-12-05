@@ -154,7 +154,7 @@ Two gates run over the write-up itself rather than over the data.
 README, pre-declaration and data dictionary from its source summary — 281
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
-from — 485 checks. Both exit non-zero on a single disagreement, and both are
+from — 499 checks. Both exit non-zero on a single disagreement, and both are
 stages of `run_all.py`, so neither can be skipped by running the pipeline.
 
 Run either with `--report <path>` and it also writes every comparison it made
@@ -228,21 +228,22 @@ under both schemes.
 **"Unphenotyped" means no number, not no evidence.** The 41 common
 unphenotyped substitutions all have primary phenotype records; what none of
 them has is a measured fold change. Those records are qualitative calls, and in
-39 of the 41 every call is a polymorphism call. Two — HSV-2 UL30 E678G and
-HSV-1 UL23 A192V — carry a resistant call in one study and polymorphism calls
-in others, which puts them at the front of the queue rather than outside it.
-`primary_reference_table.tsv` has the record-level detail.
+all 41 every call is a polymorphism call. An earlier release named two
+exceptions, HSV-2 UL30 E678G and HSV-1 UL23 A192V; both of their resistant
+calls came from catalogue records marked withdrawn, which the reference trace
+was not filtering out. `primary_reference_table.tsv` has the record-level
+detail.
 
 ### How far the primary sources were checked
 
 Phenotype values reach this work through HerpesDRG, and the paper's claims about
 particular substitutions should be traceable past it. For the 48 entries the
 paper names individually, every contributing record was resolved to the study it
-is attributed to — **21 distinct primary studies, covering all 48, none
-unattributed** — and all 21 were confirmed against Crossref and PubMed.
+is attributed to — **20 distinct primary studies, covering all 48, none
+unattributed** — and all 20 were confirmed against Crossref and PubMed.
 
 That is bibliographic verification, and it is not the same as reading the
-measurement out of the paper. Only 4 of the 21 have free full text. Where full
+measurement out of the paper. Only 3 of the 20 have free full text. Where full
 text was available the recorded values were checked against it and matched. For
 the other 17 the recorded value stands unread, so a transcription error inside
 the catalogue would not be caught by anything here. The seven reclassification
