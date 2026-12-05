@@ -45,12 +45,12 @@ python scripts/p4_05_verify.py --report reports/phase4/verify_report.tsv
 
 | Gate | Checks | Reads | What it compares |
 | --- | --- | --- | --- |
-| `p4_11_reconcile_paper.py` | 409 | **PAPER.md** | Every cell of the numbered tables, plus 103 checks on prose: 28 figures quoted outside any table, and 75 on the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
-| `p4_05_verify.py` | 279 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, and the reference list of MANUSCRIPT.md |
+| `p4_11_reconcile_paper.py` | 444 | **PAPER.md** | Every cell of the numbered tables, plus 125 checks on prose: 28 figures quoted outside any table, and 97 on the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
+| `p4_05_verify.py` | 281 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, and the reference list of MANUSCRIPT.md |
 
 Each report row is `check`, the value read out of the document, the value read
 out of the artefact, and `pass` / `FAIL`. Open them in a spreadsheet, sort by
-`result`, and you have 688 individually inspectable comparisons.
+`result`, and you have 725 individually inspectable comparisons.
 
 **Gate 1 parses the tables out of PAPER.md on every run.** It does not read a
 stored snapshot. If you edit a number in the paper, the gate reads your edited
@@ -311,7 +311,7 @@ no gate mentions them.
    everything else.
 2. Run both gates with `--report`, then break one number on purpose and watch
    gate 1 fail (§1). Now you know the receipts mean something.
-3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 688
+3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 725
    rows, each one a number in a document beside the number in a file.
 4. `python scripts/run_all.py --from p4`, then `git status --short`. A clean
    tree means the phase 4 metrics re-derive. Add `--from p2` when you have the

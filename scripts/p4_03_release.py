@@ -113,7 +113,11 @@ def build_accession_list():
             fate, detail = "excluded_laboratory_strain", m.get("strain", "")
         elif m and m.get("host") and "homo sapiens" not in m["host"].lower():
             fate, detail = "excluded_non_human_host", m.get("host", "")
-        elif acc in qc_flags:
+        elif acc in qc_flags and not qc_any_pass.get(acc):
+            # Only an accession whose every extracted gene failed belongs
+            # here. One that passed on some gene and failed on another
+            # entered the 943 pool and was removed by a later filter, so
+            # attributing it to QC would name the wrong terminal fate.
             fate = "excluded_cds_qc"
             detail = ";".join(sorted(qc_flags[acc]))
         elif acc not in qc_any_pass:

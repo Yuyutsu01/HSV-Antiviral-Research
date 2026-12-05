@@ -193,12 +193,14 @@ master in model dataset	235	235	pass
 accessions analysed	599	599	pass
 accessions total	1143	1143	pass
 no cds extracted	168	168	pass
-duplicate of an already counted isolate	187	187	pass
+duplicate of an already counted isolate	286	286	pass
 removed as identical sequence	281	281	pass
 removed as a serial isolate of one strain	5	5	pass
 removed as a patient serial isolate	18	18	pass
 isolates from which a target gene could be read	943	943	pass
-cds qc	127	127	pass
+the duplicate bucket is the identical and strain removals	286	286	pass
+cds qc	28	28	pass
+accessions whose every extracted gene failed	31	31	pass
 lab strain	30	30	pass
 patient duplicate	18	18	pass
 non-human host	14	14	pass
@@ -213,10 +215,10 @@ labelled set	235	235	pass
 variants with a numeric phenotype	241	241	pass
 frequency vs fold change	-0.248	-0.248	pass
 observed flag vs fold change	-0.243	-0.243	pass
-sha256 data/release/accession_list.tsv	f2744d6edba7fbb6a324b6bea7c15af347cc6f369c07692511e627ab58fb37b1	f2744d6edba7fbb6a324b6bea7c15af347cc6f369c07692511e627ab58fb37b1	pass
+sha256 data/release/accession_list.tsv	db7e78cd680af262613f5e86eb9322a4942449759100c2d7c2a1993b88dde4e6	db7e78cd680af262613f5e86eb9322a4942449759100c2d7c2a1993b88dde4e6	pass
 sha256 data/release/master_variant_table.tsv	11b500f872825a892c19641caa6a98b160a75f28ca89be33867e1a99806a270f	11b500f872825a892c19641caa6a98b160a75f28ca89be33867e1a99806a270f	pass
 sha256 data/release/reclassification_table.tsv	257dc4d657ee00496681edaebde9256dc15fb591697b139543234026de0d91e6	257dc4d657ee00496681edaebde9256dc15fb591697b139543234026de0d91e6	pass
-committed blob digest, data/release/accession_list.tsv	f2744d6edba7	f2744d6edba7	pass
+committed blob digest, data/release/accession_list.tsv	db7e78cd680a	db7e78cd680a	pass
 committed blob digest, data/release/master_variant_table.tsv	11b500f87282	11b500f87282	pass
 committed blob digest, data/release/reclassification_table.tsv	257dc4d657ee	257dc4d657ee	pass
 figure 1B phenotyped	241	241	pass
@@ -277,4 +279,4 @@ the statistics section exists	True	True	pass
 the null's metric is named in 6.1	True	True	pass
 Phase 4 bootstrap size is stated	True	True	pass
 permutation replicate count is stated	True	True	pass
-guide states this gate's size	279	279	pass
+guide states this gate's size	281	281	pass

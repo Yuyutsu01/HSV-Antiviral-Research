@@ -1,6 +1,20 @@
 scope	check	paper_value	source_value	result
+table	T1 row 'analysed' is a known fate	True	True	pass
 table	T1 analysed	599.0	599	pass
+table	T1 row 'duplicate of an isolate already counted' is a known fate	True	True	pass
+table	T1 excluded_downstream_filter	286.0	286	pass
+table	T1 row 'no coding sequence extracted' is a known fate	True	True	pass
+table	T1 excluded_no_cds_extracted	168.0	168	pass
+table	T1 row 'laboratory-adapted strain' is a known fate	True	True	pass
+table	T1 excluded_laboratory_strain	30.0	30	pass
+table	T1 row 'every extracted target gene failed quali' is a known fate	True	True	pass
+table	T1 excluded_cds_qc	28.0	28	pass
+table	T1 row 'serial isolate from an already-represent' is a known fate	True	True	pass
+table	T1 excluded_patient_duplicate	18.0	18	pass
+table	T1 row 'non-human host' is a known fate	True	True	pass
 table	T1 excluded_non_human_host	14.0	14	pass
+table	T1 covers every fate in the released table	['analysed', 'excluded_cds_qc', 'excluded_downstream_filter', 'excluded_laboratory_strain', 'excluded_no_cds_extracted', 'excluded_non_human_host', 'excluded_patient_duplicate']	['analysed', 'excluded_cds_qc', 'excluded_downstream_filter', 'excluded_laboratory_strain', 'excluded_no_cds_extracted', 'excluded_non_human_host', 'excluded_patient_duplicate']	pass
+table	T1 sums to the retrieved accessions	1143	1143	pass
 table	T2 total recorded	417	417	pass
 table	T2 USA	350	350	pass
 table	T2 not recorded	182	182	pass
@@ -324,6 +338,27 @@ table	removed on an identical strain name	5	5	pass
 table	removed as the same patient, inferred from strain names	18	18	pass
 table	so 23 removals rest on metadata rather than sequence	23	23	pass
 table	the introduction credits metadata as well as sequence identity	True	True	pass
+table	deduplicate() checks the strain and host filters first	['lab_strain', 'non_human_host', 'identical', 'serial_same_strain', 'same_patient_serial']	['lab_strain', 'non_human_host', 'identical', 'serial_same_strain', 'same_patient_serial']	pass
+table	2.2 says so rather than the reverse	True	True	pass
+table	2.2 no longer claims de-duplication runs first	False	False	pass
+table	accessions with no extracted CDS	169	169	pass
+table	accessions whose every extracted gene failed	31	31	pass
+table	accessions with a passing gene	943	943	pass
+table	the 544 partition closes	544	544	pass
+table	2.2 states the whole partition, not three of its seven terms	True	True	pass
+table	2.2 no longer offers 281, 5 and 18 as the partition of 544	False	False	pass
+table	no accession with a passing gene sits in the CDS QC fate	[]	[]	pass
+table	the duplicate fate is exactly the sequence and strain removals	286	286	pass
+table	and Table 1 differs from the tally in four records	4	4	pass
+table	2.2 accounts for those four	True	True	pass
+table	the re-query ran on 2026-12-04 UTC	2026-12-04	2026-12-04	pass
+table	2.1 gives the UTC date and the right interval	True	True	pass
+table	HSV-1 per-position coverage range	[239, 300]	[239, 300]	pass
+table	HSV-2 per-position coverage range	[143, 253]	[143, 253]	pass
+table	2.2 separates sequence counts from per-position coverage	True	True	pass
+table	populated isolation sources among the analysed	56	56	pass
+table	two of them are throat	2	2	pass
+table	2.2 does not call a throat swab a cutaneous lesion	False	False	pass
 table	and no longer says thymidine kinase dominates the catalogues	False	False	pass
 table	genes with a resolved active site	['HSV1:UL23', 'HSV1:UL30', 'HSV1:UL5', 'HSV2:UL23', 'HSV2:UL30', 'HSV2:UL5']	['HSV1:UL23', 'HSV1:UL30', 'HSV1:UL5', 'HSV2:UL23', 'HSV2:UL30', 'HSV2:UL5']	pass
 table	and the unresolved one is primase in both viruses	['HSV1:UL52', 'HSV2:UL52']	['HSV1:UL52', 'HSV2:UL52']	pass

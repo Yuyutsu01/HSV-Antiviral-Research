@@ -98,10 +98,10 @@ accession can be distinguished from an excluded one.
 | Fate | n |
 | --- | --- |
 | Analysed | **599** |
-| Duplicate of an isolate already counted | 187 |
+| Duplicate of an isolate already counted | 286 |
 | No coding sequence extracted | 168 |
-| No target gene, or target gene failed quality control | 127 |
 | Laboratory-adapted strain | 30 |
+| Every extracted target gene failed quality control | 28 |
 | Serial isolate from an already-represented patient | 18 |
 | Non-human host | 14 |
 
@@ -109,11 +109,7 @@ The table assigns each accession the single **terminal** fate it reached in
 pipeline order, which is how `accession_list.tsv` records it: a record that is
 both a laboratory strain and a sequence duplicate is counted once, under
 whichever filter it met first. De-duplication itself operates at three levels —
-identical sequence across all four genes, strain name, and patient — removing
-281, 5 and 18 records **at their own stage**, before the laboratory-strain and
-host filters are applied. The two decompositions therefore partition the same
-544 excluded accessions differently, and both reconcile to 599; neither count
-is a correction of the other.
+identical sequence across all four genes, strain name, and patient. The laboratory-strain and host filters are applied first, removing 27 and 13 of the 943, and de-duplication then removes 281, 5 and 18, leaving 599. All 544 excluded accessions decompose as 169 with no target-gene annotation, 31 whose every extracted gene failed quality control, and those 27, 13, 281, 5 and 18; Table 1 differs in four records that each meet two filters.
 
 Two intermediate denominators are worth stating because they are easy to
 conflate. Of the 1,143 retrieved, **974 yield at least one target-gene
@@ -125,8 +121,7 @@ population denominator is therefore 943 genomes rather than the 1,143 a
 length-filtered query returns, and 599 after de-duplication and the strain and
 host filters. An earlier version of this paragraph gave 943 as the annotated
 count and 848 as the number passing quality control; both are wrong. 848 is
-1,143 less the 168 with no coding sequence and the 127 whose terminal fate is a
-quality-control failure, which is not the same quantity, and the two correct
+1,143 less the 168 with no coding sequence and the 127 that an earlier release attributed to quality control, which is not the same quantity, and the two correct
 counts are read directly off `data/interim/cds_qc.tsv`. Sequence identity alone cannot
 establish that two submissions came from different patients, so these are
 retained accessions rather than demonstrably independent isolates. The patient

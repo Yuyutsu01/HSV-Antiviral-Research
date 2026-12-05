@@ -471,7 +471,7 @@ def main():
     check("accessions total", sum(fates.values()), 1143)
     check("no cds extracted", fates["excluded_no_cds_extracted"], 168)
     check("duplicate of an already counted isolate",
-          fates["excluded_downstream_filter"], 187)
+          fates["excluded_downstream_filter"], 286)
 
     # That bucket is reachable only by passing CDS QC and then matching a
     # kept isolate on sequence or strain, so every record in it must have no
@@ -492,7 +492,25 @@ def main():
     check("isolates from which a target gene could be read",
           load(REP / "phase1" / "extract_summary.json")["isolates_with_targets"],
           943)
-    check("cds qc", fates["excluded_cds_qc"], 127)
+    # The duplicate bucket is now exactly the two sequence-level levels, which
+    # is the whole reconciliation: an accession that passed QC on one gene and
+    # failed on another used to land under CDS QC and break it.
+    check("the duplicate bucket is the identical and strain removals",
+          fates["excluded_downstream_filter"],
+          ex["identical"] + ex["serial_same_strain"])
+    qc_pass = {}
+    for r in rows(ROOT / "data" / "interim" / "cds_qc.tsv"):
+        if r["passed"] == "1":
+            qc_pass[r["accession"]] = True
+    cdsqc = [r for r in rows(REL / "accession_list.tsv")
+             if r["fate"] == "excluded_cds_qc"]
+    if any(qc_pass.get(r["accession"]) for r in cdsqc):
+        failures.append("an accession with a passing gene fell into the CDS QC"
+                        " fate")
+    check("cds qc", fates["excluded_cds_qc"], 28)
+    check("accessions whose every extracted gene failed",
+          sum(1 for a in {r["accession"] for r in rows(ROOT / "data" / "interim" / "cds_qc.tsv")}
+              if not qc_pass.get(a)), 31)
     check("lab strain", fates["excluded_laboratory_strain"], 30)
     check("patient duplicate", fates["excluded_patient_duplicate"], 18)
     check("non-human host", fates["excluded_non_human_host"], 14)

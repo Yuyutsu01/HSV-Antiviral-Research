@@ -82,13 +82,31 @@ tp=J('reports/phase3/tier_provenance.json')
 leak=J('reports/phase4/temporal_leak.json')['cutoffs']
 
 # ---- T1 curation cascade
+# The label is mapped explicitly, and an unmapped row fails. Matching the fate
+# name as a substring of the row label looked equivalent and was not: it paired
+# only two of the seven rows, and the other five -- including the one that was
+# wrong -- went unchecked for as long as that loop was the check.
 fates=Counter(r['fate'] for r in acc)
+T1MAP={'analysed':'analysed',
+       'duplicate of an isolate already counted':'excluded_downstream_filter',
+       'no coding sequence extracted':'excluded_no_cds_extracted',
+       'laboratory-adapted strain':'excluded_laboratory_strain',
+       'every extracted target gene failed quality control':
+           'excluded_cds_qc',
+       'serial isolate from an already-represented patient':
+           'excluded_patient_duplicate',
+       'non-human host':'excluded_non_human_host'}
+_seen=set()
 for c in cells(1):
     v=num(c[1] if len(c)>1 else '')
-    lab=c[0].lower()
-    for k,n in fates.items():
-        if k.replace('excluded_','').replace('_',' ') in lab.replace('-',' '):
-            chk('T1 %s'%k,v,n); break
+    lab=c[0].lower().replace('**','').strip()
+    k=T1MAP.get(lab)
+    chk('T1 row %r is a known fate'%lab[:40],k is not None,True)
+    if k:
+        chk('T1 %s'%k,v,fates[k]); _seen.add(k)
+chk('T1 covers every fate in the released table',
+    sorted(_seen),sorted(fates))
+chk('T1 sums to the retrieved accessions',sum(fates.values()),1143)
 
 # ---- T2 geography
 def cty(r):
@@ -558,6 +576,89 @@ chk('so 23 removals rest on metadata rather than sequence',
 chk('the introduction credits metadata as well as sequence identity',
     'de-duplicating them as far as sequence identity and submission metadata'
     ' allow' in _intro,True)
+
+# ---- 2.2's filter order and partition
+_s22=PAPERTEXT.split('### 2.2 ')[1].split('### 2.3 ')[0]
+# The pipeline checks lab strain and host before de-duplication. Read off the
+# source rather than asserted, so a reordering of deduplicate() fails here.
+_dedup=open('scripts/p1_03_extract.py',encoding='utf-8').read()
+_dedup=_dedup.split('def deduplicate(')[1].split('def main(')[0]
+_order=[]
+for _tag in ('lab_strain','non_human_host','identical','serial_same_strain',
+             'same_patient_serial'):
+    _order.append((_dedup.index('reasons["%s"]'%_tag),_tag))
+chk('deduplicate() checks the strain and host filters first',
+    [t for _,t in sorted(_order)],
+    ['lab_strain','non_human_host','identical','serial_same_strain',
+     'same_patient_serial'])
+chk('2.2 says so rather than the reverse',
+    'applies the laboratory-strain and host filters **before** de-duplication'
+    in _s22,True)
+chk('2.2 no longer claims de-duplication runs first',
+    'before the laboratory-strain and host filters are applied' in _s22,False)
+
+# The 544 partition has to close. 169 + 31 + 27 + 13 + 281 + 5 + 18.
+_qc=R('data/interim/cds_qc.tsv')
+_hascds={r['accession'] for r in _qc}
+_anypass={r['accession'] for r in _qc if r['passed']=='1'}
+_allfail=_hascds-_anypass
+chk('accessions with no extracted CDS',1143-len(_hascds),169)
+chk('accessions whose every extracted gene failed',len(_allfail),31)
+chk('accessions with a passing gene',len(_anypass),943)
+chk('the 544 partition closes',
+    (1143-len(_hascds))+len(_allfail)+_ex['lab_strain']+_ex['non_human_host']
+    +_ex['identical']+_ex['serial_same_strain']+_ex['same_patient_serial'],
+    1143-599)
+chk('2.2 states the whole partition, not three of its seven terms',
+    'decompose as 169 with no target-gene annotation, 31 whose every extracted'
+    ' gene failed quality control, and those 27, 13, 281, 5 and 18' in _s22,
+    True)
+chk('2.2 no longer offers 281, 5 and 18 as the partition of 544',
+    'removing 281, 5 and 18 records **at their own stage**' in _s22,False)
+
+# The CDS QC bucket must hold only accessions with no passing gene; the four
+# records where Table 1 and the pipeline tally disagree are named in the prose.
+_cdsqc=[r for r in acc if r['fate']=='excluded_cds_qc']
+chk('no accession with a passing gene sits in the CDS QC fate',
+    [r['accession'] for r in _cdsqc if r['accession'] in _anypass],[])
+chk('the duplicate fate is exactly the sequence and strain removals',
+    sum(1 for r in acc if r['fate']=='excluded_downstream_filter'),
+    _ex['identical']+_ex['serial_same_strain'])
+chk('and Table 1 differs from the tally in four records',
+    len(_allfail)-len(_cdsqc)+(169-sum(1 for r in acc
+        if r['fate']=='excluded_no_cds_extracted')),4)
+chk('2.2 accounts for those four',
+    'differs from that tally in exactly four records' in _s22,True)
+
+# 2.1: the re-query timestamp is 2026-12-04 in UTC, like every other stamp in
+# the section, and 33 days after the freeze.
+_rq=J('reports/phase4/requery_check.json')['checked_at']
+chk('the re-query ran on 2026-12-04 UTC',_rq[:10],'2026-12-04')
+chk('2.1 gives the UTC date and the right interval',
+    'unchanged on 2026-12-04, thirty-three days after the freeze' in PAPERTEXT,
+    True)
+
+# 2.2: 239-300 and 160-253 are sequence counts. Per-position coverage dips to
+# 143, which 2.4's 5/143 relies on.
+_pc=R('data/processed/position_coverage.tsv')
+_cov1=[int(r['coverage']) for r in _pc if r['virus']=='HSV1']
+_cov2=[int(r['coverage']) for r in _pc if r['virus']=='HSV2']
+chk('HSV-1 per-position coverage range',[min(_cov1),max(_cov1)],[239,300])
+chk('HSV-2 per-position coverage range',[min(_cov2),max(_cov2)],[143,253])
+chk('2.2 separates sequence counts from per-position coverage',
+    'per-position coverage runs lower, 239\u2013300 and 143\u2013253' in _s22,
+    True)
+
+# 2.2: two of those four isolation sources are throat swabs, not oral or
+# cutaneous lesions.
+_meta=R('data/interim/isolate_metadata.tsv')
+_an={r['accession'] for r in acc if r['fate']=='analysed'}
+_src=[r['isolation_source'].strip() for r in _meta
+      if r['accession'] in _an and r['isolation_source'].strip()]
+chk('populated isolation sources among the analysed',len(_src),56)
+chk('two of them are throat',sum(1 for v in _src if v.lower()=='throat'),2)
+chk('2.2 does not call a throat swab a cutaneous lesion',
+    '4 oral or cutaneous lesion' in _s22,False)
 chk('and no longer says thymidine kinase dominates the catalogues',
     'dominates resistance catalogues' in PAPERTEXT,False)
 

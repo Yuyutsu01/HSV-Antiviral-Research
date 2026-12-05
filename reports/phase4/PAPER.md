@@ -137,12 +137,12 @@ so that an accession absent from the analysis can be distinguished from one that
 was never retrieved.
 
 **The freeze is not the reason the denominator is small.** Re-running both
-queries unchanged on 2026-12-05, thirty-four days after the freeze, returns 597
-HSV-1 and 546 HSV-2 records — identical to the frozen counts
-(`reports/phase4/requery_check.json`, produced by `scripts/p4_09_requery_check.py`). No complete HSV
-genome in this length range has been deposited in the interval, which is the
-expected behaviour of a base that grows in submission bursts rather than
-continuously.
+queries unchanged on 2026-12-04, thirty-three days after the freeze, returns
+597 HSV-1 and 546 HSV-2 records — identical to the frozen counts
+(`reports/phase4/requery_check.json`, produced by
+`scripts/p4_09_requery_check.py`). No complete HSV genome in this length range
+has been deposited in the interval, which is the expected behaviour of a base
+that grows in submission bursts rather than continuously.
 
 The apparent abundance of HSV sequence is almost entirely targeted amplicons.
 GenBank holds 10,865 HSV-1 and 8,955 HSV-2 nucleotide records at any length, but
@@ -169,37 +169,52 @@ Table 1: Curation cascade from retrieved accessions to analysed isolates
 | Fate | n |
 | --- | --- |
 | Analysed | **599** |
-| Duplicate of an isolate already counted | 187 |
+| Duplicate of an isolate already counted | 286 |
 | No coding sequence extracted | 168 |
-| No target gene, or target gene failed quality control | 127 |
 | Laboratory-adapted strain | 30 |
+| Every extracted target gene failed quality control | 28 |
 | Serial isolate from an already-represented patient | 18 |
 | Non-human host | 14 |
 
-Table 1 assigns each accession the single **terminal** fate it reached in
-pipeline order, which is how the released accession table records it: a record
-that is both a laboratory strain and a sequence duplicate is counted once, under
-whichever filter it met first. De-duplication itself operates at three levels —
-identical sequence across all four target genes, strain name, and patient —
-removing 281, 5 and 18 records **at their own stage**, before the
-laboratory-strain and host filters are applied. The two decompositions therefore
-partition the same 544 excluded accessions differently, and both reconcile to
-599. Neither count is a correction of the other, and reporting only one of them
-is what makes the arithmetic appear not to close.
+Table 1 assigns each accession a single **terminal** fate, reconstructed by
+replaying the filters against the intermediate tables rather than logged at the
+moment of exclusion, which is how the released accession table records it; a
+record meeting two filters is attributed to whichever the reconstruction checks
+first.
+
+The pipeline applies the laboratory-strain and host filters **before**
+de-duplication, not after. Of the 943 accessions with a passing coding
+sequence, 27 are removed as laboratory-adapted strains and 13 as non-human-host
+records, and de-duplication then operates at three levels — identical sequence
+across all four target genes, strain name, and patient — removing 281, 5 and
+18, which leaves 599. All 544 excluded accessions therefore decompose as 169
+with no target-gene annotation, 31 whose every extracted gene failed quality
+control, and those 27, 13, 281, 5 and 18.
+
+Table 1 differs from that tally in exactly four records, each of them an
+accession meeting two filters. Two laboratory strains and one non-human-host
+record whose extracted genes all failed quality control are counted under
+strain and host rather than under quality control, which is why Table 1 shows
+28 rather than 31; and one laboratory strain yields no coding sequence at all,
+which is why it shows 168 rather than 169. Neither decomposition is a
+correction of the other, and reporting only one of them is what makes the
+arithmetic appear not to close.
 
 Two intermediate denominators are worth stating because they are easy to
 conflate. Of the 1,143 retrieved, **974 yield at least one target-gene coding
-sequence** — the 1,143 less 169 whose annotation yields none, of which 168 carry
-that as their terminal fate in Table 1 while one is recorded instead as a
-laboratory strain, because that filter is checked first — and **943 of those 974
-have at least one coding sequence passing quality control**. The effective
+sequence** — the 1,143 less 169 whose annotation yields none, of which 168
+carry that as their terminal fate in Table 1 while one is recorded instead as a
+laboratory strain, because that filter is checked first — and **943 of those
+974 have at least one coding sequence passing quality control**. The effective
 population denominator is therefore 943 genomes rather than the 1,143 a
 length-filtered query returns, and 599 after de-duplication and the strain and
-host filters: anyone quoting the raw retrieval count as a denominator overstates
-the usable sample by close to a factor of two. Sequence identity alone cannot
-establish that two submissions came from different patients, so these are
-retained accessions rather than demonstrably independent isolates. Per-gene
-coverage is 239–300 sequences for HSV-1 and 160–253 for HSV-2.
+host filters: anyone quoting the raw retrieval count as a denominator
+overstates the usable sample by close to a factor of two. Sequence identity
+alone cannot establish that two submissions came from different patients, so
+these are retained accessions rather than demonstrably independent isolates.
+Per-gene sequence counts are 239–300 for HSV-1 and 160–253 for HSV-2;
+per-position coverage runs lower, 239–300 and 143–253, because not every
+sequence covers every position.
 
 A country of origin is recorded for 417 of the 599 retained isolates, and the
 recorded origins are not a sample of circulating HSV in any useful sense
@@ -227,7 +242,7 @@ annotated `USSR` is counted under Russia, which is the only such merge.
 Clinical source is characterised far less well. The GenBank `isolation_source`
 qualifier is populated for only **56 of 599** records, and 44 of those 56 are
 ocular — corneal, conjunctival or eyelid isolates from a small number of
-ophthalmic submissions — against 2 genital, 4 oral or cutaneous lesion and 6
+ophthalmic submissions — against 2 genital, 4 oral, throat or cutaneous and 6
 blood, serum, urine or cerebrospinal fluid. The anatomical site these
 frequencies describe is therefore unknown for 91% of the set, and such source
 information as exists points at a body site that is not where either virus is

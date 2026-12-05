@@ -127,16 +127,18 @@ That distinction is usually invisible in published work.
 | Fate | n | Why |
 | --- | --- | --- |
 | **Analysed** | **599** | |
-| Duplicate of an isolate already counted | 187 | Identical sequence or strain |
+| Duplicate of an isolate already counted | 286 | Identical sequence (281) or strain name (5) |
 | No target-gene CDS extracted | 168 | Annotation did not yield a usable gene |
-| Failed CDS quality control | 127 | Length, frame, ambiguity or divergence |
 | Laboratory-adapted strain | 30 | Not circulating virus |
+| Every extracted gene failed CDS quality control | 28 | Length, frame, ambiguity or divergence |
 | Serial isolate from an already-represented patient | 18 | Would double-count one person |
 | Non-human host | 14 | Not circulating human virus |
 
 ### De-duplication, which matters more than it sounds
 
-Three levels, removing 281, 5 and 18 records respectively:
+Three levels, removing 281, 5 and 18 records respectively. They run *after*
+the laboratory-strain and host filters, which take 27 and 13 of the 943
+quality-control survivors first:
 
 1. **Identical sequence** across all four target genes
 2. **Same strain name**
@@ -874,13 +876,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **279 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **281 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **409 checks**, and a
+processed table or committed summary it came from: **444 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

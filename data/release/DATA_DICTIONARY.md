@@ -41,9 +41,9 @@ dropped by a filter.
 | Value | n | Meaning |
 | --- | --- | --- |
 | `analysed` | 599 | Contributed variant calls to at least one gene |
-| `excluded_downstream_filter` | 187 | Had a passing CDS but did not reach the coverage table — divergence and per-gene coverage filters |
+| `excluded_downstream_filter` | 286 | Had a passing CDS and was removed as a duplicate: 281 identical sequences across all four target genes, 5 an identical strain name |
 | `excluded_no_cds_extracted` | 168 | No target-gene CDS could be extracted; usually an unannotated or partial record |
-| `excluded_cds_qc` | 127 | CDS extracted but failed QC; `fate_detail` names the flags |
+| `excluded_cds_qc` | 28 | Every extracted CDS failed QC; `fate_detail` names the flags. An accession that passed on one gene and failed on another entered the 943 pool and is recorded under the filter that actually removed it |
 | `excluded_laboratory_strain` | 30 | Laboratory-adapted strain |
 | `excluded_patient_duplicate` | 18 | Serial isolate from a patient already represented; `fate_detail` names the retained record |
 | `excluded_non_human_host` | 14 | Non-human host annotation |
@@ -52,9 +52,7 @@ dropped by a filter.
 derived by replaying the filters against the intermediate tables, so the
 category is reliable but a record failing two filters is attributed to whichever
 is checked first. The order is: analysed → patient duplicate → laboratory strain
-→ non-human host → CDS QC → no CDS → downstream. `excluded_downstream_filter` is
-the least specific category and should be read as "passed CDS QC, excluded
-later" rather than as a single cause.
+→ non-human host → CDS QC → no CDS → downstream. The pipeline itself checks the laboratory-strain and host filters before de-duplication, so the two orders differ; they disagree on four records, each meeting two filters.
 
 ---
 

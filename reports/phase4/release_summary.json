@@ -17,10 +17,10 @@
     "analysed": 599,
     "excluded_laboratory_strain": 30,
     "excluded_no_cds_extracted": 168,
-    "excluded_downstream_filter": 187,
-    "excluded_cds_qc": 127,
+    "excluded_downstream_filter": 286,
     "excluded_patient_duplicate": 18,
-    "excluded_non_human_host": 14
+    "excluded_non_human_host": 14,
+    "excluded_cds_qc": 28
   },
   "master_table": {
     "n_rows": 1263,
@@ -35,8 +35,8 @@
   },
   "files": {
     "data/release/accession_list.tsv": {
-      "sha256": "f2744d6edba7fbb6a324b6bea7c15af347cc6f369c07692511e627ab58fb37b1",
-      "bytes": 186637
+      "sha256": "db7e78cd680af262613f5e86eb9322a4942449759100c2d7c2a1993b88dde4e6",
+      "bytes": 184622
     },
     "data/release/master_variant_table.tsv": {
       "sha256": "11b500f872825a892c19641caa6a98b160a75f28ca89be33867e1a99806a270f",
