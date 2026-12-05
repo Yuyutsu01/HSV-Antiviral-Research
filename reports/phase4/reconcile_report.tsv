@@ -448,6 +448,37 @@ table	2.8 no longer says every model metric	False	False	pass
 table	the Holm call sits after the scheme loop opens	True	True	pass
 table	and is indented inside it	True	True	pass
 table	2.8 scopes the correction to one scheme	True	True	pass
+table	the figure bands sum to the catalogue	644	644	pass
+table	every figure band label is a known band	['Common (10-50%)', 'Majority (>50%)', 'Not assessed', 'Not observed', 'Rare (≤1%)', 'Singleton', 'Uncommon (1-10%)']	['Common (10-50%)', 'Majority (>50%)', 'Not assessed', 'Not observed', 'Rare (≤1%)', 'Singleton', 'Uncommon (1-10%)']	pass
+table	figure band common_polymorphism	15	15	pass
+table	figure band majority_allele	11	11	pass
+table	figure band not_assessed	1	1	pass
+table	figure band not_observed	515	515	pass
+table	figure band rare	21	21	pass
+table	figure band singleton	45	45	pass
+table	figure band uncommon_polymorphism	36	36	pass
+table	catalogued substitutions in the four target genes	643	643	pass
+table	and in UL29	1	1	pass
+table	Table 5 names the split	True	True	pass
+table	the Figure 1 caption names it too	True	True	pass
+table	neither still puts all 644 in the four genes	False	False	pass
+table	entries at exactly 1%	4	4	pass
+table	and every one of them is banded rare	['rare']	['rare']	pass
+table	no uncommon entry sits at or below 1%	[]	[]	pass
+table	Table 5 bounds the rare band at or below 1%	True	True	pass
+table	and no longer calls it below 1%	False	False	pass
+table	the figure uses the same label	True	True	pass
+table	every Table 7 row cites exactly its active primary studies	[]	[]	pass
+table	and Table 7 has seven rows	7	7	pass
+table	which is the reclassification flag count	7	7	pass
+table	D672N's primary studies	3	3	pass
+table	3.1 cites the third by number	True	True	pass
+table	and names the polymorphism record on V348I	True	True	pass
+table	figure 1B rows without a frequency	211	211	pass
+table	of which not observed	210	210	pass
+table	and not assessed	1	1	pass
+table	the caption splits them	True	True	pass
+table	and no longer calls the whole strip not observed	False	False	pass
 table	P597L is flagged not_assessed	['not_assessed']	['not_assessed']	pass
 table	and it is the only such entry	1	1	pass
 table	2.3 does not file it under not observed	False	False	pass

@@ -26,7 +26,7 @@ because one bar is 515 and another is 1. Print the count above every bar.
 | Not assessed | 1 |
 | Not observed | 515 |
 | Singleton | 45 |
-| Rare (<1%) | 21 |
+| Rare (≤1%) | 21 |
 | Uncommon (1–10%) | 36 |
 | Common (10–50%) | 15 |
 | Majority (>50%) | 11 |
@@ -43,9 +43,10 @@ Scatter plot. One point per catalogued substitution carrying a numeric phenotype
 - **X axis**: population frequency, log scale, from 0.1% to 100%.
 - **Y axis**: maximum measured EC50 fold change, log scale, from about 0.1× to 300×.
 - **30 points** sit on the frequency axis (observed in circulating virus).
-- **211 points** are *not* observed, so they have no position on a log x axis.
+- **211 points** have no frequency, so they have no position on a log x axis:
+  210 sought and not found, and one (HSV-1 UL29 P597L) at a position no isolate covers.
   Place them in a **jittered vertical strip to the left of the axis**, visually
-  separated by a gap and an axis break, labelled "Not observed (n = 211)". Do not
+  separated by a gap and an axis break, labelled "No frequency to plot (n = 211: 210 not observed, 1 not assessed)". Do not
   plot them at zero and do not drop them.
 - **Dashed horizontal line at y = 2×**, labelled "Pre-declared resistance threshold".
 - **Dotted vertical line at x = 5%**.

@@ -594,7 +594,25 @@ def main():
         f1 = fd["figure1B"]
         check("figure 1B phenotyped", f1["n_phenotyped"], 241)
         check("figure 1B observed", f1["n_observed"], 30)
-        check("figure 1B not observed", f1["n_not_observed"], 211)
+        # The strip holds everything with a phenotype and no frequency, which
+        # is not one category: 210 were sought and not found, and one sits at
+        # a position no isolate covers. Pooling them in the legend contradicted
+        # Tables 5 and 6, which keep them apart.
+        check("figure 1B without a frequency", f1["n_without_frequency"], 211)
+        check("figure 1B not observed", f1["n_not_observed"], 210)
+        check("figure 1B not assessed", f1["n_not_assessed"], 1)
+        check("and the strip is the two together",
+              f1["n_not_observed"] + f1["n_not_assessed"],
+              f1["n_without_frequency"])
+        check("the panel A bands agree on the not-assessed entry",
+              fd["figure1A_bands"]["Not assessed"], f1["n_not_assessed"])
+        # The colour list is as long as the band list; a short one is cycled.
+        fig_src = (ROOT / "scripts" / "p4_08_figures.py").read_text(
+            encoding="utf-8")
+        check("the panel A colour list is checked against the band list",
+              "assert len(colours) == len(order)" in fig_src, True)
+        check("and it is one pale entry short of the bands",
+              '[C["pale"]] * (len(order) - 2)' in fig_src, True)
         check("figure 1B common above 5x", f1["n_common_above_5x"], 0)
         check("figure 1B common at 2x", f1["n_common_at_2x"], 2)
         check("figure 1B strongest common variant",

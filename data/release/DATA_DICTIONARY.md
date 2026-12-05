@@ -149,9 +149,9 @@ population sides above, plus:
 | `not_observed` | 515 | Sought at a covered position and absent from all analysed isolates |
 | `not_assessed` | 1 | No analysed isolate covers that position, so absence cannot be asserted |
 | `singleton` | 45 | Exactly one carrier |
-| `rare` | 21 | Below 1% |
-| `uncommon_polymorphism` | 36 | 1% to 5% |
-| `common_polymorphism` | 15 | 5% to 50% |
+| `rare` | 21 | Two or more carriers, at or below 1% — the comparison is `freq > 0.01`, so four entries at exactly 1% sit here |
+| `uncommon_polymorphism` | 36 | Above 1%, at or below 10% |
+| `common_polymorphism` | 15 | Above 10%, at or below 50% |
 | `majority_allele` | 11 | Above 50% — the reference carries the minority residue |
 
 ### `flag`

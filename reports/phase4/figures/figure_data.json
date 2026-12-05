@@ -4,7 +4,7 @@
     "Majority (>50%)": 11,
     "Not assessed": 1,
     "Not observed": 515,
-    "Rare (<1%)": 21,
+    "Rare (\u22641%)": 21,
     "Singleton": 45,
     "Uncommon (1-10%)": 36
   },
@@ -14,9 +14,11 @@
     "median_fold_change_observed": 1.5,
     "n_common_above_5x": 0,
     "n_common_at_2x": 2,
-    "n_not_observed": 211,
+    "n_not_assessed": 1,
+    "n_not_observed": 210,
     "n_observed": 30,
-    "n_phenotyped": 241
+    "n_phenotyped": 241,
+    "n_without_frequency": 211
   },
   "figure2": {
     "HSV1:UL23": {

@@ -132,7 +132,7 @@ def figure1():
     # ---- panel A: the 644 by frequency band
     order = [("not_assessed", "Not assessed"),
              ("not_observed", "Not observed"), ("singleton", "Singleton"),
-             ("rare", "Rare (<1%)"), ("uncommon_polymorphism", "Uncommon (1-10%)"),
+             ("rare", "Rare (≤1%)"), ("uncommon_polymorphism", "Uncommon (1-10%)"),
              ("common_polymorphism", "Common (10-50%)"),
              ("majority_allele", "Majority (>50%)")]
     counts = {}
@@ -141,8 +141,12 @@ def figure1():
     labels = [lab for _, lab in order]
     vals = [counts.get(key, 0) for key, _ in order]
     # The two bands that carry the paper's claim are the two that are coloured;
-    # shading everything would say that every band matters equally.
-    colours = [C["pale"]] * 4 + [C["frequency"], C["structure"]]
+    # shading everything would say that every band matters equally. One pale
+    # entry per band before them: a list shorter than the bars is cycled by
+    # matplotlib rather than refused, which had left the majority band grey and
+    # coloured the uncommon band instead once `not_assessed` was split out.
+    colours = [C["pale"]] * (len(order) - 2) + [C["frequency"], C["structure"]]
+    assert len(colours) == len(order)
 
     y = np.arange(len(vals))
     axA.barh(y, vals, color=colours, height=0.68, edgecolor="none")
@@ -161,6 +165,10 @@ def figure1():
     phen = [r for r in mv if num(r["max_fold_change"]) is not None]
     obs = [r for r in phen if r["observed"] == "1"]
     unobs = [r for r in phen if r["observed"] != "1"]
+    # Two different things have no frequency: a position the isolates cover
+    # where the residue is absent, and a position no isolate covers. Panel A
+    # and Tables 5 and 6 keep them apart, so the strip's label does too.
+    unassessed = [r for r in unobs if not num(r["coverage"])]
 
     rng = np.random.default_rng(SEED)
     # Unobserved variants have no frequency to plot, and dropping them would
@@ -233,7 +241,7 @@ def figure1():
     axB.set_title("Frequency against measured resistance", loc="left")
     ticks = [1e-2, 1e-1, 1]
     axB.set_xticks([10 ** -3.08] + ticks)
-    axB.set_xticklabels(["not\nobserved", "1%", "10%", "100%"])
+    axB.set_xticklabels(["no\nfrequency", "1%", "10%", "100%"])
     axB.get_xticklabels()[0].set_color(C["floor"])
     axB.get_xticklabels()[0].set_fontsize(6.2)
 
@@ -242,7 +250,10 @@ def figure1():
         Line2D([], [], marker="o", ls="", ms=4, color=C["structure"],
                label="Observed in circulation (n = %d)" % len(obs)),
         Line2D([], [], marker="o", ls="", ms=3.4, color=C["pale"],
-               label="Not observed (n = %d)" % len(unobs)),
+               label="No frequency to plot (n = %d: %d not observed, "
+                     "%d not assessed)"
+                     % (len(unobs), len(unobs) - len(unassessed),
+                        len(unassessed))),
     ], loc="upper center", bbox_to_anchor=(0.5, -0.26), ncol=2,
         columnspacing=1.4, handletextpad=0.35)
     panel_label(axB, "B")
@@ -251,7 +262,9 @@ def figure1():
     med_u = float(np.median(strip_y))
     plotted["figure1B"] = {
         "n_phenotyped": len(phen), "n_observed": len(obs),
-        "n_not_observed": len(unobs),
+        "n_without_frequency": len(unobs),
+        "n_not_observed": len(unobs) - len(unassessed),
+        "n_not_assessed": len(unassessed),
         "median_fold_change_observed": med_o,
         "median_fold_change_not_observed": med_u,
         "n_common_at_2x": sum(

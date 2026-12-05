@@ -223,7 +223,13 @@ committed blob digest, data/release/master_variant_table.tsv	11b500f87282	11b500
 committed blob digest, data/release/reclassification_table.tsv	257dc4d657ee	257dc4d657ee	pass
 figure 1B phenotyped	241	241	pass
 figure 1B observed	30	30	pass
-figure 1B not observed	211	211	pass
+figure 1B without a frequency	211	211	pass
+figure 1B not observed	210	210	pass
+figure 1B not assessed	1	1	pass
+and the strip is the two together	211	211	pass
+the panel A bands agree on the not-assessed entry	1	1	pass
+the panel A colour list is checked against the band list	True	True	pass
+and it is one pale entry short of the bands	True	True	pass
 figure 1B common above 5x	0	0	pass
 figure 1B common at 2x	2	2	pass
 figure 1B strongest common variant	2.4	2.4	pass
@@ -280,4 +286,4 @@ the null's metric is named in 6.1	True	True	pass
 Phase 4 bootstrap size is stated	True	True	pass
 and the metrics without an interval are named	True	True	pass
 permutation replicate count is stated	True	True	pass
-guide states this gate's size	282	282	pass
+guide states this gate's size	288	288	pass

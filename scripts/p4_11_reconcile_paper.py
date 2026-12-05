@@ -966,6 +966,98 @@ chk('and is indented inside it',
 chk('2.8 scopes the correction to one scheme',
     'comparisons within each cross-validation scheme' in _s28,True)
 
+# ---------------------------------------------------------------------------
+# 3.1: the gene scope of the two captions, the rare band's boundary, and
+# Table 7's citation column.
+_s31=PAPERTEXT.split('### 3.1 ')[1].split('### 3.2 ')[0]
+# Gate 1 had never opened the published figure data, so the figure captions
+# were prose nothing compared against.
+_fig=J('reports/phase4/figures/figure_data.json')
+_figbands=_fig['figure1A_bands']
+chk('the figure bands sum to the catalogue',sum(_figbands.values()),len(rec))
+_FIGBAND={'Not assessed':'not_assessed','Not observed':'not_observed',
+          'Singleton':'singleton','Rare (\u22641%)':'rare',
+          'Uncommon (1-10%)':'uncommon_polymorphism',
+          'Common (10-50%)':'common_polymorphism',
+          'Majority (>50%)':'majority_allele'}
+_bandn={}
+for r in rec: _bandn[r['frequency_band']]=_bandn.get(r['frequency_band'],0)+1
+chk('every figure band label is a known band',
+    sorted(_figbands),sorted(_FIGBAND))
+for _k,_v in sorted(_figbands.items()):
+    chk('figure band %s'%_FIGBAND[_k],_v,_bandn[_FIGBAND[_k]])
+
+# The catalogue is not confined to the four target genes: one entry is in UL29,
+# which is why a band called "not assessed" exists at all.
+_bygene={}
+for r in rec: _bygene[r['gene']]=_bygene.get(r['gene'],0)+1
+chk('catalogued substitutions in the four target genes',
+    sum(v for g,v in _bygene.items() if g in ('UL23','UL30','UL5','UL52')),643)
+chk('and in UL29',_bygene.get('UL29',0),1)
+chk('Table 5 names the split',
+    'Table 5: The population frequency bands for the 644 catalogued'
+    ' substitutions \u2014 643 in UL23, UL30, UL5 and UL52 and one in UL29'
+    in PAPERTEXT,True)
+chk('the Figure 1 caption names it too',
+    'all 644 catalogued substitutions \u2014 643 in UL23, UL30, UL5 and UL52'
+    ' and one in UL29' in PAPERTEXT,True)
+chk('neither still puts all 644 in the four genes',
+    '644 catalogued substitutions in UL23' in PAPERTEXT,False)
+
+# The band comparisons are strict, so "rare" reaches 1% and "uncommon" starts
+# above it. Four entries sit exactly on that boundary.
+_atpc=[r for r in rec if r['frequency'].strip()
+       and abs(float(r['frequency'])-0.01)<1e-12]
+chk('entries at exactly 1%',len(_atpc),4)
+chk('and every one of them is banded rare',
+    sorted({r['frequency_band'] for r in _atpc}),['rare'])
+chk('no uncommon entry sits at or below 1%',
+    [r['aa_change'] for r in rec if r['frequency_band']=='uncommon_polymorphism'
+     and float(r['frequency'])<=0.01],[])
+chk('Table 5 bounds the rare band at or below 1%',
+    '| Rare (\u22641%) | 21 |' in PAPERTEXT,True)
+chk('and no longer calls it below 1%','Rare (<1%)' in PAPERTEXT,False)
+chk('the figure uses the same label',
+    'Rare (\u22641%)' in _figbands,True)
+
+# Table 7's citations, resolved through the reference list to DOIs and compared
+# with primary_refs.json, the same way Table 8's are. Two rows had cited two of
+# their three studies.
+_bad7=[]
+for c in cells(7):
+    _name=c[0].replace('**','').strip()
+    _v,_g,_a=_name.split()
+    _key='HSV%s:%s:%s'%(_v.split('-')[1],_g,_a)
+    _want=sorted(_e[_key]['primary_dois'])
+    _got=sorted(_reflist[int(n)] for n in
+                re.findall(r'\[(\d+)\]',c[4]+' '+c[5]))
+    if _want!=_got: _bad7.append((_name,_got,_want))
+chk('every Table 7 row cites exactly its active primary studies',_bad7,[])
+chk('and Table 7 has seven rows',len(cells(7)),7)
+chk('which is the reclassification flag count',
+    sum(1 for r in rec if r['flag']=='reclassify_as_polymorphism'),
+    len(cells(7)))
+
+# 3.1 names the third study on D672N rather than describing it uncited.
+_d672=sorted(_e['HSV1:UL30:D672N']['primary_dois'])
+chk("D672N's primary studies",len(_d672),3)
+chk('3.1 cites the third by number',
+    'a third [42] lists D672N among natural polymorphisms' in _s31,True)
+chk('and names the polymorphism record on V348I',
+    'records V348I as a polymorphism [30]' in _s31,True)
+
+# The figure's strip is two categories, and the caption says which.
+chk('figure 1B rows without a frequency',_fig['figure1B']['n_without_frequency'],
+    211)
+chk('of which not observed',_fig['figure1B']['n_not_observed'],210)
+chk('and not assessed',_fig['figure1B']['n_not_assessed'],1)
+chk('the caption splits them',
+    'The 211 with no frequency to plot \u2014 210 sought and not found, and'
+    ' HSV-1 UL29 P597L, which no isolate covers' in PAPERTEXT,True)
+chk('and no longer calls the whole strip not observed',
+    'Substitutions never observed in circulating virus are placed in the'
+    ' jittered strip' in PAPERTEXT,False)
+
 # 2.3: P597L is flagged not_assessed, which is its own band and its own flag.
 _p597=[r for r in rec if r['aa_change']=='P597L']
 chk('P597L is flagged not_assessed',

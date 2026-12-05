@@ -35,7 +35,7 @@ aligned genes and has no denominator, so it could not be assessed either way.
 | Majority allele (>50%) | 11 |
 | Common polymorphism (10–50%) | 15 |
 | Uncommon polymorphism (1–10%) | 36 |
-| Rare (<1%) | 21 |
+| Rare (≤1%) | 21 |
 | Singleton (one isolate) | 45 |
 | Not observed | 515 |
 | Not assessed | 1 |

@@ -565,7 +565,7 @@ Of 644 catalogued substitutions, 128 occur in circulating virus (Figure 1A).
 | Not observed | 515 | Sought at a position covered by 160 to 300 isolates and not found |
 | Not assessed | 1 | HSV-1 UL29 P597L: no isolate covers that position, so the entry has no denominator (§2.3) |
 | Singleton | 45 | One carrier |
-| Rare (<1%) | 21 | |
+| Rare (≤1%) | 21 | Two or more carriers, at or below 1%; four sit at exactly 1% |
 | Uncommon (1–10%) | 36 | |
 | **Common (10–50%)** | **15** | |
 | **Majority (>50%)** | **11** | The reference carries the minority residue |
@@ -594,8 +594,8 @@ The seven proposed for reclassification:
 | Substitution | Freq | Tier | Measured phenotype | Numeric source | Other records |
 | --- | --- | --- | --- | --- | --- |
 | HSV-1 UL30 P920S | 0.233 | A | ACV 1.05× (PRA); CDV 0.65× (PRA); FOS 0.73× (PRA) | Bestman-Smith and Boivin 2003 | — |
-| HSV-1 UL30 D672N | 0.203 | C | ACV 0.5× (PRA); GCV 0.3× (PRA); FOS 1.3× (PRA) | Kakiuchi et al. 2017 | resistant call in Sauerbrei et al. 2010 |
-| HSV-1 UL23 V348I | 0.092 | C | ACV 0.3× (yield reduction); FOS 0.8× (yield reduction) | Stránská et al. 2004 | resistant call in Sauerbrei et al. 2013 |
+| HSV-1 UL30 D672N | 0.203 | C | ACV 0.5× (PRA); GCV 0.3× (PRA); FOS 1.3× (PRA) | Kakiuchi et al. 2017 | resistant call in Sauerbrei et al. 2010; polymorphism in Burrel et al. 2010 |
+| HSV-1 UL23 V348I | 0.092 | C | ACV 0.3× (yield reduction); FOS 0.8× (yield reduction) | Stránská et al. 2004 | resistant call in Sauerbrei et al. 2013; polymorphism in Sauerbrei et al. 2010 |
 | HSV-1 UL23 E43A | 0.025 | B | ACV 1.3× (dye uptake) | Labrunie et al. 2019 | polymorphism in Kaspar et al. 2017 |
 | HSV-1 UL23 I326V | 0.017 | B | ACV 1.3× (dye uptake) | Labrunie et al. 2019 | polymorphism in Kaspar et al. 2017 |
 | HSV-2 UL23 G150D | 0.013 | A | ACV 0.7× (PRA); ACV 0.6× (dye uptake); PCV 2× (dye uptake); PCV 0.3× (PRA) | Brunnemann et al. 2018 | polymorphism in Bohn-Wippert et al. 2015 |
@@ -607,15 +607,17 @@ fold changes and is blind to qualitative calls. For HSV-1 UL30 D672N one study
 reports the carrying isolate as resistant to aciclovir, foscarnet, brivudine
 and penciclovir, while the study contributing the numeric values measures
 0.5-fold for aciclovir, 1.3-fold for foscarnet and 0.3-fold for ganciclovir,
-and a third lists D672N among natural polymorphisms in isolates it phenotyped
-as aciclovir- and foscarnet-sensitive by plaque reduction. For HSV-1 UL23
-V348I an aciclovir screening assay returns a resistant call against numeric
-values of 0.3-fold and 0.8-fold. In both cases the resistant call is a property
-of a clinical isolate carrying other substitutions as well, which is the
-attribution problem that defines tier C, whereas the numeric values are the
-per-substitution measurements. That reading is consistent but it is an argument
-rather than a measurement, so for these two the reclassification is a proposal
-for re-examination rather than a settled call.
+and a third (Burrel et al. 2010) lists D672N among natural polymorphisms in
+isolates it phenotyped as aciclovir- and foscarnet-sensitive by plaque
+reduction. For HSV-1 UL23 V348I an aciclovir screening assay returns a
+resistant call against numeric values of 0.3-fold and 0.8-fold, and the same
+study that calls D672N resistant records V348I as a polymorphism (Sauerbrei et
+al. 2010). In both cases the resistant call is a property of a clinical isolate
+carrying other substitutions as well, which is the attribution problem that
+defines tier C, whereas the numeric values are the per-substitution
+measurements. That reading is consistent but it is an argument rather than a
+measurement, so for these two the reclassification is a proposal for
+re-examination rather than a settled call.
 
 The 41 common substitutions with no numeric fold change on record:
 
@@ -1344,15 +1346,15 @@ summaries, and every plotted value is in `figures/figure_data.json`.
 *[Figure 1 as vector PDF](figures/figure1_catalogue_vs_population.pdf)*
 
 **Figure 1. The catalogue against the population it is applied to.**
-(**A**) Frequency distribution of all 644 catalogued substitutions in UL23,
-UL30, UL5 and UL52 across 599 isolates, binned as in §3. 515 were sought and
-not found and 1 could not be assessed; they are absent from
-circulating virus; 11 are the majority allele, meaning the reference sequence
-carries the minority residue at that position. (**B**) Maximum measured fold
-change against population frequency, both on log axes, for the 241
-substitutions carrying a numeric phenotype. Substitutions never observed in
-circulating virus are placed in the jittered strip at the left, outside the
-frequency axis, because zero has no position on a log scale. The dashed
+(**A**) Frequency distribution of all 644 catalogued substitutions — 643 in
+UL23, UL30, UL5 and UL52 and one in UL29 — across 599 isolates, binned as in
+§3. 515 were sought and not found; 1 could not be assessed; 11 are the majority
+allele, meaning the reference sequence carries the minority residue at that
+position. (**B**) Maximum measured fold change against population frequency,
+both on log axes, for the 241 substitutions carrying a numeric phenotype. The
+211 with no frequency to plot — 210 sought and not found, and HSV-1 UL29 P597L,
+which no isolate covers — are placed in the jittered strip at the left, outside
+the frequency axis, because zero has no position on a log scale. The dashed
 horizontal line is the pre-declared 2-fold threshold; the dotted vertical line
 is 5% frequency. The shaded region is common (>5%) and resistant above 5×, and
 it contains no substitution. Labelled points are those discussed in §3.1 and
