@@ -1,0 +1,907 @@
+{
+  "entries": {
+    "HSV1:UL23:A192V": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.07113,
+      "has_resistant_call": true,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 4,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1086/315696",
+        "10.1128/jcm.37.10.3171-3174.1999"
+      ],
+      "qualitative_calls": [
+        "Polymorphism",
+        "Resistant"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:C6G": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.313808,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 3,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1086/315696"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:D286E": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.121339,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 5,
+      "primary_dois": [
+        "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7",
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1086/315696"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:E43A": {
+      "entry_evidence_tier": "B_lab_selected",
+      "flag": "reclassify_as_polymorphism",
+      "fold_change_record_tier": "C_clinical_isolate",
+      "frequency": 0.025105,
+      "has_resistant_call": false,
+      "max_fold_change": "1.3",
+      "n_numeric_values": 2,
+      "n_qualitative_values": 1,
+      "primary_dois": [
+        "10.1016/j.antiviral.2019.05.012",
+        "10.1016/j.jviromet.2017.05.013"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": true
+    },
+    "HSV1:UL23:G240E": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.192469,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 5,
+      "primary_dois": [
+        "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7",
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.jcv.2013.03.014",
+        "10.1086/315696"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:G251C": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.1841,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 4,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1086/315696"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:I326V": {
+      "entry_evidence_tier": "B_lab_selected",
+      "flag": "reclassify_as_polymorphism",
+      "fold_change_record_tier": "C_clinical_isolate",
+      "frequency": 0.016736,
+      "has_resistant_call": false,
+      "max_fold_change": "1.3",
+      "n_numeric_values": 1,
+      "n_qualitative_values": 1,
+      "primary_dois": [
+        "10.1016/j.antiviral.2019.05.012",
+        "10.1016/j.jviromet.2017.05.013"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": true
+    },
+    "HSV1:UL23:L42P": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.242678,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 4,
+      "primary_dois": [
+        "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7",
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.antiviral.2010.03.002"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:N376H": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.079498,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 11,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1086/315696",
+        "10.1086/606028"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:N376P": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.012552,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 3,
+      "primary_dois": [
+        "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7",
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:P268T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.167364,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 5,
+      "primary_dois": [
+        "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7",
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1086/315696"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:R281Q": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.062762,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 1,
+      "primary_dois": [
+        "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:V267L": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.133891,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 5,
+      "primary_dois": [
+        "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7",
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1086/315696"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL23:V348I": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "reclassify_as_polymorphism",
+      "fold_change_record_tier": "C_clinical_isolate",
+      "frequency": 0.09205,
+      "has_resistant_call": true,
+      "max_fold_change": "0.8",
+      "n_numeric_values": 2,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1016/j.jviromet.2012.12.001",
+        "10.1177/135965350400900413"
+      ],
+      "qualitative_calls": [
+        "Polymorphism",
+        "Resistant"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:A1099T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.026667,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:A1203T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.096667,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 5,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1016/j.jcv.2023.105554"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:A1204T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.03,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:A562T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.03,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.3851/IMP1852"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:A646T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.05,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1177/135965350400900413"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:D672N": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "reclassify_as_polymorphism",
+      "fold_change_record_tier": "C_clinical_isolate",
+      "frequency": 0.203333,
+      "has_resistant_call": true,
+      "max_fold_change": "1.3",
+      "n_numeric_values": 3,
+      "n_qualitative_values": 7,
+      "primary_dois": [
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1093/infdis/jix042",
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism",
+        "Resistant"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:E1104D": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.020202,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:E70D": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.016667,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:N425T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.06,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:P1124H": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.438127,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 5,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1016/j.antiviral.2010.03.002",
+        "10.1016/j.jcv.2023.105554"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:P1199Q": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.073333,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:P875S": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.013333,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:P920S": {
+      "entry_evidence_tier": "A_engineered",
+      "flag": "reclassify_as_polymorphism",
+      "fold_change_record_tier": "A_engineered",
+      "frequency": 0.233333,
+      "has_resistant_call": false,
+      "max_fold_change": "1.05",
+      "n_numeric_values": 3,
+      "n_qualitative_values": 0,
+      "primary_dois": [
+        "10.1128/JVI.77.14.7820-7829.2003"
+      ],
+      "qualitative_calls": [],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:R674H": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.013333,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00977-15"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:S1113C": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.026936,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV1:UL30:S1123L": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.046823,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL23:A215T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.025,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL23:A27T": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.08125,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 3,
+      "primary_dois": [
+        "10.1002/jmv.20061",
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL23:G150D": {
+      "entry_evidence_tier": "A_engineered",
+      "flag": "reclassify_as_polymorphism",
+      "fold_change_record_tier": "A_engineered",
+      "frequency": 0.0125,
+      "has_resistant_call": false,
+      "max_fold_change": "2",
+      "n_numeric_values": 4,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2018.02.004",
+        "10.1016/j.ijmm.2015.08.014"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL23:L140F": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.213836,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 3,
+      "primary_dois": [
+        "10.1002/jmv.20061",
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL23:N78D": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.484277,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 3,
+      "primary_dois": [
+        "10.1002/jmv.20061",
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL23:R220K": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.025,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL23:R26H": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.01875,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL23:S29A": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.08125,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 3,
+      "primary_dois": [
+        "10.1002/jmv.20061",
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:D676G": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.04,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:D708N": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.011858,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2012.09.016"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:E139K": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.305556,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:E678G": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.2,
+      "has_resistant_call": true,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 5,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018",
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism",
+        "Resistant"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:G12R": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.011952,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 1,
+      "primary_dois": [
+        "10.1016/j.antiviral.2012.09.016"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:G324E": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.01581,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:P37L": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.047431,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:T1200A": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "reclassify_as_polymorphism",
+      "fold_change_record_tier": "C_clinical_isolate",
+      "frequency": 0.011858,
+      "has_resistant_call": false,
+      "max_fold_change": "1",
+      "n_numeric_values": 1,
+      "n_qualitative_values": 0,
+      "primary_dois": [
+        "10.1016/j.jcv.2023.105554"
+      ],
+      "qualitative_calls": [],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:T801P": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.102767,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 5,
+      "primary_dois": [
+        "10.1016/j.antiviral.2003.08.018"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    },
+    "HSV2:UL30:T903M": {
+      "entry_evidence_tier": "C_clinical_isolate",
+      "flag": "unphenotyped_but_common",
+      "fold_change_record_tier": "",
+      "frequency": 0.011858,
+      "has_resistant_call": false,
+      "max_fold_change": "",
+      "n_numeric_values": 0,
+      "n_qualitative_values": 2,
+      "primary_dois": [
+        "10.1128/AAC.00669-10"
+      ],
+      "qualitative_calls": [
+        "Polymorphism"
+      ],
+      "tier_differs_from_fold_change_record": false
+    }
+  },
+  "entries_where_tier_and_fold_change_differ": [
+    "HSV1:UL23:E43A",
+    "HSV1:UL23:I326V"
+  ],
+  "entries_with_no_primary_doi": [],
+  "n_by_flag": {
+    "reclassify_as_polymorphism": 7,
+    "unphenotyped_but_common": 41
+  },
+  "n_entries": 48,
+  "n_records": 154,
+  "n_unique_primary_dois": 21,
+  "qualitative_call_counts": {
+    "Polymorphism": 131,
+    "Resistant": 7
+  },
+  "reclassify_entries_with_resistant_call": [
+    "HSV1:UL23:V348I",
+    "HSV1:UL30:D672N"
+  ],
+  "unique_primary_dois": [
+    "10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7",
+    "10.1002/jmv.20061",
+    "10.1016/j.antiviral.2003.08.018",
+    "10.1016/j.antiviral.2010.03.002",
+    "10.1016/j.antiviral.2012.09.016",
+    "10.1016/j.antiviral.2018.02.004",
+    "10.1016/j.antiviral.2019.05.012",
+    "10.1016/j.ijmm.2015.08.014",
+    "10.1016/j.jcv.2013.03.014",
+    "10.1016/j.jcv.2023.105554",
+    "10.1016/j.jviromet.2012.12.001",
+    "10.1016/j.jviromet.2017.05.013",
+    "10.1086/315696",
+    "10.1086/606028",
+    "10.1093/infdis/jix042",
+    "10.1128/AAC.00669-10",
+    "10.1128/AAC.00977-15",
+    "10.1128/JVI.77.14.7820-7829.2003",
+    "10.1128/jcm.37.10.3171-3174.1999",
+    "10.1177/135965350400900413",
+    "10.3851/IMP1852"
+  ],
+  "unphenotyped_entries_with_any_numeric_value": [],
+  "unphenotyped_entries_with_resistant_call": [
+    "HSV1:UL23:A192V",
+    "HSV2:UL30:E678G"
+  ]
+}

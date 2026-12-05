@@ -367,7 +367,8 @@ to the other three genes'.
 
 **HSV-2 structural features are inherited from HSV-1** by alignment, so they
 carry the assumption that the two orthologues have the same fold — reasonable
-at 70–80% identity, but it is an assumption.
+at the identity the references show over these genes (74% UL23, 83% UL52, 89%
+UL5, 91% UL30), but it is an assumption, and weakest in UL23.
 
 **The conservation-matched test is underpowered** (n ≈ 64) and bounds the
 conservation contribution loosely.

@@ -35,8 +35,8 @@
   },
   "files": {
     "data/release/accession_list.tsv": {
-      "sha256": "181a8d37e5fea31d4c4f3caaf2f05d4fa5d78ef2c67b7da7705d12d26634ea90",
-      "bytes": 182994
+      "sha256": "f2744d6edba7fbb6a324b6bea7c15af347cc6f369c07692511e627ab58fb37b1",
+      "bytes": 186637
     },
     "data/release/master_variant_table.tsv": {
       "sha256": "ba0264c4aeea8829bc071d9754837fe97b48020bdb1ec7c341b15832f1aa83f4",

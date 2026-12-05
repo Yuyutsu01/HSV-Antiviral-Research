@@ -6,34 +6,51 @@ are actually common natural polymorphisms?
 
 Resistance catalogues are assembled from case reports and phenotyping studies.
 They record that a mutation was found in a resistant isolate, but not how often
-that same residue occurs in viruses from people who were never treated. Without
-that denominator a common polymorphism and a resistance determinant look alike.
-This project supplies the denominator, from 599 publicly deposited HSV genomes,
-and reports what it does to the catalogue.
+that same residue occurs in viruses from people whose submissions carry no
+record of selection. Without that denominator a common polymorphism and a
+resistance determinant look alike. This project supplies the denominator, from
+599 publicly deposited HSV genomes, and reports what it does to the catalogue.
 
 **The headline number:** the catalogue lists 644 substitutions in the four
 target genes and 747 distinct variants are observed in circulating virus — and
-only **128** are in both. Eleven catalogued "mutations"
-are the *majority* allele in circulating virus, meaning the reference sequence
-carries the minority residue.
+only **128** are in both. Eleven catalogued "mutations" are the *majority*
+allele in circulating virus, meaning the reference sequence carries the minority
+residue.
+
+## Where to start
+
+| If you want | Read |
+| --- | --- |
+| The paper | [`reports/phase4/PAPER.md`](reports/phase4/PAPER.md) — the manuscript, venue-neutral, 19 tables and 3 figures |
+| The full explainer | [`RESEARCH_GUIDE.md`](RESEARCH_GUIDE.md) — what was measured, how the pipeline works, every result with its benchmarks, and the alternatives that were rejected and why |
+| The tables | [`data/release/DATA_DICTIONARY.md`](data/release/DATA_DICTIONARY.md) — column definitions for every released table |
+| What was promised beforehand | [`reports/phase4/PRE_DECLARATION.md`](reports/phase4/PRE_DECLARATION.md) — the plan, audited item by item, with the deviations |
+
+`reports/phase4/MANUSCRIPT.md` is the earlier technical write-up. It is kept as
+a record, but **`PAPER.md` supersedes it** and the two have diverged: several
+corrections and all of the primary-reference work landed in `PAPER.md` only.
+Where they disagree, `PAPER.md` is the one that has been reconciled against the
+released artefacts.
 
 ## Aims and what came of them
 
 | | Aim | Result |
 | --- | --- | --- |
-| 1 | Reclassify catalogued mutations against population frequency | **Positive.** 15 common polymorphisms, 11 majority alleles, 7 recommended for reclassification |
+| 1 | Reclassify catalogued mutations against population frequency | **Positive.** 15 common polymorphisms, 11 majority alleles, 7 recommended for reclassification, 41 common but never assigned a measured fold change |
 | 2 | Selection asymmetry between UL23 and UL30 | **Positive.** pN/pS difference +0.1980 [+0.1664, +0.2361], 100% bootstrap support |
 | 3 | Pre-therapeutic helicase–primase baseline | **Positive.** Baseline established for UL5 and UL52 before pritelivir/amenamevir use |
 | 4 | Do sequence-based models beat a frequency-only baseline? | **Qualified.** They do, but the baseline is nearly empty, and the winning model makes no usable decision at the declared threshold. Structural context is the only feature group that holds up prospectively |
 
-Aim 4's answer is the one to read carefully, and
-[`reports/phase4/MANUSCRIPT.md`](reports/phase4/MANUSCRIPT.md) says why.
+Aim 4's answer is the one to read carefully, and Sections 3.6 to 3.8 of
+`PAPER.md` say why.
 
-**New to this project?** [`RESEARCH_GUIDE.md`](RESEARCH_GUIDE.md) is the full
-explainer: what was measured, how the pipeline works, every result with its
-benchmarks, and the reasoning behind each design choice — including the
-alternatives that were rejected and why. The manuscript is the formal paper;
-the guide is the one that shows its working.
+The two concrete outputs of Aim 1 are named in full in the paper, each cited to
+the primary studies its phenotype records come from rather than to the catalogue
+that collects them: **7 substitutions proposed for reclassification** as
+polymorphisms, and **41 carried by more than 1% of circulating virus with no
+measured fold change anywhere in the literature**. The second list is the
+phenotyping-priority queue, and it is derived from observation rather than from
+a model.
 
 ## Running it
 
@@ -41,10 +58,11 @@ the guide is the one that shows its working.
 python scripts/run_all.py
 ```
 
-Stages that need the network or a GPU are skipped when their outputs are already
+26 analysis stages in order, from a clean checkout, under a fixed seed. Stages
+that need the network or a GPU are skipped when their outputs are already
 present, so everything downstream of them reproduces offline on CPU. Add
-`--force` to re-run them, `--list` to see the stages, `--only p4` or
-`--from p3` to run part of it.
+`--force` to re-run them, `--list` to see the stages, `--dry-run` to see what
+would run, `--only p4` or `--from p3` to run part of it.
 
 Full pipeline from scratch is roughly two hours, dominated by three
 cross-validation stages. The Phase 4 analyses re-score saved out-of-fold
@@ -53,14 +71,50 @@ predictions and take about ten minutes.
 ### Environment
 
 Python 3.11.8. Pinned versions this was run with: numpy 2.4.6, scipy 1.17.1,
-scikit-learn 1.9.0, biopython 1.88, torch 2.5.1+cu121, transformers 5.17.0.
-ESM-2 (`esm2_t33_650M_UR50D`) runs in fp16 and needs about 4 GB of VRAM at the
-batch size set in `p3_01_esm.py`; it falls back to CPU, slowly.
+scikit-learn 1.9.0, biopython 1.88, pyfamsa 0.7.0, matplotlib 3.11.1,
+torch 2.5.1+cu121, transformers 5.17.0. ESM-2 (`esm2_t33_650M_UR50D`) runs in
+fp16 and needs about 4 GB of VRAM at the batch size set in `p3_01_esm.py`; it
+falls back to CPU, slowly.
 
-No multiple-sequence-alignment tool is required. Alignment is reference-anchored
-and pairwise, through Biopython's `PairwiseAligner`, because MAFFT, MUSCLE and
-BLAST were unavailable in the environment this was developed in. That is a
-deliberate constraint and a limitation: see the Phase 1 report.
+### Alignment, and why it is pairwise
+
+Variant calls are made against **reference-anchored pairwise alignment**, through
+Biopython's `PairwiseAligner` with BLOSUM62 and free terminal gaps. That is a
+deliberate design choice, not a constraint: it keeps every residue directly
+comparable to reference coordinates with no column-mapping step, and free
+terminal gaps stop the many partial coding sequences from being penalised for
+starting late or ending early. Target genes are identified from GenBank
+annotation rather than by similarity search, so no sequence is assigned to a
+gene by homology alone.
+
+Because that choice resolves each indel without reference to the rest of the
+population, it is tested rather than asserted. `p1_05_msa_check.py` builds a
+codon-aware multiple alignment over the same data — proteins aligned with FAMSA
+through `pyfamsa`, codons induced from the protein alignment in the standard
+pal2nal construction — and compares the two schemes variant by variant. The
+multiple alignment recovers **all 747** pairwise variants, loses none, adds five
+single-isolate variants, moves 21 in count or coverage with a largest frequency
+shift of **0.0137**, and changes **no catalogued entry**. The comparison is
+released as `reports/phase4/msa_sensitivity.json`.
+
+The aligner is pinned to a UPGMA guide tree on a single thread. This matters:
+`pyfamsa` defaults to all available cores and a multi-threaded run returns a
+*different* alignment, so an unpinned re-run would not reproduce the numbers
+above.
+
+The pN/pS estimates depend on the alignment in a different way — a variant call
+reports an amino-acid change at a reference position, while pN/pS compares whole
+codons, so a displaced gap can turn a synonymous difference into a
+nonsynonymous one — and are therefore checked separately by
+`p2_04_selection_msa_check.py`. It re-derives pN/pS with the mapping taken from
+the codon-aware alignment, importing its arithmetic from `p2_02_selection.py`
+so that only the alignment differs; run with the pairwise mapping as a control
+it reproduces all eight committed per-gene values exactly. Every gene reported
+as an estimate is unchanged: the four HSV-1 genes move by exactly zero, HSV-2
+UL30 by −0.0014, and the Aim 2 contrast is identical at **+0.1980 [+0.1664,
++0.2361], 100% support**. The only material movement is HSV-2 UL23, 2.4561 to
+2.0971, in the gene that fails the reliability rule on both counts and carries
+no claim either way.
 
 ## Layout
 
@@ -71,10 +125,27 @@ deliberate constraint and a limitation: see the Phase 1 report.
 | `data/raw/pdb/` | The PDB entries used, as fetched |
 | `data/interim/` | CDS quality control, isolate metadata, patient-collapse decisions |
 | `data/processed/` | Analysis tables and features |
-| `data/release/` | **Deposition artefacts** — frozen accession list, master variant table, reclassification table, `DATA_DICTIONARY.md` |
+| `data/release/` | **Deposition artefacts** — see below |
 | `reports/phase0..4/` | One report per phase, with machine-readable summaries beside each |
 | `reports/*.log` | Stage run logs for the ESM scoring, the verifier and the branch re-run |
 | `scripts/` | The pipeline, one script per stage, prefixed by phase |
+
+### Released artefacts
+
+| File | Content |
+| --- | --- |
+| `data/release/reclassification_table.tsv` | Interpretive flags for all 644 catalogued substitutions, with frequency, Wilson interval and ascertainment diagnostics |
+| `data/release/master_variant_table.tsv` | Per-variant frequencies, intervals and diagnostics for all 1,263 variants, catalogued or observed, with features wherever computable |
+| `data/release/accession_list.tsv` | All 1,143 retrieved accessions with the disposition of each, and the frozen query terms and dates |
+| `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates and the 41 common unphenotyped substitutions — drug, value, assay, strain generation, record-level tier, and the DOI of the primary study |
+| `data/release/DATA_DICTIONARY.md` | Column definitions for every released table, with enumerated values and their counts |
+
+The alignment comparisons live in `reports/phase4/msa_sensitivity.json`
+(variant calls) and `reports/phase2/selection_msa_check.json` (pN/pS). Three
+further checks are worth knowing about separately: `requery_check.json`
+(the frozen queries re-run after the freeze, with the counts beside the frozen
+ones), `primary_refs.json` (the primary-reference audit summarised), and
+`figures/figure_data.json` (every plotted value for all three figures).
 
 ## What is committed and why
 
@@ -108,37 +179,59 @@ commit them.
 always be committed — several are cited directly by the reports and one,
 `esm2_scores.tsv`, takes a GPU to regenerate.
 
-Start at [`data/release/DATA_DICTIONARY.md`](data/release/DATA_DICTIONARY.md) if
-you want to use the tables, and at
-[`reports/phase4/MANUSCRIPT.md`](reports/phase4/MANUSCRIPT.md) if you want the
-argument.
-
 ## How to read the claims in this repository
 
-Three things are easy to get wrong here, and the reports are written to prevent
+Four things are easy to get wrong here, and the reports are written to prevent
 each one.
 
 **Aim 1 and Aim 4 operate on nearly disjoint sets.** 128 of 644 catalogued
 mutations are observed in circulating virus, but only **14 of 119** phenotyped
-Tier A variants are. Frequency answers "is this catalogued mutation actually a
+tier A variants are. Frequency answers "is this catalogued mutation actually a
 common polymorphism?" It does not answer "how resistant is this variant?"
 Conflating them is the single easiest mistake to make with these results.
 
 **A frequency is only as good as its ascertainment.** Three variants initially
 looked like circulating resistance alleles. Two were artefacts of one
 submission each; the third is a genuine 5% polymorphism whose 2.3× fold change
-turns out to be a foscarnet reading on a thymidine-kinase substitution. Every frequency in the reclassification table carries
-`max_study_share`, `loso_min_freq` and `study_dominated` for this reason, and
-they should be read alongside the frequency, never after it.
+turns out to be a foscarnet reading on a thymidine-kinase substitution. Every
+frequency in the reclassification table carries `max_study_share`,
+`loso_min_freq` and `study_dominated` for this reason, and they should be read
+alongside the frequency, never after it.
 
 **Leave-one-gene-out does not have a zero null here.** Permuting labels within
 groups gives a null centred at −0.16 to −0.29, because removing a gene shifts
 the training mean away from the held-out gene's own mean. Scoring that scheme
-against zero inverts the conclusion for the weaker feature sets. Position-blocks
-cross-validation carries the headline results, and its null is near zero for the
-feature groups that have signal (−0.014 to +0.079) — but not for frequency
-(−0.167) or conservation (−0.115), which have a negative null under both
-schemes.
+against zero inverts the conclusion for the weaker feature sets.
+Position-blocks cross-validation carries the headline results, and its null is
+near zero for the feature groups that have signal (−0.014 to +0.079) — but not
+for frequency (−0.167) or conservation (−0.115), which have a negative null
+under both schemes.
+
+**"Unphenotyped" means no number, not no evidence.** The 41 common
+unphenotyped substitutions all have primary phenotype records; what none of
+them has is a measured fold change. Those records are qualitative calls, and in
+39 of the 41 every call is a polymorphism call. Two — HSV-2 UL30 E678G and
+HSV-1 UL23 A192V — carry a resistant call in one study and polymorphism calls
+in others, which puts them at the front of the queue rather than outside it.
+`primary_reference_table.tsv` has the record-level detail.
+
+### How far the primary sources were checked
+
+Phenotype values reach this work through HerpesDRG, and the paper's claims about
+particular substitutions should be traceable past it. For the 48 entries the
+paper names individually, every contributing record was resolved to the study it
+is attributed to — **21 distinct primary studies, covering all 48, none
+unattributed** — and all 21 were confirmed against Crossref and PubMed.
+
+That is bibliographic verification, and it is not the same as reading the
+measurement out of the paper. Only 4 of the 21 have free full text. Where full
+text was available the recorded values were checked against it and matched. For
+the other 17 the recorded value stands unread, so a transcription error inside
+the catalogue would not be caught by anything here. The seven reclassification
+proposals are offered in the form least sensitive to that limitation: each names
+the substitution, the value on record, the assay and the paper, so any one of
+them can be checked against its source, and settled outright in a recombinant
+background.
 
 ## Pre-declaration
 

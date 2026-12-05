@@ -1,0 +1,324 @@
+{
+  "aim2_contrast": {
+    "HSV1": {
+      "msa": {
+        "UL23_pN_pS": 0.3709765095802362,
+        "UL30_pN_pS": 0.1730193592731131,
+        "ci_high": 0.23611997844380558,
+        "ci_low": 0.1663903159421068,
+        "difference": 0.1979571503071231,
+        "fraction_of_resamples_UL23_higher": 1.0
+      },
+      "pairwise": {
+        "UL23_pN_pS": 0.3709765095802362,
+        "UL30_pN_pS": 0.17301901482081017,
+        "ci_high": 0.23611997844380558,
+        "ci_low": 0.1663903159421068,
+        "difference": 0.19795749475942603,
+        "fraction_of_resamples_UL23_higher": 1.0
+      }
+    },
+    "HSV2": {
+      "msa": {
+        "skipped": "one or both genes unreliable"
+      },
+      "pairwise": {
+        "skipped": "one or both genes unreliable"
+      }
+    }
+  },
+  "aligner_msa": "FAMSA via pyfamsa, guide_tree=upgma, threads=1",
+  "arithmetic": "imported from p2_02_selection.py; only the reference-position to isolate-codon mapping differs",
+  "control": [
+    {
+      "committed": 0.371,
+      "gene": "HSV1:UL23",
+      "match": true,
+      "n_isolates_committed": 239,
+      "n_isolates_recomputed": 239,
+      "recomputed": 0.371
+    },
+    {
+      "committed": 0.173,
+      "gene": "HSV1:UL30",
+      "match": true,
+      "n_isolates_committed": 300,
+      "n_isolates_recomputed": 300,
+      "recomputed": 0.173
+    },
+    {
+      "committed": 0.1809,
+      "gene": "HSV1:UL5",
+      "match": true,
+      "n_isolates_committed": 251,
+      "n_isolates_recomputed": 251,
+      "recomputed": 0.1809
+    },
+    {
+      "committed": 0.1399,
+      "gene": "HSV1:UL52",
+      "match": true,
+      "n_isolates_committed": 299,
+      "n_isolates_recomputed": 299,
+      "recomputed": 0.1399
+    },
+    {
+      "committed": 2.4561,
+      "gene": "HSV2:UL23",
+      "match": true,
+      "n_isolates_committed": 160,
+      "n_isolates_recomputed": 160,
+      "recomputed": 2.4561
+    },
+    {
+      "committed": 0.4907,
+      "gene": "HSV2:UL30",
+      "match": true,
+      "n_isolates_committed": 253,
+      "n_isolates_recomputed": 253,
+      "recomputed": 0.4907
+    },
+    {
+      "committed": 0.1671,
+      "gene": "HSV2:UL5",
+      "match": true,
+      "n_isolates_committed": 247,
+      "n_isolates_recomputed": 247,
+      "recomputed": 0.1671
+    },
+    {
+      "committed": 0.5417,
+      "gene": "HSV2:UL52",
+      "match": true,
+      "n_isolates_committed": 225,
+      "n_isolates_recomputed": 225,
+      "recomputed": 0.5417
+    }
+  ],
+  "control_pairwise_reproduces_committed": true,
+  "genes_where_msa_outside_pairwise_ci": [],
+  "genes_where_reliability_flag_changes": [],
+  "max_abs_delta_pN_pS": 0.3589758630527431,
+  "n_bootstrap": 1000,
+  "n_genes": 8,
+  "per_gene": {
+    "HSV1:UL23": {
+      "delta_pN_pS": 0.0,
+      "msa": {
+        "Sd": 620.0,
+        "ci": [
+          0.33766158203827457,
+          0.4067680429017519
+        ],
+        "n_isolates": 239,
+        "pN_pS": 0.3709765095802362,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.498
+      },
+      "msa_within_pairwise_ci": true,
+      "pairwise": {
+        "Sd": 620.0,
+        "ci": [
+          0.33766158203827457,
+          0.4067680429017519
+        ],
+        "n_isolates": 239,
+        "pN_pS": 0.3709765095802362,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.498
+      },
+      "reliable_agrees": true
+    },
+    "HSV1:UL30": {
+      "delta_pN_pS": 3.444523029305646e-07,
+      "msa": {
+        "Sd": 1535.5,
+        "ci": [
+          0.16051749582660063,
+          0.18541518776263266
+        ],
+        "n_isolates": 300,
+        "pN_pS": 0.1730193592731131,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.466
+      },
+      "msa_within_pairwise_ci": true,
+      "pairwise": {
+        "Sd": 1535.5,
+        "ci": [
+          0.16051717633297433,
+          0.18541481860379216
+        ],
+        "n_isolates": 300,
+        "pN_pS": 0.17301901482081017,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.466
+      },
+      "reliable_agrees": true
+    },
+    "HSV1:UL5": {
+      "delta_pN_pS": 0.0,
+      "msa": {
+        "Sd": 955.0,
+        "ci": [
+          0.1590622973080653,
+          0.20546090281477808
+        ],
+        "n_isolates": 251,
+        "pN_pS": 0.18085902522006095,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.572
+      },
+      "msa_within_pairwise_ci": true,
+      "pairwise": {
+        "Sd": 955.0,
+        "ci": [
+          0.1590622973080653,
+          0.20546090281477808
+        ],
+        "n_isolates": 251,
+        "pN_pS": 0.18085902522006095,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.572
+      },
+      "reliable_agrees": true
+    },
+    "HSV1:UL52": {
+      "delta_pN_pS": 0.0,
+      "msa": {
+        "Sd": 2014.0,
+        "ci": [
+          0.12805055718714264,
+          0.15437084265574155
+        ],
+        "n_isolates": 299,
+        "pN_pS": 0.13985240977252245,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.514
+      },
+      "msa_within_pairwise_ci": true,
+      "pairwise": {
+        "Sd": 2014.0,
+        "ci": [
+          0.12805055718714264,
+          0.15437084265574155
+        ],
+        "n_isolates": 299,
+        "pN_pS": 0.13985240977252245,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.514
+      },
+      "reliable_agrees": true
+    },
+    "HSV2:UL23": {
+      "delta_pN_pS": -0.3589758630527431,
+      "msa": {
+        "Sd": 38.0,
+        "ci": [
+          1.5090079065980972,
+          3.0466045899746312
+        ],
+        "n_isolates": 160,
+        "pN_pS": 2.0971277167295588,
+        "reliable": false,
+        "top5_site_share_of_nonsyn": 0.783
+      },
+      "msa_within_pairwise_ci": true,
+      "pairwise": {
+        "Sd": 32.0,
+        "ci": [
+          1.7444273931443546,
+          3.673843431836492
+        ],
+        "n_isolates": 160,
+        "pN_pS": 2.456103579782302,
+        "reliable": false,
+        "top5_site_share_of_nonsyn": 0.794
+      },
+      "reliable_agrees": true
+    },
+    "HSV2:UL30": {
+      "delta_pN_pS": -0.0013783210372602106,
+      "msa": {
+        "Sd": 279.8,
+        "ci": [
+          0.4084920592714882,
+          0.6091094660320865
+        ],
+        "n_isolates": 253,
+        "pN_pS": 0.489284821715187,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.545
+      },
+      "msa_within_pairwise_ci": true,
+      "pairwise": {
+        "Sd": 275.3,
+        "ci": [
+          0.4088641736130641,
+          0.6121919005460524
+        ],
+        "n_isolates": 253,
+        "pN_pS": 0.4906631427524472,
+        "reliable": true,
+        "top5_site_share_of_nonsyn": 0.549
+      },
+      "reliable_agrees": true
+    },
+    "HSV2:UL5": {
+      "delta_pN_pS": 0.0,
+      "msa": {
+        "Sd": 386.0,
+        "ci": [
+          0.13993466906836372,
+          0.1963641869095941
+        ],
+        "n_isolates": 247,
+        "pN_pS": 0.1671296562415965,
+        "reliable": false,
+        "top5_site_share_of_nonsyn": 0.733
+      },
+      "msa_within_pairwise_ci": true,
+      "pairwise": {
+        "Sd": 386.0,
+        "ci": [
+          0.13993466906836372,
+          0.1963641869095941
+        ],
+        "n_isolates": 247,
+        "pN_pS": 0.1671296562415965,
+        "reliable": false,
+        "top5_site_share_of_nonsyn": 0.733
+      },
+      "reliable_agrees": true
+    },
+    "HSV2:UL52": {
+      "delta_pN_pS": 0.002039102854813235,
+      "msa": {
+        "Sd": 328.0,
+        "ci": [
+          0.48244880710382176,
+          0.6240687747933985
+        ],
+        "n_isolates": 225,
+        "pN_pS": 0.5437508039712388,
+        "reliable": false,
+        "top5_site_share_of_nonsyn": 0.61
+      },
+      "msa_within_pairwise_ci": true,
+      "pairwise": {
+        "Sd": 326.0,
+        "ci": [
+          0.4803588099428306,
+          0.6208848638774004
+        ],
+        "n_isolates": 225,
+        "pN_pS": 0.5417117011164255,
+        "reliable": false,
+        "top5_site_share_of_nonsyn": 0.616
+      },
+      "reliable_agrees": true
+    }
+  },
+  "question": "Do the pN/pS estimates depend on the alignment scheme?",
+  "seed": 20261102
+}
