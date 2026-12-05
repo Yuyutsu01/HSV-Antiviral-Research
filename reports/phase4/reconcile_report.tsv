@@ -287,6 +287,42 @@ table	and both are above 50%	True	True	pass
 table	the abstract scopes the MCC ceiling to the primary set	True	True	pass
 table	the secondary set exceeds that ceiling, so the scope is needed	True	True	pass
 table	the secondary ceiling is 0.4377	0.4377	0.4377	pass
+table	entries whose strongest evidence is a clinical isolate	445	445	pass
+table	entries with no clinical isolate behind them	199	199	pass
+table	the introduction splits the catalogue by route, not by patient isolate	True	True	pass
+table	and it no longer defines an entry as a patient isolate	False	False	pass
+table	the introduction does not claim the comparison virus was never selected	False	False	pass
+table	majority alleles among the catalogued substitutions	11	11	pass
+table	only one majority allele carries a value above two-fold	1	1	pass
+table	and it is HSV-2 UL23 G39E	['HSV2', 'UL23', 'G39E']	['HSV2', 'UL23', 'G39E']	pass
+table	its above-threshold value is 2.4 against penciclovir	[('Penciclovir', '2.4')]	[('Penciclovir', '2.4')]	pass
+table	so ten of the eleven carry no value above two-fold	10	10	pass
+table	the introduction says the catalogue mostly labels them correctly	True	True	pass
+table	2.2 declines to call the retained set independent isolates	True	True	pass
+table	and the introduction no longer contradicts it	False	False	pass
+table	UL23 catalogued substitutions	265	265	pass
+table	UL30 catalogued substitutions	353	353	pass
+table	so polymerase carries more entries than thymidine kinase	True	True	pass
+table	UL23 substitutions above two-fold	70	70	pass
+table	UL30 substitutions above two-fold	74	74	pass
+table	and polymerase leads on that count too	True	True	pass
+table	HSV-1 thymidine kinase length	376	376	pass
+table	HSV-1 DNA polymerase length	1235	1235	pass
+table	the introduction states the density, not a count of entries	True	True	pass
+table	and no longer says thymidine kinase dominates the catalogues	False	False	pass
+table	genes with a resolved active site	['HSV1:UL23', 'HSV1:UL30', 'HSV1:UL5', 'HSV2:UL23', 'HSV2:UL30', 'HSV2:UL5']	['HSV1:UL23', 'HSV1:UL30', 'HSV1:UL5', 'HSV2:UL23', 'HSV2:UL30', 'HSV2:UL5']	pass
+table	and the unresolved one is primase in both viruses	['HSV1:UL52', 'HSV2:UL52']	['HSV1:UL52', 'HSV2:UL52']	pass
+table	UL5 has ligand contacts, so resolution is not unique to UL23	True	True	pass
+table	the introduction scopes the unresolved site to primase	True	True	pass
+table	and no longer calls UL23 the one gene with a resolved site	False	False	pass
+table	the introduction calls polymerase intermediate rather than signal-free	True	True	pass
+table	3.6.2 names the bound ligands	True	True	pass
+table	4 does not tie the result to structural resolution alone	False	False	pass
+table	4 names helicase as resolved but skill-free	True	True	pass
+table	helicase has a resolved site	1	1	pass
+table	and still does not clear its own floor by a usable margin	True	True	pass
+table	primase has no resolved site	0	0	pass
+table	and ranks below its own floor	True	True	pass
 table	prose same-gene pairs within 50 residues	356	356	pass
 table	prose such pairs in different blocks	139	139	pass
 table	prose closest pair across a block boundary	3	3	pass

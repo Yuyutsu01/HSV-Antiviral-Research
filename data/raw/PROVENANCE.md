@@ -19,7 +19,7 @@
 Pletz MW, Khanna N, Leuzinger K, Panning M. *Herpes simplex virus and drug
 resistance — comprehensive update on resistance mutations and implications for
 clinical management: a narrative review.* Clin Microbiol Infect.
-2025;31(11):1484–1490. doi:10.1016/j.cmi.2025.04.046
+2025;31(9):1484–1490. doi:10.1016/j.cmi.2025.04.046
 
 **Licence:** CC BY 4.0 (open access). Reuse permitted with attribution.
 

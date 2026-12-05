@@ -52,26 +52,33 @@ variant interpretation
 ## 1. Introduction
 
 A resistance catalogue is a record of what was looked for and found, not of
-what is common. An entry means that someone sequenced an isolate from a patient
-whose infection failed to respond, identified a substitution, and published it.
-Nothing in that chain establishes how frequently the same substitution occurs
-in circulating virus that was never selected for by treatment failure.
+what is common. Entries reach it by two routes: a substitution seen in an
+isolate from a patient whose infection failed to respond, and a substitution
+engineered or selected in the laboratory and phenotyped there. Of the 644
+substitutions examined here, 445 have a clinical isolate as their strongest
+evidence and 199 do not. Neither route establishes how frequently the same
+substitution occurs in the unselected virus that public genome submissions
+represent.
 
 That omission has measurable consequences. Among the catalogued herpes simplex
-virus (HSV) resistance entries examined here, eleven substitutions turn out to
-be the commonest residue at their position in circulating virus. For those
-eleven, the catalogue has recorded a property of the chosen reference sequence
-rather than a property of the virus. A clinical laboratory that genotypes an
-isolate, matches a substitution to such an entry and reports resistance would
-be reporting the reference.
+virus (HSV) entries examined here, eleven substitutions turn out to be the
+commonest residue at their position in circulating virus. For those eleven the
+catalogue has recorded a property of the chosen reference sequence rather than
+a property of the virus. The catalogue is largely candid about it: ten of the
+eleven carry only polymorphism calls or a fold change of one, and just one,
+HSV-2 UL23 G39E, carries a value above the two-fold threshold — 2.4-fold
+against penciclovir. The exposure is therefore not that the catalogue asserts
+resistance for them, but that presence in a catalogue is read as a resistance
+call: a laboratory or a tool that matches a substitution to an entry without
+reading that entry's own phenotype would be reporting the reference.
 
 The gap has persisted because the two kinds of evidence are held in different
 places and are produced by different communities. Phenotypes live in the
 primary virological literature and in curated genotyping resources such as
-HerpesDRG [1] and in recent comprehensive updates of the
-resistance-mutation literature [2]. Population allele frequencies require assembling, curating and
-aligning public genome submissions, de-duplicating them to independent
-isolates, and estimating frequencies with intervals that behave at small
+HerpesDRG [1] and in recent comprehensive updates of the resistance-mutation
+literature [2]. Population allele frequencies require assembling, curating and
+aligning public genome submissions, de-duplicating them as far as sequence
+identity allows, and estimating frequencies with intervals that behave at small
 counts. Neither task is neglected through carelessness; they are simply
 separate, and the second is the one undertaken here.
 
@@ -89,21 +96,23 @@ the four genes that carry almost all catalogued HSV resistance, and
 recontextualise the catalogue accordingly. The second is to test whether
 thymidine kinase, which is dispensable for replication in culture, is under
 detectably weaker purifying selection than DNA polymerase, which is not — a
-population-genetic explanation for why thymidine kinase dominates resistance
-catalogues. The third is to establish the helicase–primase baseline while it
-can still be established. The fourth asks a question that the first three make
-answerable: does population frequency predict measured resistance, and if not,
-what does?
+population-genetic explanation for why thymidine kinase accumulates catalogued
+substitutions so much more densely: 265 across its 376 residues, against 353
+across the 1,235 of polymerase. The third is to establish the helicase–primase
+baseline while it can still be established. The fourth asks a question that the
+first three make answerable: does population frequency predict measured
+resistance, and if not, what does?
 
 The fourth aim is reported with its boundaries intact. We find that structural
-context predicts measured fold change well, that the signal is concentrated in
-the one gene where a bound nucleoside resolves the active site, and that a
-model can rank variants well while making no usable decision at the threshold
-it was declared against. Those boundaries are as much the result as the
-headline number is. The analysis plan, including the primary metric, the
-two-fold threshold and the commitment to report a negative fourth-aim result,
-was fixed before data acquisition; it was not deposited with a third party, and
-we do not describe it as a pre-registration.
+context ranks the two-fold resistant class well, that the ranking is strongest
+in thymidine kinase, intermediate in DNA polymerase, and absent in helicase and
+primase — of which only primase lacks a resolved active site — and that a model
+can rank variants well while making no usable decision at the threshold it was
+declared against. Those boundaries are as much the result as the headline
+number is. The analysis plan, including the primary metric, the two-fold
+threshold and the commitment to report a negative fourth-aim result, was fixed
+before data acquisition; it was not deposited with a third party, and we do not
+describe it as a pre-registration.
 
 ---
 
@@ -1179,13 +1188,14 @@ ranking whatsoever scores 1.000, and the value measures nothing about the model.
 It is shown rather than dropped, because omitting it would leave the breakdown
 summing to 101 against a 119 used everywhere else.
 
-Thymidine kinase, with a well-resolved nucleoside pocket, is where the ranking
-is strongest: 0.988 against a floor of 0.84 on 31 HSV-1 labels and 1.000 against
-0.67 on 12 HSV-2 labels. On samples this small that is a strong ranking result,
-not a solved problem — 31 and 12 labels cannot establish that the gene is
-generally predictable. Polymerase is intermediate. Helicase and primase both
-show no skill, and primase scores *below* both its prevalence floor and the
-frequency baseline.
+Thymidine kinase, whose substrate pocket is resolved with thymidine
+monophosphate and ADP bound in `1vtk`, is where the ranking is strongest: 0.988
+against a floor of 0.84 on 31 HSV-1 labels and 1.000 against 0.67 on 12 HSV-2
+labels. On samples this small that is a strong ranking result, not a solved
+problem — 31 and 12 labels cannot establish that the gene is generally
+predictable. Polymerase is intermediate. Helicase and primase both show no
+skill, and primase scores *below* both its prevalence floor and the frequency
+baseline.
 
 **The two failing genes fail for different reasons, and only one of them fails
 for the reason the structural account would predict.** All 6 HSV-1 UL52 labels
@@ -1947,20 +1957,22 @@ treatment history, and was interrogated only at catalogued positions, so these
 are statements about it rather than estimates of global prevalence.
 
 Thymidine kinase is under markedly weaker purifying selection than DNA
-polymerase, which offers a population-genetic account of why it dominates
-resistance catalogues. Catalogued helicase–primase resistance is effectively
-absent from these isolates, establishing a pre-therapeutic baseline — for this
-sample and for the catalogued substitutions — while one can still be
-established.
+polymerase, which offers a population-genetic account of why it carries
+catalogued substitutions so much more densely. Catalogued helicase–primase
+resistance is effectively absent from these isolates, establishing a
+pre-therapeutic baseline — for this sample and for the catalogued substitutions
+— while one can still be established.
 
 Structural context predicts measured resistance considerably better than
-population frequency, and it is the only feature group that does so consistently —
-best at every temporal cut-off and transferring between the two viruses. But the
-result holds in the genes where a bound ligand resolves the active site and not
-in those where it does not, and the model that ranks variants well makes no usable
-decision at the pre-declared two-fold threshold. The appropriate use of this work
-is therefore the released reclassification table and the phenotyping-priority list
-derived from it, not a variant score.
+population frequency, and it is the only feature group that does so
+consistently — best at every temporal cut-off and transferring between the two
+viruses. But the result does not track structural resolution alone: thymidine
+kinase ranks best, polymerase is intermediate, and helicase shows no skill
+despite having a resolved site, while primase, the one gene without one, ranks
+below its own floor. The model that ranks variants well makes no usable
+decision at the pre-declared two-fold threshold. The appropriate use of this
+work is therefore the released reclassification table and the
+phenotyping-priority list derived from it, not a variant score.
 
 ## Declarations
 

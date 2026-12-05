@@ -414,6 +414,148 @@ chk('the secondary set exceeds that ceiling, so the scope is needed',
     _secmcc>0.31,True)
 chk('the secondary ceiling is 0.4377',round(_secmcc,4),0.4377,0.00006)
 
+# ---- the Introduction's claims about what the catalogue is
+_intro=PAPERTEXT.split('## 1. Introduction')[1].split('## 2. ')[0]
+
+# 1.1: an entry is not necessarily a patient isolate. evidence_tier records the
+# strongest evidence available, so the engineered and lab-selected tiers are
+# entries that no clinical isolate supports.
+_tiers={}
+for r in rec: _tiers[r['evidence_tier']]=_tiers.get(r['evidence_tier'],0)+1
+chk('entries whose strongest evidence is a clinical isolate',
+    _tiers.get('C_clinical_isolate'),445)
+chk('entries with no clinical isolate behind them',
+    _tiers.get('A_engineered',0)+_tiers.get('B_lab_selected',0),199)
+chk('the introduction splits the catalogue by route, not by patient isolate',
+    '445 have a clinical isolate as their strongest evidence and 199 do not'
+    in _intro,True)
+chk('and it no longer defines an entry as a patient isolate',
+    'An entry means that someone sequenced an isolate from a patient' in _intro,
+    False)
+# Section 5 says no retrieved record carries treatment history, so the
+# comparison population cannot be asserted to be treatment-naive.
+chk('the introduction does not claim the comparison virus was never selected',
+    'never selected for by treatment failure' in _intro,False)
+
+# 1.2: the catalogue mostly labels the eleven majority alleles correctly. The
+# risk is presence being read as a resistance call, not the catalogue asserting
+# resistance. Counted over the frozen catalogue's own values.
+_raw=[r for r in R('data/raw/herpesdrg-db.tsv') if r['status'].strip()=='A']
+_DRUGS=[c for c in _raw[0] if c in ('Ganciclovir','Aciclovir','Cidofovir',
+        'Foscarnet','Brincidofovir','Letermovir','Brivudine','Penciclovir',
+        'Tomeglovir','Maribavir','Cyclopropavir','Amenamevir','Pritelivir')]
+_nk=lambda v:v.upper().replace('-','')
+_idx={}
+for r in _raw:
+    _idx.setdefault((_nk(r['virus']),r['gene'].strip(),r['aa_change'].strip()),
+                    []).append(r)
+_maj=[r for r in rec if r['frequency_band']=='majority_allele']
+chk('majority alleles among the catalogued substitutions',len(_maj),11)
+def _over2(rows):
+    out=[]
+    for q in rows:
+        for d in _DRUGS:
+            v=q.get(d,'').strip()
+            if v and (v[0].isdigit() or v[0]=='.') and float(v)>2.0:
+                out.append((d,v))
+    return out
+_hot=[(r['virus'],r['gene'],r['aa_change'],_over2(
+        _idx.get((_nk(r['virus']),r['gene'],r['aa_change']),[])))
+      for r in _maj]
+_hot=[h for h in _hot if h[3]]
+chk('only one majority allele carries a value above two-fold',len(_hot),1)
+chk('and it is HSV-2 UL23 G39E',
+    list(_hot[0][:3]) if _hot else [],['HSV2','UL23','G39E'])
+chk('its above-threshold value is 2.4 against penciclovir',
+    sorted(_hot[0][3]) if _hot else [],[('Penciclovir','2.4')])
+chk('so ten of the eleven carry no value above two-fold',len(_maj)-len(_hot),10)
+chk('the introduction says the catalogue mostly labels them correctly',
+    'ten of the eleven carry only polymorphism calls or a fold change of one'
+    in _intro,True)
+
+# 1.3: Section 2.2 says de-duplication yields retained accessions, not
+# demonstrably independent isolates. The introduction claimed the latter.
+chk('2.2 declines to call the retained set independent isolates',
+    'retained accessions rather than demonstrably independent isolates'
+    in PAPERTEXT,True)
+chk('and the introduction no longer contradicts it',
+    'de-duplicating them to independent isolates' in _intro,False)
+
+# 1.5: thymidine kinase does not dominate the catalogue by count -- polymerase
+# carries more substitutions, and more of them above two-fold. What UL23
+# dominates is density per residue.
+_g={}
+for r in rec: _g[r['gene']]=_g.get(r['gene'],0)+1
+chk('UL23 catalogued substitutions',_g.get('UL23'),265)
+chk('UL30 catalogued substitutions',_g.get('UL30'),353)
+chk('so polymerase carries more entries than thymidine kinase',
+    _g['UL30']>_g['UL23'],True)
+_fc2={}
+for r in rec:
+    v=r['max_fold_change'].strip()
+    if v and float(v)>2.0: _fc2[r['gene']]=_fc2.get(r['gene'],0)+1
+chk('UL23 substitutions above two-fold',_fc2.get('UL23'),70)
+chk('UL30 substitutions above two-fold',_fc2.get('UL30'),74)
+chk('and polymerase leads on that count too',_fc2['UL30']>_fc2['UL23'],True)
+_aa={}
+for _v in ('HSV1','HSV2'):
+    _nm=None
+    for _ln in open('data/raw/reference/%s_cds_aa.fasta'%_v,
+                       encoding='utf-8'):
+        if _ln.startswith('>'):
+            _nm=_ln; _g2=re.search(r'\[gene=([^\]]+)\]',_ln)
+            _nm=_g2.group(1) if _g2 else None
+            if _nm: _aa[(_v,_nm)]=''
+        elif _nm: _aa[(_v,_nm)]+=_ln.strip()
+chk('HSV-1 thymidine kinase length',len(_aa[('HSV1','UL23')].rstrip('*')),376)
+chk('HSV-1 DNA polymerase length',len(_aa[('HSV1','UL30')].rstrip('*')),1235)
+chk('the introduction states the density, not a count of entries',
+    '265 across its 376 residues, against 353 across the 1,235 of polymerase'
+    in _intro,True)
+chk('and no longer says thymidine kinase dominates the catalogues',
+    'dominates resistance catalogues' in PAPERTEXT,False)
+
+# 1.6: three of the four genes have a resolved site. Only UL52 does not, which
+# is what 3.6.1 already said.
+_st=J('reports/phase3/structure_summary.json')
+chk('genes with a resolved active site',
+    sorted(k for k,v in _st.items() if v['site_resolved']==1),
+    ['HSV1:UL23','HSV1:UL30','HSV1:UL5','HSV2:UL23','HSV2:UL30','HSV2:UL5'])
+chk('and the unresolved one is primase in both viruses',
+    sorted(k for k,v in _st.items() if v['site_resolved']==0),
+    ['HSV1:UL52','HSV2:UL52'])
+chk('UL5 has ligand contacts, so resolution is not unique to UL23',
+    _st['HSV1:UL5']['n_contacts']>0 and _st['HSV1:UL30']['n_contacts']>0,True)
+chk('the introduction scopes the unresolved site to primase',
+    'of which only primase lacks a resolved active site' in _intro,True)
+chk('and no longer calls UL23 the one gene with a resolved site',
+    'the one gene where a bound nucleoside resolves the active site'
+    in _intro,False)
+# The ranking is not confined to UL23 either: HSV-1 UL30 lifts +0.200 over its
+# own floor, above the overall +0.185, so "concentrated" needed replacing.
+chk('the introduction calls polymerase intermediate rather than signal-free',
+    'intermediate in DNA polymerase' in _intro,True)
+# 1vtk binds TMP and ADP -- nucleotides. The prose names them now.
+chk('3.6.2 names the bound ligands',
+    'thymidine monophosphate and ADP bound in `1vtk`' in PAPERTEXT,True)
+
+# 4: the same defect was in the discussion. UL5 has a resolved site (40
+# contacts) and still shows no skill, so the result does not follow resolution.
+chk('4 does not tie the result to structural resolution alone',
+    'the result holds in the genes where a bound ligand resolves the active'
+    ' site and not in those where it does not' in PAPERTEXT,False)
+chk('4 names helicase as resolved but skill-free',
+    'helicase shows no skill despite having a resolved site' in PAPERTEXT,True)
+# Derived from the same breakdown the T13 cells are checked against, so the
+# claim moves with the metrics rather than with a literal in this file.
+_u5=gb['HSV1:UL5']; _u52=gb['HSV1:UL52']
+chk('helicase has a resolved site',_st['HSV1:UL5']['site_resolved'],1)
+chk('and still does not clear its own floor by a usable margin',
+    _u5['best_model_ap']-_u5['prevalence']<0.05,True)
+chk('primase has no resolved site',_st['HSV1:UL52']['site_resolved'],0)
+chk('and ranks below its own floor',
+    _u52['best_model_ap']<_u52['prevalence'],True)
+
 # ---- prose claims with no table behind them
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -51,7 +51,7 @@ measured fold change better than population frequency. They do, but the finding
 that matters is narrower: distance to the bound ligand and solvent accessibility
 reach an average precision of 0.916 against a no-skill floor of 0.731, while
 population frequency reaches 0.748 — **at its own floor**. The structural
-signal is confined to thymidine kinase, where a nucleoside pocket is resolved
+signal is strongest in thymidine kinase, whose substrate pocket is resolved with thymidine monophosphate and ADP bound
 (AP 0.988); it disappears for helicase and primase (0.583 and 0.444), and for
 primase the active site is demonstrably unresolved. It survives a retrospective
 temporal test with contemporary features: across five nested hold-outs

@@ -556,7 +556,7 @@ and more useful:
 | HSV-1 UL52 | 6 | 0.50 | **0.444** | 0.500 |
 | HSV-2 UL30 | 18 | 1.00 | 1.000, uninformative | 1.000, uninformative |
 
-Thymidine kinase, with a well-resolved nucleoside pocket, is where the ranking
+Thymidine kinase, whose substrate pocket is resolved with thymidine monophosphate and ADP bound in `1vtk`, is where the ranking
 is strongest — though on 31 and 12 labels that is a strong result, not a solved
 gene. Polymerase is intermediate. Helicase and primase show no skill, and
 primase scores *below* its own prevalence floor.
@@ -880,7 +880,7 @@ fails if any disagrees.
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **321 checks**, and a
+processed table or committed summary it came from: **394 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the
