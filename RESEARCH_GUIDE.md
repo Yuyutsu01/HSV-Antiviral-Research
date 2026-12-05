@@ -353,7 +353,7 @@ of **+0.185**, not a 0.916-sized achievement.
 
 ## 6. How the experiment runs
 
-The whole study is 26 scripted stages, driven by a single runner:
+The whole study is 27 scripted stages, driven by a single runner:
 
 ```bash
 python scripts/run_all.py
@@ -860,6 +860,16 @@ dictionary is re-read from its source summary and compared, by
 `scripts/p4_05_verify.py`. It currently runs **269 checks** and the pipeline
 fails if any disagrees.
 
+The paper's tables are checked separately, by
+`scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
+`reports/phase4/PAPER.md` and compares each cell against the release table,
+processed table or committed summary it came from: **222 checks**, and a
+non-zero exit if any cell disagrees. The tables are read from the document on
+every run rather than from a stored copy, which matters more than it sounds:
+an earlier form of this check read a snapshot taken during drafting, so the
+renumbering caused by inserting two tables went unnoticed for as long as that
+snapshot was the input.
+
 This is not decoration. The gate has caught real errors that survived multiple
 readings:
 
@@ -887,7 +897,11 @@ python scripts/run_all.py             # run everything
 ```
 
 ```bash
-python scripts/p4_05_verify.py        # just the verification gate
+python scripts/p4_05_verify.py        # just the figure verification gate
+```
+
+```bash
+python scripts/p4_11_reconcile_paper.py   # just the paper table gate
 ```
 
 The network and GPU stages are skipped when their outputs exist, and those
@@ -909,7 +923,7 @@ Expect roughly 100 minutes for the three slow modelling stages.
 | `data/processed/feature_correlation_matrix.tsv` | Published in full |
 | `reports/phase4/figures/` | The three manuscript figures, plus every plotted value as JSON |
 | `reports/phase0/` … `phase4/` | Per-phase reports, including bugs found and fixed |
-| `scripts/` | The 26 pipeline stages and the verifier |
+| `scripts/` | The 27 pipeline stages and the verifier |
 
 ---
 

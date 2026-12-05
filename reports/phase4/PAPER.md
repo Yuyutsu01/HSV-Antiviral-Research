@@ -1685,7 +1685,7 @@ Table 19: Released artefacts
 | Re-query check | `reports/phase4/requery_check.json` | The frozen queries re-run after the freeze, with the counts beside the frozen ones and what relaxing the length bound would admit |
 | Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates and the 41 common unphenotyped substitutions, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
 | Figure source values | `reports/phase4/figures/figure_data.json` | Every plotted value for all three figures, so each panel can be checked against its source |
-| Pipeline | `scripts/` | 28 files: 26 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver and one unit test |
+| Pipeline | `scripts/` | 29 files: 27 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver and one unit test |
 
 Analyses were carried out in Python 3.11 with NumPy 2.4, SciPy 1.17,
 scikit-learn 1.9 and Matplotlib 3.11, with Biopython 1.88 [7] for sequence
