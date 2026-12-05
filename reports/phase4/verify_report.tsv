@@ -278,5 +278,6 @@ the manuscript no longer calls Sd a count of sites	False	False	pass
 the statistics section exists	True	True	pass
 the null's metric is named in 6.1	True	True	pass
 Phase 4 bootstrap size is stated	True	True	pass
+and the metrics without an interval are named	True	True	pass
 permutation replicate count is stated	True	True	pass
-guide states this gate's size	281	281	pass
+guide states this gate's size	282	282	pass

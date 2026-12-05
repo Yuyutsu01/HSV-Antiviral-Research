@@ -136,7 +136,17 @@ two parts:
    slopes of 0.77, 0.95 and 1.20; the failing feature sets have slopes near zero
    (frequency 0.06, conservation 0.17), which is a near-constant prediction
    rather than a miscalibrated one.
-6. **SHAP / permutation importance not computed.** The protocol made this
+6. **Bootstrap intervals cover four metrics, not every figure.** The protocol
+   asked for every figure to carry an interval resampled over mutations.
+   `bootstrap_ci()` in `p4_01_metrics.py` resamples average precision,
+   precision at 95% recall, the Matthews correlation and Spearman's rho.
+   Calibration slope and intercept and the non-primary AUROC are reported as
+   point estimates. Nothing in the results rests on an interval that was not
+   computed: AUROC carries no claim by declaration, and the calibration slopes
+   are read qualitatively — near zero for the failing feature sets, near one
+   for the three that survive correction — rather than compared against each
+   other.
+7. **SHAP / permutation importance not computed.** The protocol made this
    conditional. With only two structural features carrying the result, the
    correlation matrix and the staged feature-group comparison already answer
    what importance ranking would.

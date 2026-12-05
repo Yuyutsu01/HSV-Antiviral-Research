@@ -788,6 +788,184 @@ _s5=PAPERTEXT.split('## 5. Limitations')[1].split('## 6. ')[0]
 chk('Section 5 records the alignment that does not reproduce',
     'whose multiple alignment does not reproduce between calls' in _s5,True)
 
+# ---------------------------------------------------------------------------
+# 2.5-2.8: the method prose, read out of the scripts that implement it.
+_s25=PAPERTEXT.split('### 2.5 ')[1].split('### 2.6 ')[0]
+_s26=PAPERTEXT.split('### 2.6 ')[1].split('### 2.7 ')[0]
+_s27=PAPERTEXT.split('### 2.7 ')[1].split('### 2.8 ')[0]
+_s28=PAPERTEXT.split('### 2.8 ')[1].split('## 3. ')[0]
+
+# 2.5: study_dominated is a strict inequality, so "at least halves" overstated
+# the test by one boundary case.
+_recl=open('scripts/p2_01_reclassification.py',encoding='utf-8').read()
+_recl=re.sub(r'\s+',' ',_recl)
+chk('study_dominated is a strict inequality in the code',
+    'loso_min < 0.5 * freq' in _recl,True)
+chk('2.5 says more than halves',
+    'dropping a single study more than halves the' in _s25,True)
+chk('and no longer says at least halves',
+    'at least halves' in _s25,False)
+
+# 2.5: the ascertainment columns are filled for the catalogued entries only.
+_mast=R('data/release/master_variant_table.tsv')
+_obs=[r for r in _mast if r['observed']=='1']
+_filled=[r for r in _obs if r['n_studies_carrying'].strip()]
+chk('observed rows in the master table',len(_obs),747)
+chk('of which carry ascertainment diagnostics',len(_filled),128)
+chk('and the rest are blank',len(_obs)-len(_filled),619)
+chk('every filled row is a catalogued one',
+    sorted({r['in_catalogue'] for r in _filled}),['1'])
+chk('and they are the observed reclassification entries',
+    sum(1 for r in rec if r['observed']=='1'),len(_filled))
+chk('2.5 states the catalogued scope',
+    'computed for the 128 observed catalogued substitutions and left blank'
+    ' for the 619' in _s25,True)
+chk('2.5 no longer claims every frequency carries them',
+    'every frequency additionally carries' in _s25,False)
+
+# 2.6: the selection script forbids reading its ratio as a between-species
+# dN/dS, which the paper's own sentence had done.
+_sel=open('scripts/p2_02_selection.py',encoding='utf-8').read()
+chk('the selection script reports pN/pS',
+    'must not be read as dN/dS' in _sel,True)
+chk('2.6 names the statistic pN/pS',
+    'the reported statistic is the ratio $p_N/p_S$' in _s26,True)
+chk('and no longer calls it dN/dS',
+    'the reported statistic is the ratio $d_N/d_S$' in _s26,False)
+chk('the concentration numerator counts isolates, not fractional Nd',
+    'site_nonsyn[ri + 1] += 1' in _sel,True)
+chk('2.6 says so',
+    'counted as the number of isolates differing non-synonymously at each'
+    ' site' in _s26,True)
+
+# 2.6/2.8: the selection bootstrap re-seeds inside the per-gene function.
+_br=_sel.split('def bootstrap_ratio(')[1].split('def ')[0]
+chk('bootstrap_ratio constructs its own generator',
+    'random.Random(seed)' in _br,True)
+chk('2.8 does not claim one seeding for both bootstraps',
+    'seeded once per run.' in _s28,False)
+chk('2.8 says the selection bootstrap re-seeds per gene',
+    're-seeds from the same constant for each gene' in _s28,True)
+
+# 2.7: six baselines but five stages, because blosum_only is a subset of
+# properties_only rather than a group beside it.
+_bl=open('scripts/p3_04_baselines.py',encoding='utf-8').read()
+import ast as _ast
+# The two definitions are executed on their own, in order, so the gate reads
+# the sets the script builds rather than a copy of them. STAGES is written in
+# terms of FEATURE_SETS, so literal_eval alone cannot see it.
+_tree=_ast.parse(_bl)
+_defs=[_n for _n in _tree.body
+       if isinstance(_n,_ast.Assign) and isinstance(_n.targets[0],_ast.Name)
+       and _n.targets[0].id in ('FEATURE_SETS','STAGES')]
+chk('p3_04 defines the feature sets and the stages once each',
+    [_n.targets[0].id for _n in _defs],['FEATURE_SETS','STAGES'])
+_consts={}
+exec(compile(_ast.Module(body=_defs,type_ignores=[]),'p3_04','exec'),_consts)
+_FS=_consts['FEATURE_SETS']; _ST=_consts['STAGES']
+chk('feature sets defined',len(_FS),6)
+chk('staged models defined',len(_ST),5)
+chk('blosum_only is a subset of properties_only',
+    set(_FS['blosum_only'])<=set(_FS['properties_only']),True)
+chk('no stage adds exchangeability on its own',
+    [k for k in _ST if 'blosum' in k],[])
+chk('the stages are cumulative',
+    [set(_ST[k])>=set(_ST[j]) for k,j in zip(list(_ST)[1:],list(_ST))],
+    [True]*4)
+chk('2.7 counts five cumulative steps',
+    'the staged models proceed in **five** cumulative steps' in _s27,True)
+chk('2.7 no longer says the baselines are added in that order',
+    'the staged models add them in that order' in _s27,False)
+chk('both estimators impute with the training-fold median',
+    _bl.count('SimpleImputer(strategy="median")'),2)
+chk('only one standardises',_bl.count('StandardScaler()'),1)
+chk('2.7 says so',
+    'impute a missing feature with the median of the training fold' in _s27
+    and 'the ridge pipeline also standardises' in _s27,True)
+
+# 2.7: the variants the imputer exists for.
+_nostruct=[r for r in mod if not r['struct_rsa'].strip()]
+chk('model rows without structural coordinates',len(_nostruct),16)
+chk('of which in the primary tier A set',
+    sum(1 for r in _nostruct if r['tier']=='A'),6)
+chk('2.7 quotes both counts',
+    'the 6 variants of the primary 119 without structural coordinates'
+    ' require, and the 16 of 235' in _s27,True)
+
+# 2.7: structures come from a curated candidate list, with a coverage and
+# ligand condition, and site_resolved has a threshold of its own.
+_st=open('scripts/p3_02_structure.py',encoding='utf-8').read()
+chk('candidates are a per-gene list tried in order',
+    'CANDIDATES = {' in _st and 'for pdb_id in cands:' in _st,True)
+chk('the best-covering chain wins',
+    'r["coverage"] > chosen["coverage"]' in _st,True)
+chk('the search stops on coverage and a ligand',
+    'chosen["coverage"] > 0.85 and chosen["n_ligand_atoms"]' in _st,True)
+chk('a resolved site is five contacts',
+    'int(contacts >= 5)' in _st,True)
+chk('2.7 describes the candidate list',
+    'tried in order, keeping the best-covering chain and stopping once one'
+    ' exceeds 85% coverage with at least one ligand atom' in _s27,True)
+chk('2.7 gives the resolved-site threshold',
+    'resolved at five or more residues within 5' in _s27,True)
+chk('2.7 no longer says selection was by coverage alone',
+    'selected automatically by alignment coverage from the' in _s27,False)
+
+# 2.7: ESM-2 scores long proteins in overlapping windows.
+_esm=open('scripts/p3_01_esm.py',encoding='utf-8').read()
+for _nm,_want in (('WINDOW',1000),('STRIDE',500)):
+    chk('p3_01 %s'%_nm,
+        int(_esm.split('%s = '%_nm)[1].split('\n')[0]),_want)
+import glob as _glob
+_long=[]
+for _f in sorted(_glob.glob('data/raw/reference/*.faa')):
+    _seq=''.join(l.strip() for l in open(_f,encoding='utf-8')
+                 if not l.startswith('>'))
+    if len(_seq)>1000: _long.append(os.path.basename(_f))
+chk('reference proteins longer than one window',len(_long),4)
+chk('2.7 no longer says one pass over the masked sequence',
+    'run once over the masked sequence' in _s27,False)
+
+# 2.8: the precision threshold is the end of a tied run.
+_met=open('scripts/p4_01_metrics.py',encoding='utf-8').read()
+_par=_met.split('def precision_at_recall(')[1].split('def ')[0]
+chk('precision_at_recall reads recall at threshold ends',
+    'threshold_ends(s[order])' in _par,True)
+chk('2.8 describes a score threshold, not a rank',
+    'precision at the highest score threshold' in _s28,True)
+chk('and no longer a smallest rank k',
+    'smallest rank $k$' in _s28,False)
+
+# 2.8: which metrics carry an interval.
+_bc=_met.split('def bootstrap_ci(')[1].split('def ')[0]
+_keep=sorted(_k for _k in ('average_precision','precision_at_95_recall',
+                           'mcc_at_2x','spearman','auroc_not_primary',
+                           'calibration') if '"%s": []'%_k in _bc)
+chk('bootstrap_ci covers four metrics',
+    _keep,['average_precision','mcc_at_2x','precision_at_95_recall',
+           'spearman'])
+chk('AUROC and calibration are computed without one',
+    'auroc_not_primary' in _met and '"calibration": calibration(' in _met,
+    True)
+chk('2.8 names the four',
+    '2,000 replicates for average precision, precision at 95% recall, the'
+    ' Matthews correlation and the Spearman coefficient' in _s28,True)
+chk('2.8 says which are point estimates',
+    'reported as point estimates without intervals' in _s28,True)
+chk('2.8 no longer says every model metric',
+    '2,000 replicates for every model metric' in _s28,False)
+
+# 2.8: Holm runs inside the per-scheme loop, so the family is the scheme.
+_mainsrc=_met.split('def main(')[1]
+_i_scheme=_mainsrc.index('for scheme in schemes:')
+_i_holm=_mainsrc.index('holm(pvals)')
+chk('the Holm call sits after the scheme loop opens',_i_holm>_i_scheme,True)
+_holmline=[l for l in _mainsrc.splitlines() if 'holm(pvals)' in l][0]
+chk('and is indented inside it',
+    len(_holmline)-len(_holmline.lstrip())>=12,True)
+chk('2.8 scopes the correction to one scheme',
+    'comparisons within each cross-validation scheme' in _s28,True)
+
 # 2.3: P597L is flagged not_assessed, which is its own band and its own flag.
 _p597=[r for r in rec if r['aa_change']=='P597L']
 chk('P597L is flagged not_assessed',

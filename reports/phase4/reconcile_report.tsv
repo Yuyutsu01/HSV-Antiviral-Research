@@ -394,6 +394,60 @@ table	Table 22 quotes that row count	True	True	pass
 table	additional studies cited in 3.2	6	6	pass
 table	2.3 says six of the eight rather than each	True	True	pass
 table	Section 5 records the alignment that does not reproduce	True	True	pass
+table	study_dominated is a strict inequality in the code	True	True	pass
+table	2.5 says more than halves	True	True	pass
+table	and no longer says at least halves	False	False	pass
+table	observed rows in the master table	747	747	pass
+table	of which carry ascertainment diagnostics	128	128	pass
+table	and the rest are blank	619	619	pass
+table	every filled row is a catalogued one	['1']	['1']	pass
+table	and they are the observed reclassification entries	128	128	pass
+table	2.5 states the catalogued scope	True	True	pass
+table	2.5 no longer claims every frequency carries them	False	False	pass
+table	the selection script reports pN/pS	True	True	pass
+table	2.6 names the statistic pN/pS	True	True	pass
+table	and no longer calls it dN/dS	False	False	pass
+table	the concentration numerator counts isolates, not fractional Nd	True	True	pass
+table	2.6 says so	True	True	pass
+table	bootstrap_ratio constructs its own generator	True	True	pass
+table	2.8 does not claim one seeding for both bootstraps	False	False	pass
+table	2.8 says the selection bootstrap re-seeds per gene	True	True	pass
+table	p3_04 defines the feature sets and the stages once each	['FEATURE_SETS', 'STAGES']	['FEATURE_SETS', 'STAGES']	pass
+table	feature sets defined	6	6	pass
+table	staged models defined	5	5	pass
+table	blosum_only is a subset of properties_only	True	True	pass
+table	no stage adds exchangeability on its own	[]	[]	pass
+table	the stages are cumulative	[True, True, True, True]	[True, True, True, True]	pass
+table	2.7 counts five cumulative steps	True	True	pass
+table	2.7 no longer says the baselines are added in that order	False	False	pass
+table	both estimators impute with the training-fold median	2	2	pass
+table	only one standardises	1	1	pass
+table	2.7 says so	True	True	pass
+table	model rows without structural coordinates	16	16	pass
+table	of which in the primary tier A set	6	6	pass
+table	2.7 quotes both counts	True	True	pass
+table	candidates are a per-gene list tried in order	True	True	pass
+table	the best-covering chain wins	True	True	pass
+table	the search stops on coverage and a ligand	True	True	pass
+table	a resolved site is five contacts	True	True	pass
+table	2.7 describes the candidate list	True	True	pass
+table	2.7 gives the resolved-site threshold	True	True	pass
+table	2.7 no longer says selection was by coverage alone	False	False	pass
+table	p3_01 WINDOW	1000	1000	pass
+table	p3_01 STRIDE	500	500	pass
+table	reference proteins longer than one window	4	4	pass
+table	2.7 no longer says one pass over the masked sequence	False	False	pass
+table	precision_at_recall reads recall at threshold ends	True	True	pass
+table	2.8 describes a score threshold, not a rank	True	True	pass
+table	and no longer a smallest rank k	False	False	pass
+table	bootstrap_ci covers four metrics	['average_precision', 'mcc_at_2x', 'precision_at_95_recall', 'spearman']	['average_precision', 'mcc_at_2x', 'precision_at_95_recall', 'spearman']	pass
+table	AUROC and calibration are computed without one	True	True	pass
+table	2.8 names the four	True	True	pass
+table	2.8 says which are point estimates	True	True	pass
+table	2.8 no longer says every model metric	False	False	pass
+table	the Holm call sits after the scheme loop opens	True	True	pass
+table	and is indented inside it	True	True	pass
+table	2.8 scopes the correction to one scheme	True	True	pass
 table	P597L is flagged not_assessed	['not_assessed']	['not_assessed']	pass
 table	and it is the only such entry	1	1	pass
 table	2.3 does not file it under not observed	False	False	pass

@@ -462,13 +462,16 @@ $\hat{p} = 0$, as the expression above shows directly, and so cannot cover the
 parameter at all.
 
 Because a frequency assembled from public submissions can be produced by a
-single sequencing effort rather than by the virus population, every frequency
-additionally carries four ascertainment diagnostics:
+single sequencing effort rather than by the virus population, every catalogued
+frequency additionally carries four ascertainment diagnostics. They are
+computed for the 128 observed catalogued substitutions and left blank for the
+619 observed variants that the master table carries without a catalogue entry:
 
 - `n_studies_carrying` — the number of distinct submissions contributing a carrier;
 - `loso_min_freq` — the lowest frequency obtained under leave-one-study-out;
 - `max_study_share` — the largest share of carriers coming from one submission;
-- `study_dominated` — whether dropping a single study at least halves the frequency.
+- `study_dominated` — whether dropping a single study more than halves the
+  frequency ($\mathrm{loso\_min} < 0.5\,\hat{p}$, a strict inequality).
 
 These are not supplementary material. A 5% allele drawn entirely from one
 submission and a 5% allele seen across five submissions are different claims,
@@ -524,28 +527,37 @@ d = -\frac{3}{4}\ln\!\left(1 - \frac{4p}{3}\right),
 \tag{5}
 $$
 
-and the reported statistic is the ratio $d_N/d_S$. At the divergences seen here
-($p \ll 0.1$) the correction is small; it is applied rather than skipped so that
-genes of differing divergence remain comparable. Confidence intervals are
-percentile bootstrap over isolates, 1,000 replicates.
+and the reported statistic is the ratio $p_N/p_S$ — polymorphism within a
+population, which must not be read as a between-species $d_N/d_S$. At the
+divergences seen here ($p \ll 0.1$) the correction is small; it is applied
+rather than skipped so that genes of differing divergence remain comparable.
+Confidence intervals are percentile bootstrap over isolates, 1,000 replicates.
 
 **A gene's estimate is called reliable only when two conditions both hold:** at
 least 50 synonymous differences ($S_d \ge 50$), and fewer than 60% of its
-non-synonymous differences concentrated in its five most variable sites. The
-second condition guards against a ratio driven by a handful of positions, which
-the first cannot detect. Three of the eight virus–gene combinations fail.
-HSV-2 UL23 fails both, with $S_d = 32$ and a top-five share of 0.79. HSV-2 UL5
-($S_d = 386$, share 0.73) and HSV-2 UL52 ($S_d = 326$, share 0.62) fail on
-concentration alone. A failing combination is still reported and plotted, greyed
-and labelled, because a row that is absent is easier to misread than a row that
-is flagged.
+non-synonymous differences concentrated in its five most variable sites,
+counted as the number of isolates differing non-synonymously at each site
+rather than as a sum of pathway-averaged $N_d$. The second condition guards
+against a ratio driven by a handful of positions, which the first cannot
+detect. Three of the eight virus–gene combinations fail. HSV-2 UL23 fails both,
+with $S_d = 32$ and a top-five share of 0.79. HSV-2 UL5 ($S_d = 386$, share
+0.73) and HSV-2 UL52 ($S_d = 326$, share 0.62) fail on concentration alone. A
+failing combination is still reported and plotted, greyed and labelled, because
+a row that is absent is easier to misread than a row that is flagged.
 
 ### 2.7 Features, structural annotation and model design
 
-Six feature groups were defined: population frequency, conservation (per-site
-non-synonymous rate), amino-acid physicochemical properties, BLOSUM62
-exchangeability [8], structure, and ESM-2 language-model score. Each group is run
-alone as a baseline, and the staged models add them in that order.
+Six baselines were defined, each run alone: population frequency, conservation
+(per-site non-synonymous rate and coverage), amino-acid physicochemical
+properties, BLOSUM62 exchangeability [8] on its own, structure, and ESM-2
+language-model score. BLOSUM62 is one of the eight features inside the
+physicochemical group rather than a group beside it, so the staged models
+proceed in **five** cumulative steps — frequency, then conservation, then
+physicochemical properties (BLOSUM62 among them), then structure, then ESM-2 —
+with no step of its own for exchangeability. Both estimators impute a missing
+feature with the median of the training fold, which the 6 variants of the
+primary 119 without structural coordinates require, and the 16 of 235 in the
+secondary set; the ridge pipeline also standardises, and the forest does not.
 
 **Gene identity is excluded as a feature.** It predicts label prevalence
 directly — UL30 contributes 63 of the 119 labels (45 in HSV-1 and 18 in HSV-2)
@@ -555,12 +567,16 @@ recover prevalence instead of biology. Gene is used as a grouping key only.
 **The active site is defined by the ligands present in each structure, not by a
 list of catalytic residues.** A hand-written list would import the published
 claim about where resistance mutations sit, which is the very thing the fourth
-aim tests. Structures were selected automatically by alignment coverage from the
-Protein Data Bank [14]: 1vtk (UL23), 8exx (UL30), 9vlq (UL5) and 9nnp (UL52).
-The geometry validated itself without any residue being named: the HSV-1
-thymidine-pocket residues came out in contact range and buried (E83 2.79 Å,
-Y101 2.67 Å, Q125 2.85 Å, R163 2.45 Å, R222 3.27 Å; relative accessibility
-0.005, 0.000, 0.000, 0.000 and 0.110 respectively).
+aim tests. Structures were selected automatically by alignment coverage and
+ligand presence from a short per-gene candidate list of Protein Data Bank [14]
+entries, tried in order, keeping the best-covering chain and stopping once one
+exceeds 85% coverage with at least one ligand atom: 1vtk (UL23), 8exx (UL30),
+9vlq (UL5) and 9nnp (UL52). A site counts as resolved at five or more residues
+within 5 Å of a ligand. The geometry validated itself
+without any residue being named: the HSV-1 thymidine-pocket residues came out
+in contact range and buried (E83 2.79 Å, Y101 2.67 Å, Q125 2.85 Å, R163 2.45 Å,
+R222 3.27 Å; relative accessibility 0.005, 0.000, 0.000, 0.000 and 0.110
+respectively).
 
 Solvent accessibility is computed by the Shrake–Rupley algorithm [15] as
 implemented in Biopython [7], and reported as a **relative** accessibility
@@ -579,9 +595,9 @@ has a resolved site (40 ligand contacts). The distinction turns out to matter a
 great deal in Section 3.6.1.
 
 ESM-2 `esm2_t33_650M_UR50D` [17] was scored zero-shot by the masked-marginal
-method [18]. The position of interest is replaced by the mask token, the model is
-run once over the masked sequence, and the variant is scored by the log-ratio of
-the two residues' probabilities at that position,
+method [18]. The position of interest is replaced by the mask token and the
+variant is scored by the log-ratio of the two residues' probabilities at that
+position,
 
 $$
 s(i, a \rightarrow b) = \log P\!\left(x_i = b \mid x_{\setminus i}\right)
@@ -685,8 +701,10 @@ rankings at $n = 119$ and $P = 87$ gives $\mathbb{E}[\mathrm{AP}] = 0.7410$
 against a prevalence of 0.7311. The lift column is therefore conservative by
 about 0.010, and a lift smaller than that should not be read as skill.
 
-**Precision at 95% recall** is precision at the smallest rank $k$ at which
-cumulative recall reaches 0.95.
+**Precision at 95% recall** is precision at the highest score threshold at
+which cumulative recall reaches 0.95. As with average precision the threshold
+is the end of a run of tied scores, never a cut inside one, since a cut inside
+a tie is not a decision rule the model licenses.
 
 **Matthews correlation** [24] is evaluated at the pre-declared operating point
 $s \ge \log_{10} 2$, as
@@ -702,10 +720,15 @@ intercept of observed $\log_{10}$ fold change on predicted score; slope 1 with
 intercept 0 is perfect, and a slope below 1 indicates shrinkage toward the mean.
 
 **Bootstrap intervals** are percentile intervals resampled **over mutations**
-[26]: 2,000 replicates for every model metric and 1,000 for the selection ratios,
-seeded once per run. Resampling mutations rather than predictions is deliberate,
-since the latter treats each prediction as an independent draw and understates
-the interval when the sampling unit is the variant.
+[26]: 2,000 replicates for average precision, precision at 95% recall, the
+Matthews correlation and the Spearman coefficient, and 1,000 for the selection
+ratios. Calibration slope and intercept and the non-primary AUROC are reported
+as point estimates without intervals. The model generator is seeded once per
+run; the selection bootstrap re-seeds from the same constant for each gene, so
+a gene's interval does not depend on which genes ran before it. Resampling
+mutations rather than predictions is deliberate, since the latter treats each
+prediction as an independent draw and understates the interval when the
+sampling unit is the variant.
 
 **Model-versus-baseline comparison** is a paired bootstrap of the average-precision
 advantage. On each of 2,000 resamples the same resampled mutations score both
@@ -716,11 +739,13 @@ and 97.5th percentiles of $\lbrace \Delta_b \rbrace$, and the two-sided $p$ is t
 sign-flip proportion, doubled and capped at 1.
 
 **Multiplicity.** Holm–Bonferroni correction [27] is applied across the 21
-model-versus-baseline comparisons, the adjusted value being
-$\tilde{p}_{(i)} = \max_{j \le i} \min\left(1, (m - j + 1)\, p_{(j)}\right)$ over
-ordered $p_{(1)} \le \dots \le p_{(m)}$, the running maximum enforcing
-monotonicity. Holm rather than Benjamini–Hochberg because the question is
-whether *any* model beats the baseline, which is a family-wise question.
+model-versus-baseline comparisons within each cross-validation scheme,
+separately for the position blocks and for leave-one-gene-out, the adjusted
+value being $\tilde{p}_{(i)} = \max_{j \le i} \min\left(1, (m - j + 1)\,
+p_{(j)}\right)$ over ordered $p_{(1)} \le \dots \le p_{(m)}$, the running
+maximum enforcing monotonicity. Holm rather than Benjamini–Hochberg because the
+question is whether *any* model beats the baseline, which is a family-wise
+question.
 
 ---
 

@@ -230,7 +230,7 @@ A frequency alone is not a claim you can act on. Each one is published with:
 | `n_studies_carrying` | How many independent submissions contributed a carrier |
 | `max_study_share` | The largest share of carriers from a single submission |
 | `loso_min_freq` | The frequency if you drop the most influential study |
-| `study_dominated` | Whether dropping one study halves the frequency |
+| `study_dominated` | Whether dropping one study more than halves the frequency |
 
 **Why this is not supplementary.** A 5% allele drawn entirely from one
 submission and a 5% allele seen across five submissions are different claims
@@ -876,13 +876,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **281 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **282 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **499 checks**, and a
+processed table or committed summary it came from: **553 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

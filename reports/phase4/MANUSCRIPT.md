@@ -275,7 +275,7 @@ Every frequency additionally carries:
 - `n_studies_carrying` — distinct submissions contributing a carrier;
 - `loso_min_freq` — the lowest frequency under leave-one-study-out;
 - `max_study_share` — the largest share of carriers from one submission;
-- `study_dominated` — whether dropping one study halves the frequency.
+- `study_dominated` — whether dropping one study more than halves the frequency.
 
 These are not supplementary. A 5% allele drawn entirely from one submission and
 a 5% allele seen across five are different claims, and the table refuses to
@@ -350,9 +350,13 @@ is the HSV-2 Aim 2 contrast, which needs both of its genes and has one.
 
 ### 2.7 Features and models for Aim 4
 
-Six feature groups: frequency, conservation (per-site non-synonymous rate),
-amino-acid properties, BLOSUM62 exchangeability, structure, and ESM-2. Each is
-run alone as a baseline and the staged models add them in that order.
+Six baselines, each run alone: frequency, conservation (per-site non-synonymous
+rate and coverage), amino-acid properties, BLOSUM62 exchangeability, structure,
+and ESM-2. BLOSUM62 is one of the eight features inside the properties group
+rather than a group beside it, so the staged models proceed in five cumulative
+steps — frequency, conservation, properties, structure, ESM-2 — with no step of
+its own for exchangeability. Both estimators impute a missing feature with the
+training-fold median; ridge also standardises.
 
 **Gene identity is excluded as a feature.** It predicts label prevalence
 directly — UL30 contributes 63 of the 119 labels (45 in HSV-1, 18 in HSV-2) at
@@ -386,8 +390,8 @@ deal (§5.3).
 
 ESM-2 `esm2_t33_650M_UR50D` (Lin et al. 2023), scored zero-shot by the masked
 marginal of Meier et al. (2021). The position of interest is replaced by the
-mask token, the model is run once over the masked sequence, and the variant is
-scored by the log-ratio of the two residues' probabilities at that position:
+mask token and the variant is scored by the log-ratio of the two residues'
+probabilities at that position:
 
 $$
 s(i, a \rightarrow b) = \log P\left(x_i = b \mid x_{\setminus i}\right) - \log P\left(x_i = a \mid x_{\setminus i}\right),
@@ -457,8 +461,9 @@ the third decimal of every figure in §5.2. A scoring independent of the labels
 has $\mathbb{E}[\mathrm{AP}] = P/n$, the prevalence, which is why AP is never
 reported here without it (Davis and Goadrich 2006; Saito and Rehmsmeier 2015).
 
-**Precision at 95% recall.** Precision at the smallest rank $k$ at which
-cumulative recall reaches 0.95.
+**Precision at 95% recall.** Precision at the highest score threshold at which
+cumulative recall reaches 0.95, the threshold being the end of a run of tied
+scores and never a cut inside one.
 
 **Matthews correlation** (Matthews 1975), at the pre-declared operating point
 $s \ge \log_{10} 2$:
@@ -481,8 +486,13 @@ $\log_{10}$ fold change on predicted score. Slope 1 with intercept 0 is
 perfect; slope below 1 is under-dispersion, that is, shrinkage toward the mean.
 
 **Bootstrap intervals** are percentile intervals resampled **over mutations**
-(Efron 1979): 2,000 replicates for every Phase 4 metric, 1,000 for the Phase 2
-selection ratios, seeded once per run. Resampling mutations rather than
+(Efron 1979): 2,000 replicates for average precision, precision at 95% recall,
+the Matthews correlation and Spearman's $\rho$, and 1,000 for the Phase 2
+selection ratios. Calibration slope and intercept and the non-primary AUROC are
+point estimates without intervals. The model generator is seeded once per run;
+the selection bootstrap re-seeds from the same constant per gene, so a gene's
+interval does not depend on which genes ran before it. Resampling mutations
+rather than
 predictions is deliberate — the latter treats each prediction as an independent
 draw and understates the interval, when the sampling unit is the variant.
 
@@ -501,7 +511,7 @@ p = \min\left(1, \quad 2 \min\left(
 $$
 
 **Multiplicity.** Holm–Bonferroni (Holm 1979) across the 21
-model-versus-baseline comparisons. With $p_{(1)} \le \dots \le p_{(m)}$ ordered,
+model-versus-baseline comparisons within each cross-validation scheme. With $p_{(1)} \le \dots \le p_{(m)}$ ordered,
 the adjusted value is
 
 $$

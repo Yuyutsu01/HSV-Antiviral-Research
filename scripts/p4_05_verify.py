@@ -748,8 +748,14 @@ def main():
     check("the statistics section exists", "### 2.8 Statistical definitions" in ms, True)
     check("the null's metric is named in 6.1",
           "Spearman $\\rho$ of **−0.16 to −0.29**" in ms, True)
-    # Both replicate counts are stated, and they differ between phases.
-    check("Phase 4 bootstrap size is stated", "2,000 replicates for every Phase 4" in ms, True)
+    # Both replicate counts are stated, and they differ between phases. The
+    # 2,000 replicates cover four metrics rather than every figure, so the
+    # sentence names them and says which are point estimates.
+    check("Phase 4 bootstrap size is stated",
+          "2,000 replicates for average precision, precision at 95% recall"
+          in ms, True)
+    check("and the metrics without an interval are named",
+          "point estimates without intervals" in ms, True)
     check("permutation replicate count is stated", "$R = 100$ replicates" in ms, True)
 
     # The guide quotes the size of this gate, so the gate checks the quote.
