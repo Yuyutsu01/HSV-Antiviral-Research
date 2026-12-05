@@ -35,7 +35,7 @@ baseline of effectively zero before pritelivir and amenamevir enter wide use.
 Finally, ligand distance and solvent accessibility ranked measured fold change
 far better than population frequency (average precision 0.916 versus 0.748
 against a 0.731 no-skill floor), but the signal is concentrated in thymidine
-kinase (0.988) and absent for helicase (0.567) and primase (0.411); only for
+kinase (0.988) and absent for helicase (0.583) and primase (0.444); only for
 primase is the active site demonstrably unresolved. The best model reached a
 Matthews correlation of just 0.15 at the pre-declared two-fold threshold. Good
 ranking did not translate into usable decisions.
@@ -1191,7 +1191,7 @@ unresolved-site explanation is established for UL52 alone.
 
 The same pattern appears by drug mechanism class: nucleoside analogues 0.916,
 nucleotide analogue 0.927, pyrophosphate analogue 0.875, but
-**helicase–primase inhibitors 0.582 against a 0.571 floor**.
+**helicase–primase inhibitors 0.592 against a 0.571 floor**.
 
 This is mechanistically coherent rather than a curiosity. The feature is
 distance to a bound ligand, and where no ligand defines the site the feature
@@ -1574,9 +1574,9 @@ Those are addressed separately and are not covered by this test.
 #### 3.8.6 The structural advantage survives a buffered position-block split
 
 Because position blocking does not separate residues across a block boundary
-(Section 2.7), the same six models were rerun with an explicit buffer: after each
-outer split, every training variant within 50 residues of any test variant in the
-same virus and gene was dropped. The guarantee the original text claimed then
+(Section 2.7), the same six models were rerun with an explicit buffer
+(Table 20): after each outer split, every training variant within 50 residues
+of any test variant in the same virus and gene was dropped. The guarantee the original text claimed then
 holds by construction. Every other element — the outer splitter, the inner
 hyperparameter loop, the estimators and the metric — is imported unchanged from
 the unbuffered stage, and the unbuffered arm was rerun first as a control and
@@ -1623,7 +1623,7 @@ laboratory-selected or clinical-isolate record rather than an engineered one
 (Section 2.4). Because the label is what the models are fitted to, that is a
 potential confound in its own right: if the structural signal were an artefact
 of the weaker measurements, restricting the labels to engineered evidence should
-remove it.
+remove it (Table 21).
 
 Every one of the 119 has an engineered record carrying a numeric value, so the
 label vector can be recomputed from engineered records alone without dropping

@@ -1218,7 +1218,8 @@
               "HSV2:UL30": {
                 "n": 18,
                 "n_positive": 18,
-                "note": "single-class subset; AP undefined"
+                "note": "single-class subset, no negatives; average precision is 1.0 and uninformative",
+                "prevalence": 1.0
               }
             },
             "tier": {
@@ -2442,7 +2443,8 @@
               "HSV2:UL30": {
                 "n": 18,
                 "n_positive": 18,
-                "note": "single-class subset; AP undefined"
+                "note": "single-class subset, no negatives; average precision is 1.0 and uninformative",
+                "prevalence": 1.0
               }
             },
             "tier": {
@@ -3679,7 +3681,8 @@
               "HSV2:UL5": {
                 "n": 4,
                 "n_positive": 4,
-                "note": "single-class subset; AP undefined"
+                "note": "single-class subset, no negatives; average precision is 1.0 and uninformative",
+                "prevalence": 1.0
               }
             },
             "tier": {
@@ -4924,7 +4927,8 @@
               "HSV2:UL5": {
                 "n": 4,
                 "n_positive": 4,
-                "note": "single-class subset; AP undefined"
+                "note": "single-class subset, no negatives; average precision is 1.0 and uninformative",
+                "prevalence": 1.0
               }
             },
             "tier": {

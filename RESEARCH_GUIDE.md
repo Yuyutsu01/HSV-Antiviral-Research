@@ -549,25 +549,32 @@ and more useful:
 
 | Gene | n | Prevalence (floor) | Structure AP | Frequency AP |
 | --- | --- | --- | --- | --- |
-| HSV-1 UL23 | 31 | 0.84 | **0.988** | 0.774 |
-| HSV-2 UL23 | 12 | 0.67 | **1.000** | 0.647 |
-| HSV-1 UL30 | 45 | 0.62 | 0.823 | 0.622 |
-| HSV-1 UL5 | 7 | 0.57 | 0.567 | 0.525 |
-| HSV-1 UL52 | 6 | 0.50 | **0.411** | 0.533 |
-| HSV-2 UL30 | 18 | 1.00 | undefined | undefined |
+| HSV-1 UL23 | 31 | 0.84 | **0.988** | 0.790 |
+| HSV-2 UL23 | 12 | 0.67 | **1.000** | 0.681 |
+| HSV-1 UL30 | 45 | 0.62 | 0.823 | 0.672 |
+| HSV-1 UL5 | 7 | 0.57 | 0.583 | 0.571 |
+| HSV-1 UL52 | 6 | 0.50 | **0.444** | 0.500 |
+| HSV-2 UL30 | 18 | 1.00 | 1.000, uninformative | 1.000, uninformative |
 
-Thymidine kinase, with a well-resolved nucleoside pocket, is essentially
-solved. Polymerase is intermediate. Helicase and primase — the genes flagged
-`site_resolved = 0` — show no skill at all, and primase scores *below* its own
-prevalence floor.
+Thymidine kinase, with a well-resolved nucleoside pocket, is where the ranking
+is strongest — though on 31 and 12 labels that is a strong result, not a solved
+gene. Polymerase is intermediate. Helicase and primase show no skill, and
+primase scores *below* its own prevalence floor.
 
-*(HSV-2 UL30 has 18 variants, all resistant. With only one class present,
-average precision is undefined — it is shown rather than dropped so the rows
-sum to the 119 used elsewhere.)*
+**The two failing genes fail for different reasons.** All 6 HSV-1 UL52 labels
+carry `site_resolved = 0`, so for primase the ligand-distance feature has
+nothing to measure. But all 7 HSV-1 UL5 labels carry `site_resolved = 1`:
+helicase has a resolved site and still fails, which the unresolved-site account
+does not explain.
+
+*(HSV-2 UL30 has 18 variants, all resistant. Average precision is not undefined
+there — with no negatives every threshold has precision 1, so it is exactly
+1.000 — but it measures nothing, since any ranking whatsoever scores 1.000. It
+is shown rather than dropped so the rows sum to the 119 used elsewhere.)*
 
 The same pattern appears by drug class: nucleoside analogues 0.916,
 pyrophosphate analogue 0.875, nucleotide analogue 0.927 — but **helicase–primase
-inhibitors 0.582 against a 0.57 floor**.
+inhibitors 0.592 against a 0.57 floor**.
 
 This is mechanistically coherent rather than a curiosity. The feature is
 *distance to a bound ligand*. Where no ligand defines the site, the feature
@@ -581,10 +588,15 @@ At the pre-declared 2-fold operating point, the best model's Matthews
 correlation is **0.15**, and **8 of 22 models predict a single class for every
 variant**.
 
-Calibration is not the problem — the three surviving models have slopes of
-0.77, 0.95 and 1.20. The failing feature sets fail by predicting almost nothing:
-frequency's calibration slope is 0.06, conservation's 0.17. That is a
-near-constant prediction dressed as a model.
+Calibration is not the problem — the five surviving models have slopes of
+0.73, 0.77, 0.95, 0.96 and 1.20. The two failing feature sets fail in different
+ways, which the slope alone does not separate: §2.8 regresses observed fold
+change *on* predicted score, so a near-constant prediction gives a *large*
+slope, not a small one. Conservation is the near-constant one — slope 0.17,
+prediction sd 0.15 against 0.76 in the observed values. Frequency's slope is
+0.06 but its predictions are the *most* dispersed here, sd 0.82 over a range of
+−8.0 to +1.0 against observed values that never fall below −0.05. It is not
+predicting nothing; it is swinging wildly on three collinear features.
 
 > **A model can rank variants well and still make no usable decision at the
 > threshold anyone would deploy.** Requiring precision-at-95%-recall and MCC

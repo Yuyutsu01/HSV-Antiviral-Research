@@ -915,25 +915,27 @@ Figure 3A gives the same breakdown against each gene's prevalence floor.
 
 | Gene | n | Prevalence | Structure AP | Frequency AP |
 | --- | --- | --- | --- | --- |
-| HSV-1 UL23 | 31 | 0.84 | **0.988** | 0.774 |
-| HSV-2 UL23 | 12 | 0.67 | **1.000** | 0.647 |
-| HSV-1 UL30 | 45 | 0.62 | 0.823 | 0.622 |
+| HSV-1 UL23 | 31 | 0.84 | **0.988** | 0.790 |
+| HSV-2 UL23 | 12 | 0.67 | **1.000** | 0.681 |
+| HSV-1 UL30 | 45 | 0.62 | 0.823 | 0.672 |
 | HSV-1 UL5 | 7 | 0.57 | **0.583** | 0.571 |
 | HSV-1 UL52 | 6 | 0.50 | **0.444** | 0.500 |
-| HSV-2 UL30 | 18 | 1.00 | undefined | undefined |
+| HSV-2 UL30 | 18 | 1.00 | 1.000, uninformative | 1.000, uninformative |
 
 The six rows sum to the 119 primary variants. HSV-2 UL30 contributes 18, all
-of them resistant, so its prevalence is 1.00 and average precision is
-undefined on it — a ranking metric needs both classes present. It is shown
-rather than dropped because omitting it would leave the breakdown summing to
-101 against a 119 used everywhere else.
+of them resistant, so its prevalence is 1.00. Average precision is not
+undefined there — with no negatives, every threshold has precision 1, so it is
+exactly 1.000 — but it measures nothing, because any ranking at all scores
+1.000. It is shown rather than dropped because omitting it would leave the
+breakdown summing to 101 against a 119 used everywhere else.
 
 **The model works where the active site is resolved and fails where it is not —
 but the two failing genes fail for different reasons, and only one of them
 fails for that reason.** Thymidine kinase, with a well-resolved nucleoside
-pocket, is essentially solved. Polymerase is intermediate. Helicase and primase
-both show no skill, and primase scores *below* its prevalence floor and below
-frequency.
+pocket, is where the ranking is strongest — 0.988 on 31 labels and 1.000 on 12,
+which at those sample sizes is a strong result rather than a solved gene.
+Polymerase is intermediate. Helicase and primase both show no skill, and primase
+scores *below* its prevalence floor and below frequency.
 
 The distinction matters because `site_resolved` separates them. All 6 HSV-1
 UL52 labels carry `site_resolved = 0`, so for primase the ligand-distance
@@ -961,12 +963,21 @@ seven labels, so that row constrains nothing either way.
 ### 5.4 Good ranking, unusable decisions
 
 At the pre-declared 2-fold operating point the best model's Matthews correlation
-is **0.15**, and **8 of 22 models predict a single class for every variant** —
-their MCC is undefined, not missing. Calibration is not the problem: the three
-models that survive correction have slopes of 0.77, 0.95 and 1.20, close enough
-to one. The problem is that the feature sets that fail do so by predicting
-almost nothing at all — frequency's calibration slope is 0.06 and
-conservation's 0.17, which is a near-constant prediction dressed as a model.
+is **0.15**, the highest across all models is 0.31, and **8 of 22 models predict
+a single class for every variant** — their MCC is undefined, not missing.
+Calibration is not the problem: the five models that survive correction have
+slopes of 0.73, 0.77, 0.95, 0.96 and 1.20, all within reach of one.
+
+The feature sets that fail do so in two different ways, which the slope alone
+does not separate. §2.8 regresses observed fold change *on* predicted score, so
+a near-constant prediction would give a *large* slope, not a small one.
+Conservation is the near-constant one: slope 0.17, predictions with a standard
+deviation of 0.15 against 0.76 in the observed values. Frequency's slope is
+0.06 but its predictions are the *most* dispersed of any model here, with a
+standard deviation of 0.82 and a range from −8.0 to +1.0 over 17 distinct
+values, against observed values that never fall below −0.05. It is not
+predicting nothing; it is swinging wildly on three collinear features that
+carry one bit.
 
 A model can rank variants well and still make no usable decision at the
 threshold anyone would deploy. The protocol's insistence on reporting precision

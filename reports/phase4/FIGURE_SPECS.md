@@ -117,20 +117,21 @@ Within each group, two bars: structure-only model and frequency baseline.
 
 | Group | n | Prevalence (floor) | Structure AP | Frequency AP |
 | --- | --- | --- | --- | --- |
-| HSV-1 UL23 | 31 | 0.839 | 0.988 | 0.774 |
-| HSV-2 UL23 | 12 | 0.667 | 1.000 | 0.647 |
-| HSV-1 UL30 | 45 | 0.622 | 0.823 | 0.622 |
-| HSV-1 UL5 | 7 | 0.571 | 0.567 | 0.525 |
-| HSV-1 UL52 † | 6 | 0.500 | 0.411 | 0.533 |
+| HSV-1 UL23 | 31 | 0.839 | 0.988 | 0.790 |
+| HSV-2 UL23 | 12 | 0.667 | 1.000 | 0.681 |
+| HSV-1 UL30 | 45 | 0.622 | 0.823 | 0.672 |
+| HSV-1 UL5 | 7 | 0.571 | 0.583 | 0.571 |
+| HSV-1 UL52 † | 6 | 0.500 | 0.444 | 0.500 |
 
 HSV-2 UL30 is deliberately absent from this panel: all 18 of its labels are
-positive, so its prevalence is 1.00 and average precision is undefined. Say so in
-the caption rather than leaving the reader to count five groups against six rows
-in the table.
+positive, so its prevalence is 1.00 and average precision is 1.000 for any
+ranking whatsoever — a bar carrying no information, against a floor it cannot
+clear. Say so in the caption rather than leaving the reader to count five groups
+against six rows in the table.
 
 The shape to bring out: the two UL23 rows clear their floors by a wide margin,
-UL30 clears it modestly, and the last two rows **fail** — UL5 sits at its floor
-and UL52 falls below it, below its frequency baseline too.
+UL30 clears it modestly, and the last two rows **fail** — UL5 sits within 0.012
+of its floor and exactly at its frequency baseline, and UL52 falls below both.
 
 ### Panel B — average-precision lift across five temporal hold-outs
 

@@ -281,6 +281,31 @@ for c in cells(22):
     p=c[1].strip('`')
     chk('T22 exists %s'%p,os.path.exists(p),True)
 
+# ---- prose figures quoted outside any table, parsed from the document
+PAPERTEXT=open(PAPER,encoding='utf-8').read()
+_gb=met['breakdowns']['gene']; _dc=met['breakdowns']['drug_class']
+_m=re.search(r'kinase \((\d\.\d+)\) and absent for helicase \((\d\.\d+)\)'
+             r' and primase \((\d\.\d+)\)',PAPERTEXT)
+chk('abstract quotes the per-gene APs',bool(_m),True)
+if _m:
+    chk('abstract HSV1:UL23 AP',float(_m.group(1)),_gb['HSV1:UL23']['best_model_ap'],0.0006)
+    chk('abstract HSV1:UL5 AP',float(_m.group(2)),_gb['HSV1:UL5']['best_model_ap'],0.0006)
+    chk('abstract HSV1:UL52 AP',float(_m.group(3)),_gb['HSV1:UL52']['best_model_ap'],0.0006)
+_m=re.search(r'nucleoside analogues (\d\.\d+),\s*\n?\s*nucleotide analogue '
+             r'(\d\.\d+), pyrophosphate analogue (\d\.\d+)',PAPERTEXT)
+chk('3.6.1 quotes the drug-class APs',bool(_m),True)
+if _m:
+    for _i,_k in ((1,'nucleoside_analogue'),(2,'nucleotide_analogue'),
+                  (3,'pyrophosphate_analogue')):
+        chk('3.6.1 %s AP'%_k,float(_m.group(_i)),_dc[_k]['best_model_ap'],0.0006)
+_m=re.search(r'helicase\u2013primase inhibitors (\d\.\d+) against a (\d\.\d+) floor',PAPERTEXT)
+chk('3.6.1 quotes the HPI class figures',bool(_m),True)
+if _m:
+    chk('3.6.1 HPI class AP',float(_m.group(1)),
+        _dc['helicase_primase_inhibitor']['best_model_ap'],0.0006)
+    chk('3.6.1 HPI class floor',float(_m.group(2)),
+        _dc['helicase_primase_inhibitor']['prevalence'],0.0006)
+
 # ---- prose claims with no table behind them
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

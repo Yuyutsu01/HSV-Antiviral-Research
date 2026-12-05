@@ -376,8 +376,15 @@ def main():
                 idx = np.array(idx)
                 yb, cb = y_bin[idx], y_cont[idx]
                 cell = {"n": int(len(idx)), "n_positive": int(yb.sum())}
-                if yb.sum() == 0 or yb.sum() == len(yb):
-                    cell["note"] = "single-class subset; AP undefined"
+                if yb.sum() == 0:
+                    cell["note"] = ("single-class subset, no positives; "
+                                    "average precision undefined")
+                    cell["prevalence"] = 0.0
+                elif yb.sum() == len(yb):
+                    cell["note"] = ("single-class subset, no negatives; "
+                                    "average precision is 1.0 and "
+                                    "uninformative")
+                    cell["prevalence"] = 1.0
                 else:
                     cell["best_model_ap"] = round(
                         average_precision(yb, preds[best_col][idx]), 4)
