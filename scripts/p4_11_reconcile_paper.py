@@ -659,6 +659,144 @@ chk('populated isolation sources among the analysed',len(_src),56)
 chk('two of them are throat',sum(1 for v in _src if v.lower()=='throat'),2)
 chk('2.2 does not call a throat swab a cutaneous lesion',
     '4 oral or cutaneous lesion' in _s22,False)
+
+# ---- 2.3 and Table 8: the primary-reference trace
+_s23=PAPERTEXT.split('### 2.3 ')[1].split('### 2.4 ')[0]
+_pr=J('reports/phase4/primary_refs.json')
+_prt=R('data/release/primary_reference_table.tsv')
+_rawall={r['mutation_id']:r for r in R('data/raw/herpesdrg-db.tsv')}
+
+# The filter is read out of the source, so dropping it again fails here rather
+# than silently restoring withdrawn records as primary references.
+_src=open('scripts/p4_10_primary_refs.py',encoding='utf-8').read()
+chk('p4_10 filters the catalogue to active records',
+    'if r["status"].strip() == "A"' in _src,True)
+chk('and no row of the released trace comes from an inactive record',
+    sorted({_rawall[r['mutation_id']]['status'].strip() for r in _prt
+            if r['mutation_id'] in _rawall}),['A'])
+
+chk('entries in the primary-reference trace',_pr['n_entries'],48)
+chk('records behind them',_pr['n_records'],146)
+chk('distinct primary studies',_pr['n_unique_primary_dois'],20)
+chk('polymorphism calls across the 48',
+    _pr['qualitative_call_counts']['Polymorphism'],126)
+chk('resistant calls across the 48',
+    _pr['qualitative_call_counts']['Resistant'],5)
+# Table 8's claim. Two entries carried a resistant call only through withdrawn
+# records, and the paper named them as exceptions for two commits.
+chk('no unphenotyped entry carries a resistant call',
+    _pr['unphenotyped_entries_with_resistant_call'],[])
+chk('all five resistant calls fall on reclassification candidates',
+    sorted(_pr['reclassify_entries_with_resistant_call']),
+    ['HSV1:UL23:V348I','HSV1:UL30:D672N'])
+# Scoped to Table 8: Table 7's two reclassification candidates do carry a
+# resistant call, and those records are active.
+_t8=PAPERTEXT.split('Table 8: ')[1].split('**There are no exceptions')[0]
+chk('no Table 8 row reports a resistant call',
+    'resistant call in [' in _t8,False)
+chk('every Table 8 qualitative record is a polymorphism',
+    sorted({c[3].strip() for c in cells(8)}),['polymorphism'])
+chk('and says so where the exceptions used to be',
+    'all 41 of these substitutions carry only polymorphism calls' in PAPERTEXT,
+    True)
+_s32=_pr['section_3_2_alleles']
+chk("Table 9's records",_s32['n_records'],22)
+chk("Table 9's studies",_s32['n_unique_primary_dois'],9)
+chk("Table 9's additional studies",
+    len(_s32['dois_not_in_the_section_3_1_set']),8)
+chk('2.3 quotes the active study count',
+    'giving **20 distinct primary studies**' in _s23,True)
+chk('2.3 quotes the active call counts',
+    'there are 126 polymorphism calls and 5 resistant calls' in _s23,True)
+chk("2.3 quotes Table 9's active counts",
+    'with their 22 records and 9 studies' in _s23,True)
+
+# The free-full-text count is an unrecorded manual determination; the gate
+# can only hold the arithmetic consistent, which is what went wrong.
+chk('2.3 counts the read and unread studies to 20',
+    'Three of the 20 carry free full text; the remaining 17 are behind'
+    ' subscriptions' in _s23,True)
+# Scoped: the other '21' in the paper is the MSA sensitivity analysis's
+# moved-variant count, which is unrelated.
+chk('5 counts them to 20 as well',
+    'all 20 studies were confirmed against Crossref and PubMed'
+    in PAPERTEXT and 'Only 3 of the 20 have free full text' in PAPERTEXT,
+    True)
+chk('and 2.3 does not still say 21',
+    '21' in _s23,False)
+
+# 2.3: P597L is flagged not_assessed, which is its own band and its own flag.
+_p597=[r for r in rec if r['aa_change']=='P597L']
+chk('P597L is flagged not_assessed',
+    [r['flag'] for r in _p597],['not_assessed'])
+chk('and it is the only such entry',
+    sum(1 for r in rec if r['flag']=='not_assessed'),1)
+chk('2.3 does not file it under not observed',
+    'counted below under "not observed"' in _s23,False)
+
+# 2.3: one of the eleven dropped tier A substitutions carries a polymorphism
+# call rather than a resistance call.
+_tier=R('data/processed/hsv_mutations_tiered.tsv')
+_inmd={(r['virus'],r['gene'],r['aa_change']) for r in mod}
+_dropA=[r for r in _tier if r['evidence_tier']=='A_engineered'
+        and (r['virus'],r['gene'],r['aa_change']) not in _inmd]
+chk('tier A substitutions dropped before modelling',len(_dropA),14)
+_noFC=[r for r in _dropA if not r['max_fold_change'].strip()]
+chk('of those, the ones with no numeric fold change',len(_noFC),11)
+def _calls(r):
+    out=set()
+    for q in _idx.get((_nk(r['virus']),r['gene'],r['aa_change']),[]):
+        for d in _DRUGS:
+            v=q.get(d,'').strip()
+            if v and not (v[0].isdigit() or v[0]=='.'): out.add(v)
+    return out
+chk('and exactly one of the eleven has no resistance call',
+    sorted(r['aa_change'] for r in _noFC if 'Resistant' not in _calls(r)),
+    ['D77N'])
+chk('2.3 names it rather than counting it with the other ten',
+    'ten a resistance call and one, HSV-1 UL23 D77N, a polymorphism call'
+    in _s23,True)
+
+# 2.3: A719V's duplicate is six records under two string forms, with a leading
+# tab, not one stray character inside the field.
+_a719=[r for r in R('data/raw/herpesdrg-db.tsv')
+       if r['status'].strip()=='A' and r['gene'].strip()=='UL30'
+       and _nk(r['virus'])=='HSV1' and r['aa_change'].strip()=='A719V']
+chk('active A719V records',len(_a719),6)
+chk('under two distinct unstripped forms',
+    len({r['aa_change'] for r in _a719}),2)
+chk('and the odd one carries a leading tab',
+    sorted(r['aa_change'] for r in _a719 if r['aa_change']!='A719V'),
+    ['\tA719V'])
+chk('2.3 describes it as leading rather than inside the field',
+    'with a leading tab' in _s23,True)
+
+# 2.4: the alignment is not reproducible on HSV-2 UL23, so the claim that it is
+# must not come back.
+chk('2.4 does not claim run-to-run reproducibility',
+    'so the alignment is reproducible run to run' in PAPERTEXT,False)
+chk('2.4 names the set that does not reproduce',
+    'while HSV-2 UL23' in PAPERTEXT and 'does not, returning 467 or 474'
+    in PAPERTEXT,True)
+
+# Captions and headings that described the data wrongly.
+chk('2.2 is not titled for independent isolates',
+    '### 2.2 Curation to independent isolates' in PAPERRAW,False)
+chk("Table 5's caption does not call them independent",
+    '599 independent isolates' in PAPERTEXT,False)
+chk("Table 8's caption carries the upper bound",
+    'Table 8: The 41 substitutions between 1% and 50% frequency' in PAPERTEXT,
+    True)
+
+# The reference list: entry 45 was cited only by the withdrawn record.
+_refs=PAPERRAW.split('## References')[1]
+_nums=[int(m) for m in re.findall(r'(?m)^(\d+)\. ',_refs)]
+chk('reference entries',len(_nums),53)
+chk('numbered 1 to 53 with no gaps',_nums,list(range(1,54)))
+_cited={int(m) for m in re.findall(r'\[(\d+)\]',
+        PAPERRAW.split('## References')[0]) if 1<=int(m)<=53}
+chk('every entry is cited',sorted(set(_nums)-_cited),[])
+chk('and every citation has an entry',sorted(_cited-set(_nums)),[])
 chk('and no longer says thymidine kinase dominates the catalogues',
     'dominates resistance catalogues' in PAPERTEXT,False)
 

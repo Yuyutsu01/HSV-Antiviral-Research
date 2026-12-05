@@ -90,7 +90,14 @@ def read_tsv(path):
 
 def main():
     entries = read_tsv(RECLASS)
-    catalogue = read_tsv(CATALOGUE)
+    # Only `status == A` rows, the same filter phase0_audit.py and
+    # p3_08_tier_provenance.py apply. Without it the catalogue's
+    # withdrawn and superseded records come back as primary references:
+    # thirteen rows, five studies and two qualitative resistance calls
+    # that the analysed catalogue does not contain, and that the
+    # reclassification table these entries come from never saw.
+    catalogue = [r for r in read_tsv(CATALOGUE)
+                 if r["status"].strip() == "A"]
 
     by_variant = collections.defaultdict(list)
     for row in catalogue:

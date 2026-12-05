@@ -5,18 +5,16 @@
       "flag": "unphenotyped_but_common",
       "fold_change_record_tier": "",
       "frequency": 0.07113,
-      "has_resistant_call": true,
+      "has_resistant_call": false,
       "max_fold_change": "",
       "n_numeric_values": 0,
-      "n_qualitative_values": 4,
+      "n_qualitative_values": 3,
       "primary_dois": [
         "10.1016/j.antiviral.2003.08.018",
-        "10.1086/315696",
-        "10.1128/jcm.37.10.3171-3174.1999"
+        "10.1086/315696"
       ],
       "qualitative_calls": [
-        "Polymorphism",
-        "Resistant"
+        "Polymorphism"
       ],
       "tier_differs_from_fold_change_record": false
     },
@@ -65,7 +63,7 @@
       "frequency": 0.025105,
       "has_resistant_call": false,
       "max_fold_change": "1.3",
-      "n_numeric_values": 2,
+      "n_numeric_values": 1,
       "n_qualitative_values": 1,
       "primary_dois": [
         "10.1016/j.antiviral.2019.05.012",
@@ -239,16 +237,14 @@
       "has_resistant_call": true,
       "max_fold_change": "98",
       "n_numeric_values": 9,
-      "n_qualitative_values": 6,
+      "n_qualitative_values": 1,
       "primary_dois": [
         "10.1016/j.antiviral.2014.03.015",
         "10.1086/515626",
-        "10.1128/AAC.47.5.1707-1713.2003",
         "10.1128/JVI.75.7.3105-3110.2001",
         "10.1128/aac.00110-24"
       ],
       "qualitative_calls": [
-        "Polymorphism",
         "Resistant"
       ],
       "tier_differs_from_fold_change_record": false
@@ -631,10 +627,9 @@
       "has_resistant_call": false,
       "max_fold_change": "",
       "n_numeric_values": 0,
-      "n_qualitative_values": 3,
+      "n_qualitative_values": 1,
       "primary_dois": [
-        "10.1002/jmv.20061",
-        "10.1016/j.antiviral.2003.08.018"
+        "10.1002/jmv.20061"
       ],
       "qualitative_calls": [
         "Polymorphism"
@@ -737,10 +732,9 @@
       "has_resistant_call": false,
       "max_fold_change": "",
       "n_numeric_values": 0,
-      "n_qualitative_values": 3,
+      "n_qualitative_values": 1,
       "primary_dois": [
-        "10.1002/jmv.20061",
-        "10.1016/j.antiviral.2003.08.018"
+        "10.1002/jmv.20061"
       ],
       "qualitative_calls": [
         "Polymorphism"
@@ -803,17 +797,15 @@
       "flag": "unphenotyped_but_common",
       "fold_change_record_tier": "",
       "frequency": 0.2,
-      "has_resistant_call": true,
+      "has_resistant_call": false,
       "max_fold_change": "",
       "n_numeric_values": 0,
-      "n_qualitative_values": 5,
+      "n_qualitative_values": 3,
       "primary_dois": [
-        "10.1016/j.antiviral.2003.08.018",
         "10.1128/AAC.00669-10"
       ],
       "qualitative_calls": [
-        "Polymorphism",
-        "Resistant"
+        "Polymorphism"
       ],
       "tier_differs_from_fold_change_record": false
     },
@@ -928,11 +920,11 @@
     "unphenotyped_but_common": 41
   },
   "n_entries": 48,
-  "n_records": 154,
-  "n_unique_primary_dois": 21,
+  "n_records": 146,
+  "n_unique_primary_dois": 20,
   "qualitative_call_counts": {
-    "Polymorphism": 131,
-    "Resistant": 7
+    "Polymorphism": 126,
+    "Resistant": 5
   },
   "reclassify_entries_with_resistant_call": [
     "HSV1:UL23:V348I",
@@ -944,19 +936,18 @@
       "10.1016/j.jcv.2004.04.002",
       "10.1038/srep29903",
       "10.1086/515626",
-      "10.1128/AAC.47.5.1707-1713.2003",
       "10.1128/JVI.75.7.3105-3110.2001",
       "10.1128/aac.00110-24",
       "10.1177/095632029100200504",
       "10.7883/yoken.JJID.2018.176"
     ],
     "n_entries": 3,
-    "n_records": 27,
-    "n_unique_primary_dois": 10,
+    "n_records": 22,
+    "n_unique_primary_dois": 9,
     "note": "Table 9's circulating_resistance_allele entries. Counted apart from the Section 3.1 set because every figure Section 2.3 quotes -- the qualitative call counts, the 21 distinct studies, the 4 with free full text -- was derived and verified over those 48 entries alone.",
     "qualitative_call_counts": {
-      "Polymorphism": 5,
-      "Resistant": 5
+      "Polymorphism": 3,
+      "Resistant": 2
     },
     "unique_primary_dois": [
       "10.1016/j.antiviral.2003.08.018",
@@ -964,7 +955,6 @@
       "10.1016/j.jcv.2004.04.002",
       "10.1038/srep29903",
       "10.1086/515626",
-      "10.1128/AAC.47.5.1707-1713.2003",
       "10.1128/JVI.75.7.3105-3110.2001",
       "10.1128/aac.00110-24",
       "10.1177/095632029100200504",
@@ -990,13 +980,9 @@
     "10.1128/AAC.00669-10",
     "10.1128/AAC.00977-15",
     "10.1128/JVI.77.14.7820-7829.2003",
-    "10.1128/jcm.37.10.3171-3174.1999",
     "10.1177/135965350400900413",
     "10.3851/IMP1852"
   ],
   "unphenotyped_entries_with_any_numeric_value": [],
-  "unphenotyped_entries_with_resistant_call": [
-    "HSV1:UL23:A192V",
-    "HSV2:UL30:E678G"
-  ]
+  "unphenotyped_entries_with_resistant_call": []
 }

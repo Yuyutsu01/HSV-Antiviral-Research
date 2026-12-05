@@ -162,7 +162,7 @@ figure rather than take it: the bound was fixed before retrieval, and the
 submission clustering documented in Section 2.2 and Section 5 is not a problem
 that 34 additional genomes would solve.
 
-### 2.2 Curation to independent isolates
+### 2.2 Curation to analysed isolates
 
 Table 1: Curation cascade from retrieved accessions to analysed isolates
 
@@ -256,21 +256,22 @@ unrecorded anatomical origin.
 ### 2.3 Evidence tiers and the phenotype value
 
 The catalogue holds 951 active HSV records, which collapse to **700 distinct
-mutations**; of these, 644 are single-residue substitutions and the remaining 56
-are 30 nonsense, 24 indel or frameshift and 2 other variants, which this work
-does not analyse. Every count in this paper is over the 644 unless stated
+mutations**; of these, 644 are single-residue substitutions and the remaining
+56 are 30 nonsense, 24 indel or frameshift and 2 other variants, which this
+work does not analyse. Every count in this paper is over the 644 unless stated
 otherwise. A reader recounting distinct mutations directly from the source file
-obtains 701, because one HSV-1 UL30 entry (A719V) appears twice, the second
-copy carrying a stray tab character inside the amino-acid field; the pipeline
-strips surrounding whitespace before comparison and therefore counts it once.
+obtains 701, because the six active records for one HSV-1 UL30 entry (A719V)
+carry its amino-acid field in two forms: five as `A719V` and one, `mutation_id`
+1898, with a leading tab. The pipeline strips surrounding whitespace before
+comparison and therefore counts the entry once.
 
-Of those 644, **643 fall in the four analysed genes and one does not**: a single
-HSV-1 UL29 entry (P597L, evidence tier A) that no target-gene alignment covers,
-so its coverage is zero and no frequency can be estimated for it in either
-direction. It is retained in the released reclassification table for
-completeness and counted below under "not observed", which is where a reader
-comparing that table against these counts will find it. It is never a callable
-site.
+Of those 644, **643 fall in the four analysed genes and one does not**: a
+single HSV-1 UL29 entry (P597L, evidence tier A) that no target-gene alignment
+covers, so its coverage is zero and no frequency can be estimated for it in
+either direction. It is retained in the released reclassification table for
+completeness and is the single entry counted below under `not_assessed`, which
+the frequency bands and interpretive flags both keep apart from the 515 sought
+and not found. It is never a callable site.
 
 Evidence tier is taken from the catalogue's `strain_generation` field, keeping
 the strongest available tier per mutation (Table 3). Tier A is the primary set
@@ -287,9 +288,10 @@ Table 3: Evidence tiers across the 644 catalogued single-residue substitutions, 
 | **Total** | | **644** | **119** |
 
 Of the 133 tier A substitutions, 119 reach the modelling set: 11 carry a
-qualitative resistance call with no numeric fold change, and 3 more are dropped
-as co-mutations or for want of a reference protein. That 119 is the primary set
-throughout Sections 3.6 to 3.8.
+qualitative call and no numeric fold change — ten a resistance call and one,
+HSV-1 UL23 D77N, a polymorphism call — and 3 more are dropped as co-mutations
+or for want of a reference protein. That 119 is the primary set throughout
+Sections 3.6 to 3.8.
 
 **How the fold change is formed, and the limitation it carries.** A catalogue
 entry may hold several phenotype records, from different studies, assays and
@@ -326,26 +328,29 @@ recomputed from engineered records alone.
 Second, Equation 1 ranges over numeric values only. A record may instead carry
 a qualitative call — "Polymorphism" or "Resistant" — and such calls never enter
 the fold change. Across the 48 entries examined individually in Section 3.1
-there are 131 polymorphism calls and 7 resistant calls, and for 41 of those
-entries a qualitative call is the only phenotype on record.
+there are 126 polymorphism calls and 5 resistant calls, and for 41 of those
+entries a qualitative call is the only phenotype on record. All five resistant
+calls fall on entries proposed for reclassification; none falls on the 41.
 
 **Primary sources for the entries carried forward.** Phenotype values reach
 this work through the catalogue, and a claim about a particular substitution
 should be traceable past it. For the 48 entries that Section 3.1 names
 individually — the 7 proposed for reclassification and the 41 common but
 unphenotyped — every contributing catalogue record was resolved to the paper it
-is attributed to, giving **21 distinct primary studies** covering all 48 with
-no entry left unattributed. All 21 were confirmed to exist and to match their
+is attributed to, giving **20 distinct primary studies** covering all 48 with
+no entry left unattributed. All 20 were confirmed to exist and to match their
 recorded title, journal, year and volume through Crossref and PubMed, and are
-cited directly in the tables below. Four of the 21 carry free full text; the
+cited directly in the tables below. Three of the 20 carry free full text; the
 remaining 17 are behind subscriptions and were not read, so for those the
-phenotype value is the value the catalogue records against that paper.
+phenotype value is the value the catalogue records against that paper. A fourth
+free-text study was read while the reference set still included a withdrawn
+catalogue record, and left that set with it.
 
-Table 9's three alleles are in the same released table, with their 27 records
-and 10 studies, but they are counted apart and are not among the 21: nine of
-their studies are additional, and those nine have not been through the Crossref
-and PubMed resolution reported above. Section 3.2 cites each of them directly
-and argues from which drug each record measured.
+Table 9's three alleles are in the same released table, with their 22 records
+and 9 studies, but they are counted apart and are not among the 20: eight of
+their studies are additional, and those eight have not been through the
+Crossref and PubMed resolution reported above. Section 3.2 cites each of them
+directly and argues from which drug each record measured.
 
 Where full text was available the recorded values were checked against it: for
 HSV-1 UL30 P920S the originating study reports aciclovir, cidofovir and
@@ -383,10 +388,7 @@ codon alignment is induced by expanding each aligned residue back to its own
 codon, so that every gap falls on a codon boundary by construction. Residues
 are then read from the alignment columns in which the reference carries a
 residue, which are the reference coordinates, with the same skips as the
-pairwise path. The aligner is run with a UPGMA guide tree on a single thread,
-so the alignment is reproducible run to run. The induced codon mapping was
-checked residue by residue across all eight virus–gene sets and returned
-**no inconsistencies**.
+pairwise path. The aligner is run with a UPGMA guide tree on a single thread, which removes thread scheduling as a source of variation but not tie-breaking inside the aligner: seven of the eight virus–gene sets reproduce their column count exactly on repeated calls, while HSV-2 UL23 — the shortest and most gap-rich set — does not, returning 467 or 474 columns on different calls in one process. The figures below are those of the committed run; the HSV-2 UL23 ones are not guaranteed to reproduce digit for digit, and Section 5 states what does and does not turn on them. The induced codon mapping was checked residue by residue across all eight sets and returned **no inconsistencies**.
 
 **The two schemes agree.** The multiple alignment recovers all 747 variants the
 pairwise path finds — none is lost — and adds five, each seen in a single
@@ -728,7 +730,7 @@ Of the 644 catalogued substitutions, 128 occur in circulating virus, 515 were
 looked for at a position covered by 160 to 300 isolates and not found, and one
 could not be assessed at all (Figure 1A, Table 5).
 
-Table 5: The population frequency bands for the catalogued substitutions in UL23, UL30, UL5 and UL52, across the 599 independent isolates
+Table 5: The population frequency bands for the catalogued substitutions in UL23, UL30, UL5 and UL52, across the 599 analysed isolates
 
 | Band | n | Note |
 | --- | --- | --- |
@@ -821,7 +823,7 @@ the same way the frequency does. What is missing is a number: no study has
 measured how much, if at all, each shifts susceptibility, and that is what a
 laboratory meeting one of them at 20% or 48% of circulating virus needs.
 
-Table 8: The 41 substitutions above 1% frequency with no numeric fold change on record, with the primary studies their qualitative records come from
+Table 8: The 41 substitutions between 1% and 50% frequency with no numeric fold change on record, with the primary studies their qualitative records come from
 
 | Substitution | Freq | Primary sources | Qualitative record |
 | --- | --- | --- | --- |
@@ -831,7 +833,7 @@ Table 8: The 41 substitutions above 1% frequency with no numeric fold change on 
 | HSV-2 UL30 E139K | 0.306 | [39] | polymorphism |
 | HSV-1 UL23 L42P | 0.243 | [30][39][41] | polymorphism |
 | HSV-2 UL23 L140F | 0.214 | [38][39] | polymorphism |
-| HSV-2 UL30 E678G | 0.200 | [39][42] | resistant call in [39] |
+| HSV-2 UL30 E678G | 0.200 | [42] | polymorphism |
 | HSV-1 UL23 G240E | 0.192 | [39][40][41][43] | polymorphism |
 | HSV-1 UL23 G251C | 0.184 | [30][39][40] | polymorphism |
 | HSV-1 UL23 P268T | 0.167 | [30][39][40][41] | polymorphism |
@@ -843,14 +845,14 @@ Table 8: The 41 substitutions above 1% frequency with no numeric fold change on 
 | HSV-2 UL23 S29A | 0.081 | [38][39] | polymorphism |
 | HSV-1 UL23 N376H | 0.079 | [30][39][40][44] | polymorphism |
 | HSV-1 UL30 P1199Q | 0.073 | [42] | polymorphism |
-| HSV-1 UL23 A192V | 0.071 | [39][40][45] | resistant call in [45] |
+| HSV-1 UL23 A192V | 0.071 | [39][40] | polymorphism |
 | HSV-1 UL23 R281Q | 0.063 | [41] | polymorphism |
 | HSV-1 UL30 N425T | 0.060 | [42] | polymorphism |
 | HSV-1 UL30 A646T | 0.050 | [31] | polymorphism |
 | HSV-2 UL30 P37L | 0.047 | [42] | polymorphism |
 | HSV-1 UL30 S1123L | 0.047 | [42] | polymorphism |
 | HSV-2 UL30 D676G | 0.040 | [42] | polymorphism |
-| HSV-1 UL30 A562T | 0.030 | [46] | polymorphism |
+| HSV-1 UL30 A562T | 0.030 | [45] | polymorphism |
 | HSV-1 UL30 A1204T | 0.030 | [42] | polymorphism |
 | HSV-1 UL30 S1113C | 0.027 | [42] | polymorphism |
 | HSV-1 UL30 A1099T | 0.027 | [42] | polymorphism |
@@ -860,20 +862,23 @@ Table 8: The 41 substitutions above 1% frequency with no numeric fold change on 
 | HSV-2 UL23 R26H | 0.019 | [39] | polymorphism |
 | HSV-1 UL30 E70D | 0.017 | [42] | polymorphism |
 | HSV-2 UL30 G324E | 0.016 | [42] | polymorphism |
-| HSV-1 UL30 R674H | 0.013 | [47] | polymorphism |
+| HSV-1 UL30 R674H | 0.013 | [46] | polymorphism |
 | HSV-1 UL30 P875S | 0.013 | [42] | polymorphism |
 | HSV-1 UL23 N376P | 0.013 | [41][42] | polymorphism |
-| HSV-2 UL30 G12R | 0.012 | [48] | polymorphism |
-| HSV-2 UL30 D708N | 0.012 | [48] | polymorphism |
+| HSV-2 UL30 G12R | 0.012 | [47] | polymorphism |
+| HSV-2 UL30 D708N | 0.012 | [47] | polymorphism |
 | HSV-2 UL30 T903M | 0.012 | [42] | polymorphism |
 
-**The two exceptions are worth naming.** HSV-2 UL30 E678G, at 20.0%, and
-HSV-1 UL23 A192V, at 7.1%, each carry a resistant call in one study alongside
-polymorphism calls in others; E678G is listed among natural polymorphisms by
-the plaque-reduction study just described. Neither is a resistance claim this
-work endorses or rejects — both are substitutions on which the primary
-literature disagrees and for which no one has reported a fold change, which
-places them first in the queue rather than outside it.
+**There are no exceptions, and an earlier version of this paper said there were
+two.** HSV-2 UL30 E678G and HSV-1 UL23 A192V each appeared to carry a resistant
+call alongside polymorphism calls. Both of those calls come from records the
+catalogue has withdrawn — `mutation_id` 1219 and 1960, both `status` `O` — and
+the active records for the two substitutions give polymorphism on every drug
+tested. The reference table that produced the earlier reading was built without
+the `status == "A"` filter the rest of the pipeline applies; with it, all 41 of
+these substitutions carry only polymorphism calls, and not one has a fold
+change on record. That is a cleaner result than the one it replaces, and it was
+not visible until the filter was applied.
 
 ![Catalogued substitution frequencies across 599 isolates, and measured fold change against population frequency, showing the common-and-resistant region to be empty](figures/figure1_catalogue_vs_population.png)
 
@@ -906,10 +911,10 @@ Table 9: Assessment of HSV-1 variant frequency, source dependence, and phenotype
 
 R222C is the entry that would have mattered most: 98-fold resistance at an
 apparent 7.6% frequency would have been a surveillance finding. It is not. The
-98-fold is the aciclovir value from a laboratory-selected strain [49]; the
+98-fold is the aciclovir value from a laboratory-selected strain [48]; the
 catalogue's clinical-isolate records for the same substitution give 7.1-fold and
-9.8-fold [50] and 25-fold [51], with a further record reporting a qualitative
-resistant call [52]. Here and in the two substitutions that follow, the
+9.8-fold [49] and 25-fold [50], with a further record reporting a qualitative
+resistant call [51]. Here and in the two substitutions that follow, the
 phenotype values are the ones the catalogue records against each study and were
 not read from the papers themselves; the studies are cited directly so that any
 one of them can be checked, and Section 2.3 states how far that check was taken
@@ -943,11 +948,11 @@ it is the phenotype, and the catalogue's own records say so once they are read
 drug by drug. Three independent studies contribute. Chibo et al. record it as a
 polymorphism for both aciclovir and foscarnet [39]. Brunnemann et al., in a
 recombinant BAC background, give aciclovir 1.0-fold, penciclovir 1.1-fold and
-brivudine 1.0-fold [53]. Inagaki et al., also in a recombinant background, give
-aciclovir 0.8-fold [54].
+brivudine 1.0-fold [52]. Inagaki et al., also in a recombinant background, give
+aciclovir 0.8-fold [53].
 
 **The 2.3-fold that put R41H in this table is the foscarnet value of Brunnemann
-et al. [53].** Foscarnet is a pyrophosphate analogue that inhibits the viral DNA
+et al. [52].** Foscarnet is a pyrophosphate analogue that inhibits the viral DNA
 polymerase directly and requires no activation by thymidine kinase, so a UL23
 substitution has no mechanism by which to shift it; a 2.3-fold reading on an
 assay whose other three drugs sit at 1.0-fold is better read as the assay's own
@@ -990,7 +995,7 @@ dissolve on inspection in the same way: Section 3.2 shows R41H's 2.3× to be a
 foscarnet reading on a thymidine-kinase substitution, and G39E's 2.4× is a
 penciclovir dye-uptake value [35] whose own plaque-reduction assay on the same
 recombinant gives 0.5-fold for penciclovir and 0.7-fold for aciclovir, while
-Burrel et al. report 1.2-fold by functional kinetics [48]. Neither of the two
+Burrel et al. report 1.2-fold by functional kinetics [47]. Neither of the two
 substitutions that clear the threshold does so on the drug its gene activates.
 
 The nearest approach to a counterexample is UL23 R222C, at 98-fold and 4.6%,
@@ -1907,22 +1912,22 @@ of this work as possibly misreported relative to their sources; Section 3.2
 resolves both against the catalogue's own per-drug records, but that reader's
 query was not itself a published audit. For the 48 entries this paper names
 individually, Section 2.3 reports how much further the check was taken: every
-contributing record was resolved to its primary study, and all 21 studies were
+contributing record was resolved to its primary study, and all 20 studies were
 confirmed against Crossref and PubMed, so no entry rests on a reference that
 cannot be shown to exist. That is bibliographic verification, and it is not the
-same as reading the measurement out of the paper. Only 4 of the 21 have free
-full text. One of those four, the study behind HSV-1 UL30 P920S, was checked
+same as reading the measurement out of the paper. Only 3 of the 20 have free
+full text. One of those three, the study behind HSV-1 UL30 P920S, was checked
 against its own table and matched the catalogue exactly; a second, which
 supplies records for 15 of the 41, was confirmed to list those substitutions as
-natural polymorphisms in isolates it had itself phenotyped by plaque
-reduction. For the 17 subscription-only studies the recorded value
-stands unread, and a transcription error inside the catalogue would not be
-caught by anything done here. The seven reclassification proposals are
-therefore offered as proposals for re-measurement, which is the form in which
-they are least sensitive to this limitation: each names the substitution, the
-value on record, the assay and the paper, so a reader with library access can
-check any one of them against its source in a few minutes, and a laboratory can
-settle it outright in a recombinant background.
+natural polymorphisms in isolates it had itself phenotyped by plaque reduction.
+For the 17 subscription-only studies the recorded value stands unread, and a
+transcription error inside the catalogue would not be caught by anything done
+here. The seven reclassification proposals are therefore offered as proposals
+for re-measurement, which is the form in which they are least sensitive to this
+limitation: each names the substitution, the value on record, the assay and the
+paper, so a reader with library access can check any one of them against its
+source in a few minutes, and a laboratory can settle it outright in a
+recombinant background.
 
 **Temporal cut-off.** The cut-off year for the temporal hold-out was not
 pre-declared. All five cut-offs are reported for that reason, and the nominated
@@ -2151,22 +2156,20 @@ work.
 
 44. Duan R, de Vries RD, van Dun JM, van Loenen FB, Osterhaus AD, Remeijer L, et al. Acyclovir susceptibility and genetic characteristics of sequential herpes simplex virus type 1 corneal isolates from patients with recurrent herpetic keratitis. The Journal of Infectious Diseases. 2009;200(9):1402–1414. doi:10.1086/606028. PMID: 19795980.
 
-45. Lee NY, Tang Y, Espy MJ, Kolbert CP, Rys PN, Mitchell PS, et al. Role of genotypic analysis of the thymidine kinase gene of herpes simplex virus for determination of neurovirulence and resistance to acyclovir. Journal of Clinical Microbiology. 1999;37(10):3171–3174. doi:10.1128/jcm.37.10.3171-3174.1999. PMID: 10488172.
+45. Bohn K, Zell R, Schacke M, Wutzler P, Sauerbrei A. Gene polymorphism of thymidine kinase and DNA polymerase in clinical strains of herpes simplex virus. Antiviral Therapy. 2011;16(7):989–997. doi:10.3851/IMP1852. PMID: 22024514.
 
-46. Bohn K, Zell R, Schacke M, Wutzler P, Sauerbrei A. Gene polymorphism of thymidine kinase and DNA polymerase in clinical strains of herpes simplex virus. Antiviral Therapy. 2011;16(7):989–997. doi:10.3851/IMP1852. PMID: 22024514.
+46. Schmidt S, Bohn-Wippert K, Schlattmann P, Zell R, Sauerbrei A. Sequence Analysis of Herpes Simplex Virus 1 Thymidine Kinase and DNA Polymerase Genes from over 300 Clinical Isolates from 1973 to 2014 Finds Novel Mutations That May Be Relevant for Development of Antiviral Resistance. Antimicrobial Agents and Chemotherapy. 2015;59(8):4938–4945. doi:10.1128/AAC.00977-15. PMID: 26055375.
 
-47. Schmidt S, Bohn-Wippert K, Schlattmann P, Zell R, Sauerbrei A. Sequence Analysis of Herpes Simplex Virus 1 Thymidine Kinase and DNA Polymerase Genes from over 300 Clinical Isolates from 1973 to 2014 Finds Novel Mutations That May Be Relevant for Development of Antiviral Resistance. Antimicrobial Agents and Chemotherapy. 2015;59(8):4938–4945. doi:10.1128/AAC.00977-15. PMID: 26055375.
+47. Burrel S, Bonnafous P, Hubacek P, Agut H, Boutolleau D. Impact of novel mutations of herpes simplex virus 1 and 2 thymidine kinases on acyclovir phosphorylation activity. Antiviral Research. 2012;96(3):386–390. doi:10.1016/j.antiviral.2012.09.016. PMID: 23041200.
 
-48. Burrel S, Bonnafous P, Hubacek P, Agut H, Boutolleau D. Impact of novel mutations of herpes simplex virus 1 and 2 thymidine kinases on acyclovir phosphorylation activity. Antiviral Research. 2012;96(3):386–390. doi:10.1016/j.antiviral.2012.09.016. PMID: 23041200.
+48. Schalkwijk HH, Shewakramani NR, Das K, Andrei G, Snoeck R. Combination of ganciclovir and trifluridine prevents drug-resistance emergence in HSV-1. Antimicrobial Agents and Chemotherapy. 2024;68(5):e00110-24. doi:10.1128/aac.00110-24. PMID: 38619252.
 
-49. Schalkwijk HH, Shewakramani NR, Das K, Andrei G, Snoeck R. Combination of ganciclovir and trifluridine prevents drug-resistance emergence in HSV-1. Antimicrobial Agents and Chemotherapy. 2024;68(5):e00110-24. doi:10.1128/aac.00110-24. PMID: 38619252.
+49. Gaudreau A, Hill E, Balfour HH, Erice A, Boivin G. Phenotypic and genotypic characterization of acyclovir-resistant herpes simplex viruses from immunocompromised patients. Journal of Infectious Diseases. 1998;178(2):297–303. doi:10.1086/515626. PMID: 9697707.
 
-50. Gaudreau A, Hill E, Balfour HH, Erice A, Boivin G. Phenotypic and genotypic characterization of acyclovir-resistant herpes simplex viruses from immunocompromised patients. Journal of Infectious Diseases. 1998;178(2):297–303. doi:10.1086/515626. PMID: 9697707.
+50. Bestman-Smith J, Schmit I, Papadopoulou B, Boivin G. Highly reliable heterologous system for evaluating resistance of clinical herpes simplex virus isolates to nucleoside analogues. Journal of Virology. 2001;75(7):3105–3110. doi:10.1128/JVI.75.7.3105-3110.2001. PMID: 11238837.
 
-51. Bestman-Smith J, Schmit I, Papadopoulou B, Boivin G. Highly reliable heterologous system for evaluating resistance of clinical herpes simplex virus isolates to nucleoside analogues. Journal of Virology. 2001;75(7):3105–3110. doi:10.1128/JVI.75.7.3105-3110.2001. PMID: 11238837.
+51. Schubert A, Gentner E, Bohn K, Schwarz M, Mertens T, Sauerbrei A. Single nucleotide polymorphisms of thymidine kinase and DNA polymerase genes in clinical herpes simplex virus type 1 isolates associated with different resistance phenotypes. Antiviral Research. 2014;107:16–22. doi:10.1016/j.antiviral.2014.03.015. PMID: 24747042.
 
-52. Schubert A, Gentner E, Bohn K, Schwarz M, Mertens T, Sauerbrei A. Single nucleotide polymorphisms of thymidine kinase and DNA polymerase genes in clinical herpes simplex virus type 1 isolates associated with different resistance phenotypes. Antiviral Research. 2014;107:16–22. doi:10.1016/j.antiviral.2014.03.015. PMID: 24747042.
+52. Brunnemann AK, Liermann K, Deinhardt-Emmer S, Maschkowitz G, Pohlmann A, Sodeik B, et al. Recombinant herpes simplex virus type 1 strains with targeted mutations relevant for aciclovir susceptibility. Scientific Reports. 2016;6:29903. doi:10.1038/srep29903. PMID: 27426251.
 
-53. Brunnemann AK, Liermann K, Deinhardt-Emmer S, Maschkowitz G, Pohlmann A, Sodeik B, et al. Recombinant herpes simplex virus type 1 strains with targeted mutations relevant for aciclovir susceptibility. Scientific Reports. 2016;6:29903. doi:10.1038/srep29903. PMID: 27426251.
-
-54. Inagaki T, Satoh M, Fujii H, Yamada S, Shibamura M, Yoshikawa T, et al. Acyclovir sensitivity and neurovirulence of herpes simplex virus type 1 with amino acid substitutions in the viral thymidine kinase gene. Japanese Journal of Infectious Diseases. 2018;71(5):343–349. doi:10.7883/yoken.JJID.2018.176. PMID: 29848849.
+53. Inagaki T, Satoh M, Fujii H, Yamada S, Shibamura M, Yoshikawa T, et al. Acyclovir sensitivity and neurovirulence of herpes simplex virus type 1 with amino acid substitutions in the viral thymidine kinase gene. Japanese Journal of Infectious Diseases. 2018;71(5):343–349. doi:10.7883/yoken.JJID.2018.176. PMID: 29848849.

@@ -617,7 +617,7 @@ The 41 common substitutions with no numeric fold change on record:
 | HSV-2 UL30 E139K | 0.306 | Chibo et al. 2004 | polymorphism |
 | HSV-1 UL23 L42P | 0.243 | Kudo et al. 1998; Chibo et al. 2004; Sauerbrei et al. 2010 | polymorphism |
 | HSV-2 UL23 L140F | 0.214 | Pardeiro et al. 2004; Chibo et al. 2004 | polymorphism |
-| HSV-2 UL30 E678G | 0.200 | Chibo et al. 2004; Burrel et al. 2010 | resistant call in Chibo et al. 2004 |
+| HSV-2 UL30 E678G | 0.200 | Burrel et al. 2010 | polymorphism |
 | HSV-1 UL23 G240E | 0.192 | Kudo et al. 1998; Chibo et al. 2004; van et al. 2013; Morfin et al. 2000 | polymorphism |
 | HSV-1 UL23 G251C | 0.184 | Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000 | polymorphism |
 | HSV-1 UL23 P268T | 0.167 | Kudo et al. 1998; Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000 | polymorphism |
@@ -629,7 +629,7 @@ The 41 common substitutions with no numeric fold change on record:
 | HSV-2 UL23 S29A | 0.081 | Pardeiro et al. 2004; Chibo et al. 2004 | polymorphism |
 | HSV-1 UL23 N376H | 0.079 | Chibo et al. 2004; Sauerbrei et al. 2010; Morfin et al. 2000; Duan et al. 2009 | polymorphism |
 | HSV-1 UL30 P1199Q | 0.073 | Burrel et al. 2010 | polymorphism |
-| HSV-1 UL23 A192V | 0.071 | Chibo et al. 2004; Morfin et al. 2000; Lee et al. 1999 | resistant call in Lee et al. 1999 |
+| HSV-1 UL23 A192V | 0.071 | Chibo et al. 2004; Morfin et al. 2000 | polymorphism |
 | HSV-1 UL23 R281Q | 0.063 | Kudo et al. 1998 | polymorphism |
 | HSV-1 UL30 N425T | 0.060 | Burrel et al. 2010 | polymorphism |
 | HSV-1 UL30 A646T | 0.050 | Stránská et al. 2004 | polymorphism |
@@ -661,9 +661,9 @@ of natural polymorphisms identified among 94 clinical isolates phenotyped by
 plaque reduction with aciclovir and foscarnet cut-offs of 7 and 330 µM
 respectively. The qualitative record is therefore not empty, and for most of
 these 41 it points the same way the frequency does. What is missing is a
-number. The two exceptions are HSV-2 UL30 E678G at 20.0% and HSV-1 UL23 A192V
-at 7.1%, each carrying a resistant call in one study alongside polymorphism
-calls in others, which places them first in the queue rather than outside it.
+number. An earlier version named two exceptions, HSV-2 UL30 E678G and HSV-1
+UL23 A192V. Both of their resistant calls come from records the catalogue has
+withdrawn; against active records all 41 carry only polymorphism calls.
 
 **Where the tier and the phenotype value come from.** The tier retained for a
 mutation is the strongest across its records, while the fold change of Eq. 1 is
@@ -677,10 +677,10 @@ polymorphism calls and 7 resistant calls.
 
 **How far the primary sources were checked.** Every contributing catalogue
 record for these 48 entries was resolved to the paper it is attributed to,
-giving 21 distinct primary studies covering all 48 with none unattributed, and
-all 21 were confirmed against Crossref and PubMed. That is bibliographic
+giving 20 distinct primary studies covering all 48 with none unattributed, and
+all 20 were confirmed against Crossref and PubMed. That is bibliographic
 verification and not the same as reading the measurement out of the paper: only
-4 of the 21 have free full text. Where full text was available the values were
+3 of the 20 have free full text. Where full text was available the values were
 checked against it — for HSV-1 UL30 P920S the originating study reports
 aciclovir, cidofovir and foscarnet ratios of 1.05, 0.65 and 0.73 against its
 wild-type recombinant by plaque reduction, matching the catalogue exactly, and
@@ -1415,10 +1415,10 @@ actually make.
 
 For the 48 entries §3 names individually — the 7 proposed for reclassification
 and the 41 common with no numeric fold change — this has been taken further.
-Every contributing record was resolved to its primary study, giving 21 distinct
-studies covering all 48 with none unattributed, and all 21 were confirmed to
-exist and to match their recorded title, journal, year and volume. Of those 21,
-4 have free full text and were read; where they were, the recorded values
+Every contributing record was resolved to its primary study, giving 20 distinct
+studies covering all 48 with none unattributed, and all 20 were confirmed to
+exist and to match their recorded title, journal, year and volume. Of those 20,
+3 have free full text and were read; where they were, the recorded values
 matched. The remaining 17 are behind subscriptions and the recorded value
 stands unread, so for those a transcription error inside the catalogue would
 not be caught here. For every phenotype reference outside that set of 48, the
@@ -1526,8 +1526,6 @@ Kaspar M, et al. (2017) Stepwise characterization of non-synonymous mutations in
 Kudo E, et al. (1998) Polymorphisms of thymidine kinase gene in herpes simplex virus type 1: analysis of clinical isolates from herpetic keratitis patients and laboratory strains. *J Med Virol* 56(2):151–8. doi:10.1002/(SICI)1096-9071(199810)56:2<151::AID-JMV9>3.0.CO;2-7
 
 Labrunie T, et al. (2019) UL23, UL30, and UL5 characterization of HSV1 clinical strains isolated from hematology department patients. *Antiviral Res* 168:114–120. doi:10.1016/j.antiviral.2019.05.012
-
-Lee NY, et al. (1999) Role of genotypic analysis of the thymidine kinase gene of herpes simplex virus for determination of neurovirulence and resistance to acyclovir. *J Clin Microbiol* 37(10):3171–4. doi:10.1128/jcm.37.10.3171-3174.1999
 
 Lin Z, et al. (2023) Evolutionary-scale prediction of atomic-level protein
 structure with a language model. *Science* 379:1123–1130.

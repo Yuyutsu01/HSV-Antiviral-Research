@@ -240,7 +240,7 @@ every in-text citation has a reference entry	[]	[]	pass
 every reference entry is cited	[]	[]	pass
 reference entries carry a DOI	True	True	pass
 every DOI is well formed	[]	[]	pass
-DOIs are distinct	52	52	pass
+DOIs are distinct	51	51	pass
 phenotype references are labelled as catalogue-sourced	9	9	pass
 the citation provenance note is present	True	True	pass
 methods write out the Wilson interval	True	True	pass
