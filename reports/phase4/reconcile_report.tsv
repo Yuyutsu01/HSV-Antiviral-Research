@@ -308,7 +308,22 @@ table	UL30 substitutions above two-fold	74	74	pass
 table	and polymerase leads on that count too	True	True	pass
 table	HSV-1 thymidine kinase length	376	376	pass
 table	HSV-1 DNA polymerase length	1235	1235	pass
-table	the introduction states the density, not a count of entries	True	True	pass
+table	HSV-2 thymidine kinase length	376	376	pass
+table	HSV-2 DNA polymerase length	1240	1240	pass
+table	HSV-1 UL23 catalogued substitutions	225	225	pass
+table	HSV-1 UL30 catalogued substitutions	277	277	pass
+table	the two-virus totals are the sum, so they need the other length too	[265, 353]	[265, 353]	pass
+table	the introduction keeps the density within one virus	True	True	pass
+table	and does not pair a pooled count with one virus length	False	False	pass
+table	clinical-isolate entries carrying any resistance signal	70	70	pass
+table	so most of the 445 are polymorphism calls or at or below two-fold	375	375	pass
+table	the introduction gives the 70 and does not say treatment failure only	True	True	pass
+table	and the clinical route names polymorphism surveys	True	True	pass
+table	removed as identical sequences	281	281	pass
+table	removed on an identical strain name	5	5	pass
+table	removed as the same patient, inferred from strain names	18	18	pass
+table	so 23 removals rest on metadata rather than sequence	23	23	pass
+table	the introduction credits metadata as well as sequence identity	True	True	pass
 table	and no longer says thymidine kinase dominates the catalogues	False	False	pass
 table	genes with a resolved active site	['HSV1:UL23', 'HSV1:UL30', 'HSV1:UL5', 'HSV2:UL23', 'HSV2:UL30', 'HSV2:UL5']	['HSV1:UL23', 'HSV1:UL30', 'HSV1:UL5', 'HSV2:UL23', 'HSV2:UL30', 'HSV2:UL5']	pass
 table	and the unresolved one is primase in both viruses	['HSV1:UL52', 'HSV2:UL52']	['HSV1:UL52', 'HSV2:UL52']	pass

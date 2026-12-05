@@ -509,9 +509,55 @@ for _v in ('HSV1','HSV2'):
         elif _nm: _aa[(_v,_nm)]+=_ln.strip()
 chk('HSV-1 thymidine kinase length',len(_aa[('HSV1','UL23')].rstrip('*')),376)
 chk('HSV-1 DNA polymerase length',len(_aa[('HSV1','UL30')].rstrip('*')),1235)
-chk('the introduction states the density, not a count of entries',
-    '265 across its 376 residues, against 353 across the 1,235 of polymerase'
-    in _intro,True)
+# HSV-2 polymerase is five residues longer, which is why the density claim has
+# to stay within one virus rather than pool the counts.
+chk('HSV-2 thymidine kinase length',len(_aa[('HSV2','UL23')].rstrip('*')),376)
+chk('HSV-2 DNA polymerase length',len(_aa[('HSV2','UL30')].rstrip('*')),1240)
+_gv={}
+for r in rec: _gv[(r['virus'],r['gene'])]=_gv.get((r['virus'],r['gene']),0)+1
+chk('HSV-1 UL23 catalogued substitutions',_gv.get(('HSV1','UL23')),225)
+chk('HSV-1 UL30 catalogued substitutions',_gv.get(('HSV1','UL30')),277)
+chk('the two-virus totals are the sum, so they need the other length too',
+    [_gv[('HSV1','UL23')]+_gv[('HSV2','UL23')],
+     _gv[('HSV1','UL30')]+_gv[('HSV2','UL30')]],[265,353])
+chk('the introduction keeps the density within one virus',
+    '225 across the 376 residues of HSV-1 thymidine kinase, against 277 across'
+    ' the 1,235 of HSV-1 polymerase' in _intro,True)
+chk('and does not pair a pooled count with one virus length',
+    '265 across its 376 residues' in _intro,False)
+
+# 1.1: the clinical route covers polymorphism surveys, not only treatment
+# failure. Only 70 of the 445 carry any resistance signal at all.
+_csig=0
+for r in rec:
+    if r['evidence_tier']!='C_clinical_isolate': continue
+    if _over2(_idx.get((_nk(r['virus']),r['gene'],r['aa_change']),[])):
+        _csig+=1; continue
+    for q in _idx.get((_nk(r['virus']),r['gene'],r['aa_change']),[]):
+        if any('resist' in q.get(d,'').lower() for d in _DRUGS):
+            _csig+=1; break
+chk('clinical-isolate entries carrying any resistance signal',_csig,70)
+chk('so most of the 445 are polymorphism calls or at or below two-fold',
+    _tiers['C_clinical_isolate']-_csig,375)
+chk('the introduction gives the 70 and does not say treatment failure only',
+    'only 70 carry any value above the two-fold threshold or any qualitative'
+    ' resistance call' in _intro,True)
+chk('and the clinical route names polymorphism surveys',
+    'whether that isolate came from a treatment failure or from a polymorphism'
+    ' survey' in _intro,True)
+
+# 1.3: two of the three de-duplication levels read submission metadata, not
+# sequence identity, so "as far as sequence identity allows" understated it.
+_ex=J('reports/phase1/extract_summary.json')['removed_by']
+chk('removed as identical sequences',_ex.get('identical'),281)
+chk('removed on an identical strain name',_ex.get('serial_same_strain'),5)
+chk('removed as the same patient, inferred from strain names',
+    _ex.get('same_patient_serial'),18)
+chk('so 23 removals rest on metadata rather than sequence',
+    _ex['serial_same_strain']+_ex['same_patient_serial'],23)
+chk('the introduction credits metadata as well as sequence identity',
+    'de-duplicating them as far as sequence identity and submission metadata'
+    ' allow' in _intro,True)
 chk('and no longer says thymidine kinase dominates the catalogues',
     'dominates resistance catalogues' in PAPERTEXT,False)
 

@@ -52,13 +52,14 @@ variant interpretation
 ## 1. Introduction
 
 A resistance catalogue is a record of what was looked for and found, not of
-what is common. Entries reach it by two routes: a substitution seen in an
-isolate from a patient whose infection failed to respond, and a substitution
-engineered or selected in the laboratory and phenotyped there. Of the 644
-substitutions examined here, 445 have a clinical isolate as their strongest
-evidence and 199 do not. Neither route establishes how frequently the same
-substitution occurs in the unselected virus that public genome submissions
-represent.
+what is common. Entries reach it by two routes: a substitution sequenced from a
+clinical isolate, whether that isolate came from a treatment failure or from a
+polymorphism survey, and a substitution engineered or selected in the
+laboratory and phenotyped there. Of the 644 substitutions examined here, 445
+have a clinical isolate as their strongest evidence and 199 do not; of those
+445, only 70 carry any value above the two-fold threshold or any qualitative
+resistance call. Neither route establishes how frequently the same substitution
+occurs in the unselected virus that public genome submissions represent.
 
 That omission has measurable consequences. Among the catalogued herpes simplex
 virus (HSV) entries examined here, eleven substitutions turn out to be the
@@ -78,9 +79,10 @@ primary virological literature and in curated genotyping resources such as
 HerpesDRG [1] and in recent comprehensive updates of the resistance-mutation
 literature [2]. Population allele frequencies require assembling, curating and
 aligning public genome submissions, de-duplicating them as far as sequence
-identity allows, and estimating frequencies with intervals that behave at small
-counts. Neither task is neglected through carelessness; they are simply
-separate, and the second is the one undertaken here.
+identity and submission metadata allow, and estimating frequencies with
+intervals that behave at small counts. Neither task is neglected through
+carelessness; they are simply separate, and the second is the one undertaken
+here.
 
 The problem is becoming more urgent rather than less. Aciclovir and its
 congeners have been in use for four decades, and resistance in
@@ -97,11 +99,11 @@ recontextualise the catalogue accordingly. The second is to test whether
 thymidine kinase, which is dispensable for replication in culture, is under
 detectably weaker purifying selection than DNA polymerase, which is not — a
 population-genetic explanation for why thymidine kinase accumulates catalogued
-substitutions so much more densely: 265 across its 376 residues, against 353
-across the 1,235 of polymerase. The third is to establish the helicase–primase
-baseline while it can still be established. The fourth asks a question that the
-first three make answerable: does population frequency predict measured
-resistance, and if not, what does?
+substitutions so much more densely: 225 across the 376 residues of HSV-1
+thymidine kinase, against 277 across the 1,235 of HSV-1 polymerase. The third
+is to establish the helicase–primase baseline while it can still be
+established. The fourth asks a question that the first three make answerable:
+does population frequency predict measured resistance, and if not, what does?
 
 The fourth aim is reported with its boundaries intact. We find that structural
 context ranks the two-fold resistant class well, that the ranking is strongest
