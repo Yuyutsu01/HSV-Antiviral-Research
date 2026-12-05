@@ -21,6 +21,7 @@ REP = ROOT / "reports"
 
 failures = []
 checks = 0
+record = []
 
 
 def load(p):
@@ -38,6 +39,7 @@ def check(label, got, want, tol=0.0):
     checks += 1
     ok = (abs(got - want) <= tol) if isinstance(want, (int, float)) \
         else got == want
+    record.append((label, want, got, "pass" if ok else "FAIL"))
     if not ok:
         failures.append(f"{label}: report says {want!r}, data says {got!r}")
 
@@ -547,6 +549,8 @@ def main():
                     f"fail verification (check .gitattributes)")
             else:
                 checks += 1
+                record.append((f"committed blob digest, {rel}",
+                               meta["sha256"][:12], got[:12], "pass"))
     except (OSError, subprocess.SubprocessError):
         print("  (git unavailable; skipped committed-blob checksum check)")
 
@@ -579,6 +583,8 @@ def main():
                     failures.append(f"missing figure file: {stem}.{ext}")
                 else:
                     checks += 1
+                    record.append((f"figure file present, {stem}.{ext}",
+                                   "present", "present", "pass"))
 
     corr = PROC / "feature_correlation_matrix.tsv"
     if not corr.exists():
@@ -722,6 +728,17 @@ def main():
     m = re.search(r"runs \*\*(\d+) checks\*\*", guide)
     check("guide states this gate's size",
           int(m.group(1)) if m else None, checks + 1)
+
+    if "--report" in sys.argv:
+        i = sys.argv.index("--report")
+        dest = sys.argv[i + 1] if len(sys.argv) > i + 1 \
+            else str(REP / "phase4" / "verify_report.tsv")
+        with open(dest, "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+            w.writerow(["check", "reported_value", "source_value", "result"])
+            for r in record:
+                w.writerow([str(x) for x in r])
+        print(f"{len(record)} checks written to {dest}")
 
     print(f"{checks} checks run")
     if failures:

@@ -1,0 +1,277 @@
+check	reported_value	source_value	result
+catalogued substitutions	644	644	pass
+catalogue entries, all variant types	700	700	pass
+catalogue entries that are substitutions	644	644	pass
+tier A over substitutions	133	133	pass
+tier B over substitutions	66	66	pass
+tier C over substitutions	445	445	pass
+tiers partition the substitutions	644	644	pass
+tier A over all variant types	133	133	pass
+tier B over all variant types	89	89	pass
+tier C over all variant types	478	478	pass
+tiers partition the all variant types	700	700	pass
+observed in circulation	128	128	pass
+not observed	516	516	pass
+callable but not observed	515	515	pass
+not assessed	1	1	pass
+every unobserved callable row carries a real denominator	0	0	pass
+and a non-zero Wilson upper bound	0	0	pass
+majority alleles	11	11	pass
+common polymorphisms	15	15	pass
+uncommon polymorphisms	36	36	pass
+singletons	45	45	pass
+rare	21	21	pass
+band boundary, notable	0.01	0.01	pass
+band boundary, common	0.1	0.1	pass
+recount, uncommon band (1-10%)	36	36	pass
+recount, common band (10-50%)	15	15	pass
+guide states the catalogued substitutions	True	True	pass
+guide states the not observed band	True	True	pass
+guide states the not assessed band	True	True	pass
+guide states the majority band	True	True	pass
+guide states the reclassifications	True	True	pass
+guide states the unphenotyped but common	True	True	pass
+guide states the de-duplication removals	True	True	pass
+guide states the primary set size	True	True	pass
+guide free of the corrected 'Uncommon (1–5%)'	False	False	pass
+guide free of the corrected '| Excluded by a downstream coverage or divergence filter |'	False	False	pass
+reference_artifact	10	10	pass
+reclassify_as_polymorphism	7	7	pass
+unphenotyped_but_common	41	41	pass
+consistent_rare	60	60	pass
+consistent_with_resistance	6	6	pass
+circulating_resistance_allele	3	3	pass
+study_dominated among observed	60	60	pass
+R41H frequency	0.051	0.050209	pass
+R41H carriers	12	12	pass
+R41H studies	5	5	pass
+R41H max_study_share	0.3333	0.3333	pass
+R41H loso_min	0.038095	0.038095	pass
+R41H fold change	2.3	2.3	pass
+R222C frequency	0.046	0.046025	pass
+R222C carriers	11	11	pass
+R222C studies	3	3	pass
+R222C max_study_share	0.7273	0.7273	pass
+R222C loso_min	0.013393	0.013393	pass
+R222C fold change	98	98	pass
+R176Q frequency	0.017	0.016736	pass
+R176Q carriers	4	4	pass
+R176Q studies	1	1	pass
+R176Q max_study_share	1.0	1.0	pass
+R176Q loso_min	0.0	0.0	pass
+R176Q fold change	200	200	pass
+Aim 2 difference	0.198	0.19795749475942603	pass
+Aim 2 CI low	0.1664	0.1663903159421068	pass
+Aim 2 CI high	0.2361	0.23611997844380558	pass
+Aim 2 bootstrap support	1.0	1.0	pass
+UL23 pN/pS	0.371	0.3709765095802362	pass
+UL30 pN/pS	0.173	0.17301901482081017	pass
+UL23 Sd	620.0	620.0	pass
+UL30 Sd	1535.5	1535.5	pass
+HSV2 UL23 unreliable	False	False	pass
+HSV1 UL5 carriers	0	0	pass
+HSV1 UL5 isolates	251	251	pass
+HSV1 UL52 carriers	0	0	pass
+HSV1 UL52 isolates	299	299	pass
+HSV2 UL5 carriers	2	2	pass
+HSV2 UL5 isolates	247	247	pass
+HSV2 UL52 isolates	225	225	pass
+HSV1 UL5 constraint p	0.54	0.5424	pass
+HSV1 UL52 constraint p	0.375	0.3748	pass
+HSV2 UL5 constraint p	0.052	0.0517	pass
+HSV2 UL5 variability ratio	2.21	2.21	pass
+Tier A n	119	119	pass
+Tier A prevalence	0.731	0.7311	pass
+Tier A variants observed in circulation	14	14	pass
+structure forest AP	0.916	0.916	pass
+structure forest lift	0.185	0.1849	pass
+structure ridge AP	0.905	0.9047	pass
+frequency AP	0.748	0.7482	pass
+frequency lift at floor	0.017	0.0171	pass
+conservation AP	0.729	0.7293	pass
+conservation lift at floor	-0.002	-0.0018	pass
+frequency P@95	0.762	0.7615	pass
+esm AP	0.848	0.8475	pass
+structure forest P@95	0.79	0.7905	pass
+structure forest MCC	0.152	0.1518	pass
+models surviving Holm	5	5	pass
+degenerate at 2x	8	8	pass
+baseline:structure_only|forest calibration slope	0.77	0.7726	pass
+baseline:structure_only|ridge calibration slope	1.2	1.1977	pass
+staged:stage4_plus_structure|forest calibration slope	0.73	0.7304	pass
+staged:stage5_plus_esm|forest calibration slope	0.95	0.9536	pass
+staged:stage5_plus_esm|ridge calibration slope	0.96	0.9571	pass
+uncorrected wins over frequency	8	8	pass
+HSV1:UL23 n	31	31	pass
+HSV1:UL23 structure AP	0.988	0.9883	pass
+HSV2:UL23 n	12	12	pass
+HSV2:UL23 structure AP	1.0	1.0	pass
+HSV1:UL30 n	45	45	pass
+HSV1:UL30 structure AP	0.823	0.8225	pass
+HSV1:UL5 n	7	7	pass
+HSV1:UL5 structure AP	0.583	0.5833	pass
+HSV1:UL52 n	6	6	pass
+HSV1:UL52 structure AP	0.444	0.4444	pass
+HPI class AP	0.592	0.5917	pass
+HPI class n	14	14	pass
+conservation vs frequency correlation	0.888	0.8877	pass
+n correlated pairs above 0.5	7	7	pass
+esm alone, blocks	0.3053	0.3053	pass
+esm alone residualised, blocks	-0.0109	-0.0109	pass
+esm variance explained by confounds	0.336	0.336	pass
+esm alone, logo	0.1378	0.1378	pass
+esm alone residualised, logo	-0.1134	-0.1134	pass
+logo null min	-0.29	-0.29	pass
+logo null max	-0.16	-0.16	pass
+blocks null min, signal groups	-0.014	-0.014	pass
+blocks null max, signal groups	0.079	0.079	pass
+blocks null, frequency	-0.167	-0.1672	pass
+blocks null, conservation	-0.115	-0.1154	pass
+HSV2->HSV1 test n	89	89	pass
+HSV2->HSV1 train n	30	30	pass
+HSV2->HSV1 structure AP	0.902	0.9017	pass
+HSV2->HSV1 floor	0.685	0.6854	pass
+HSV2->HSV1 full model AP	0.632	0.6324	pass
+primary cutoff	2012	2012	pass
+DOIs resolved to a year	89	89	pass
+DOIs queried	89	89	pass
+earliest study year	1987	1987	pass
+latest study year	2025	2025	pass
+publishers represented	10	10	pass
+primary variants with a year	119	119	pass
+secondary variants with a year	235	235	pass
+2005 train n	41	41	pass
+2005 test n	78	78	pass
+2005 structure_only lift	0.191	0.1914	pass
+2005 frequency_only lift	-0.006	-0.0056	pass
+2005 conservation_only lift	0.064	0.064	pass
+2005 esm_only lift	0.118	0.1179	pass
+2005 full_model lift	0.11	0.1102	pass
+2008 train n	47	47	pass
+2008 test n	72	72	pass
+2008 structure_only lift	0.214	0.2143	pass
+2008 frequency_only lift	0.042	0.0423	pass
+2008 conservation_only lift	0.08	0.08	pass
+2008 esm_only lift	0.052	0.0521	pass
+2008 full_model lift	0.126	0.1264	pass
+2010 train n	52	52	pass
+2010 test n	67	67	pass
+2010 structure_only lift	0.217	0.2165	pass
+2010 frequency_only lift	0.042	0.0418	pass
+2010 conservation_only lift	0.057	0.057	pass
+2010 esm_only lift	-0.011	-0.0107	pass
+2010 full_model lift	0.123	0.1231	pass
+2012 train n	59	59	pass
+2012 test n	60	60	pass
+2012 structure_only_forest lift	0.23	0.2298	pass
+2012 frequency_only lift	0.053	0.0531	pass
+2012 conservation_only lift	0.057	0.0569	pass
+2012 esm_only lift	0.05	0.0499	pass
+2012 full_model lift	0.09	0.0896	pass
+2015 train n	70	70	pass
+2015 test n	49	49	pass
+2015 structure_only_forest lift	0.171	0.1705	pass
+2015 frequency_only lift	0.021	0.0206	pass
+2015 conservation_only lift	0.169	0.1688	pass
+2015 esm_only lift	0.101	0.1011	pass
+2015 full_model lift	0.066	0.066	pass
+secondary structure lift min	0.243	0.243	pass
+secondary structure lift max	0.349	0.349	pass
+secondary cut-offs won by structure	5	5	pass
+secondary frequency lift min	0.036	0.036	pass
+secondary frequency lift max	0.049	0.049	pass
+master table rows	1263	1263	pass
+master in catalogue	644	644	pass
+master observed	747	747	pass
+master both	128	128	pass
+master catalogue only	516	516	pass
+master observed only	619	619	pass
+master in model dataset	235	235	pass
+accessions analysed	599	599	pass
+accessions total	1143	1143	pass
+no cds extracted	168	168	pass
+duplicate of an already counted isolate	187	187	pass
+removed as identical sequence	281	281	pass
+removed as a serial isolate of one strain	5	5	pass
+removed as a patient serial isolate	18	18	pass
+isolates from which a target gene could be read	943	943	pass
+cds qc	127	127	pass
+lab strain	30	30	pass
+patient duplicate	18	18	pass
+non-human host	14	14	pass
+VUS pool	717	717	pass
+VUS never catalogued	619	619	pass
+VUS site-resolved	317	317	pass
+VUS in UL30 and UL52	517	517	pass
+master rows with structural features	966	966	pass
+master rows with ESM-2 scores	1262	1262	pass
+VUS in UL23	81	81	pass
+labelled set	235	235	pass
+variants with a numeric phenotype	241	241	pass
+frequency vs fold change	-0.248	-0.248	pass
+observed flag vs fold change	-0.243	-0.243	pass
+sha256 data/release/accession_list.tsv	f2744d6edba7fbb6a324b6bea7c15af347cc6f369c07692511e627ab58fb37b1	f2744d6edba7fbb6a324b6bea7c15af347cc6f369c07692511e627ab58fb37b1	pass
+sha256 data/release/master_variant_table.tsv	11b500f872825a892c19641caa6a98b160a75f28ca89be33867e1a99806a270f	11b500f872825a892c19641caa6a98b160a75f28ca89be33867e1a99806a270f	pass
+sha256 data/release/reclassification_table.tsv	257dc4d657ee00496681edaebde9256dc15fb591697b139543234026de0d91e6	257dc4d657ee00496681edaebde9256dc15fb591697b139543234026de0d91e6	pass
+committed blob digest, data/release/accession_list.tsv	f2744d6edba7	f2744d6edba7	pass
+committed blob digest, data/release/master_variant_table.tsv	11b500f87282	11b500f87282	pass
+committed blob digest, data/release/reclassification_table.tsv	257dc4d657ee	257dc4d657ee	pass
+figure 1B phenotyped	241	241	pass
+figure 1B observed	30	30	pass
+figure 1B not observed	211	211	pass
+figure 1B common above 5x	0	0	pass
+figure 1B common at 2x	2	2	pass
+figure 1B strongest common variant	2.4	2.4	pass
+figure 1B median FC, observed	1.5	1.5	pass
+figure 1B median FC, not observed	5.0	5.0	pass
+figure 1A bands sum	644	644	pass
+figure file present, figure1_catalogue_vs_population.pdf	present	present	pass
+figure file present, figure1_catalogue_vs_population.png	present	present	pass
+figure file present, figure2_selection.pdf	present	present	pass
+figure file present, figure2_selection.png	present	present	pass
+figure file present, figure3_structural_signal.pdf	present	present	pass
+figure file present, figure3_structural_signal.png	present	present	pass
+every in-text citation has a reference entry	[]	[]	pass
+every reference entry is cited	[]	[]	pass
+reference entries carry a DOI	True	True	pass
+every DOI is well formed	[]	[]	pass
+DOIs are distinct	52	52	pass
+phenotype references are labelled as catalogue-sourced	9	9	pass
+the citation provenance note is present	True	True	pass
+methods write out the Wilson interval	True	True	pass
+methods write out the Nei-Gojobori site counting	True	True	pass
+methods write out the pathway averaging	True	True	pass
+methods write out the Jukes-Cantor	True	True	pass
+methods write out the relative solvent accessibility	True	True	pass
+methods write out the masked marginal	True	True	pass
+methods write out the average precision	True	True	pass
+methods write out the Matthews correlation	True	True	pass
+methods write out the two-sided bootstrap p	True	True	pass
+methods write out the Holm adjustment	True	True	pass
+methods write out the permutation p	True	True	pass
+methods write out the fold-change maximum	True	True	pass
+no Markdown-fragile escapes in the mathematics	{}	{}	pass
+no display block continues with a dash	[]	[]	pass
+figure 1 is embedded	True	True	pass
+figure 1 links its vector PDF	True	True	pass
+figure 2 is embedded	True	True	pass
+figure 2 links its vector PDF	True	True	pass
+figure 3 is embedded	True	True	pass
+figure 3 links its vector PDF	True	True	pass
+every figure path in the manuscript resolves	[]	[]	pass
+every embedded figure has alt text	[]	[]	pass
+virus-gene combinations with an unreliable estimate	['HSV2:UL23', 'HSV2:UL5', 'HSV2:UL52']	['HSV2:UL23', 'HSV2:UL5', 'HSV2:UL52']	pass
+HSV-2 UL23 synonymous differences	32.0	32.0	pass
+HSV-2 UL23 synonymous sites, which are not the same thing	303.0	303.0	pass
+HSV2:UL5 clears the Sd minimum	True	True	pass
+HSV2:UL5 top-five non-synonymous share	0.733	0.733	pass
+HSV2:UL52 clears the Sd minimum	True	True	pass
+HSV2:UL52 top-five non-synonymous share	0.616	0.616	pass
+the manuscript states both reliability criteria	True	True	pass
+the manuscript says failing genes are plotted, not withheld	True	True	pass
+the manuscript no longer calls Sd a count of sites	False	False	pass
+the statistics section exists	True	True	pass
+the null's metric is named in 6.1	True	True	pass
+Phase 4 bootstrap size is stated	True	True	pass
+permutation replicate count is stated	True	True	pass
+guide states this gate's size	276	276	pass

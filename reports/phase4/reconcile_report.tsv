@@ -1,0 +1,333 @@
+scope	check	paper_value	source_value	result
+table	T1 analysed	599.0	599	pass
+table	T1 excluded_non_human_host	14.0	14	pass
+table	T2 total recorded	417	417	pass
+table	T2 USA	350	350	pass
+table	T2 not recorded	182	182	pass
+table	T2 HSV1 missing	152	152	pass
+table	T2 HSV2 missing	30	30	pass
+table	T3 total catalogued	644.0	644	pass
+table	T3 total model	119.0	119	pass
+table	T5 not_observed	515.0	515	pass
+table	T5 singleton	45.0	45	pass
+table	T5 rare	21.0	21	pass
+table	T5 uncommon_polymorphism	36.0	36	pass
+table	T5 common_polymorphism	15.0	15	pass
+table	T5 majority_allele	11.0	11	pass
+table	T6 not_observed	515.0	515	pass
+table	T6 not_assessed	1.0	1	pass
+table	T6 consistent_rare	60.0	60	pass
+table	T6 unphenotyped_but_common	41.0	41	pass
+table	T6 reference_artifact	10.0	10	pass
+table	T6 reclassify_as_polymorphism	7.0	7	pass
+table	T6 consistent_with_resistance	6.0	6	pass
+table	T6 circulating_resistance_allele	3.0	3	pass
+table	T6 majority_allele_with_measured_resistance	1.0	1	pass
+table	T10 HSV-1 UL23 pN/pS	0.371	0.371	pass
+table	T10 HSV-1 UL30 pN/pS	0.173	0.173	pass
+table	T10 HSV-1 UL5 pN/pS	0.181	0.1809	pass
+table	T10 HSV-1 UL52 pN/pS	0.14	0.1399	pass
+table	T10 HSV-2 UL30 pN/pS	0.491	0.4907	pass
+table	T11 HSV-1 UL5 isolates	251.0	251	pass
+table	T11 HSV-1 UL5 catalogued subs	13.0	13	pass
+table	T11 HSV-1 UL5 carriers	0.0	0	pass
+table	T11 HSV-1 UL52 isolates	299.0	299	pass
+table	T11 HSV-1 UL52 catalogued subs	7.0	7	pass
+table	T11 HSV-1 UL52 carriers	0.0	0	pass
+table	T11 HSV-2 UL5 isolates	247.0	247	pass
+table	T11 HSV-2 UL5 catalogued subs	5.0	5	pass
+table	T11 HSV-2 UL5 carriers	2.0	2	pass
+table	T11 HSV-2 UL52 isolates	225.0	225	pass
+table	T11 HSV-2 UL52 catalogued subs	0.0	0	pass
+table	T11 HSV-2 UL52 carriers	0.0	0	pass
+table	T12 Structure only (forest) AP	0.916	0.916	pass
+table	T12 Structure only (forest) lift	0.185	0.1849	pass
+table	T12 Structure only (forest) P@95	0.79	0.7905	pass
+table	T12 Structure only (forest) MCC	0.15	0.1518	pass
+table	T12 Structure only (ridge) AP	0.905	0.9047	pass
+table	T12 Structure only (ridge) lift	0.174	0.1736	pass
+table	T12 Structure only (ridge) P@95	0.798	0.7981	pass
+table	T12 Structure only (ridge) MCC	0.15	0.1518	pass
+table	T12 ESM-2 only (ridge) AP	0.848	0.8475	pass
+table	T12 ESM-2 only (ridge) lift	0.116	0.1164	pass
+table	T12 ESM-2 only (ridge) P@95	0.728	0.7281	pass
+table	T12 ESM-2 only (ridge) degen	True	True	pass
+table	T12 BLOSUM62 only (forest) AP	0.798	0.7981	pass
+table	T12 BLOSUM62 only (forest) lift	0.067	0.067	pass
+table	T12 BLOSUM62 only (forest) P@95	0.722	0.7217	pass
+table	T12 BLOSUM62 only (forest) MCC	-0.1	-0.0975	pass
+table	T12 Amino-acid properties only (ridge) AP	0.751	0.7508	pass
+table	T12 Amino-acid properties only (ridge) lift	0.02	0.0197	pass
+table	T12 Amino-acid properties only (ridge) P@95	0.735	0.7345	pass
+table	T12 Amino-acid properties only (ridge) MCC	0.02	0.0234	pass
+table	T12 Frequency only (ridge) AP	0.748	0.7482	pass
+table	T12 Frequency only (ridge) lift	0.017	0.0171	pass
+table	T12 Frequency only (ridge) P@95	0.762	0.7615	pass
+table	T12 Frequency only (ridge) MCC	-0.08	-0.0793	pass
+table	T12 Conservation only (ridge) AP	0.729	0.7293	pass
+table	T12 Conservation only (ridge) lift	-0.002	-0.0018	pass
+table	T12 Conservation only (ridge) P@95	0.743	0.7434	pass
+table	T12 Conservation only (ridge) MCC	0.07	0.0681	pass
+table	T12 BLOSUM62 only (ridge) AP	0.717	0.7171	pass
+table	T12 BLOSUM62 only (ridge) lift	-0.014	-0.014	pass
+table	T12 BLOSUM62 only (ridge) P@95	0.735	0.7345	pass
+table	T12 BLOSUM62 only (ridge) degen	True	True	pass
+table	T13 HSV1:UL23 n	31.0	31	pass
+table	T13 HSV1:UL23 prev	0.84	0.8387	pass
+table	T13 HSV1:UL23 struct	0.988	0.9883	pass
+table	T13 HSV1:UL23 freq	0.79	0.7897	pass
+table	T13 HSV2:UL23 n	12.0	12	pass
+table	T13 HSV2:UL23 prev	0.67	0.6667	pass
+table	T13 HSV2:UL23 struct	1.0	1.0	pass
+table	T13 HSV2:UL23 freq	0.681	0.6806	pass
+table	T13 HSV1:UL30 n	45.0	45	pass
+table	T13 HSV1:UL30 prev	0.62	0.6222	pass
+table	T13 HSV1:UL30 struct	0.823	0.8225	pass
+table	T13 HSV1:UL30 freq	0.672	0.6717	pass
+table	T13 HSV1:UL5 n	7.0	7	pass
+table	T13 HSV1:UL5 prev	0.57	0.5714	pass
+table	T13 HSV1:UL5 struct	0.583	0.5833	pass
+table	T13 HSV1:UL5 freq	0.571	0.5714	pass
+table	T13 HSV1:UL52 n	6.0	6	pass
+table	T13 HSV1:UL52 prev	0.5	0.5	pass
+table	T13 HSV1:UL52 struct	0.444	0.4444	pass
+table	T13 HSV1:UL52 freq	0.5	0.5	pass
+table	T13 HSV2:UL30 n	18.0	18	pass
+table	T13 HSV2:UL30 single-class	True	True	pass
+table	T13 HSV2:UL30 single-class noted	True	True	pass
+table	T15 2005 structure	0.191	0.1914	pass
+table	T15 2005 frequency_only	-0.006	-0.0056	pass
+table	T15 2005 conservation_only	0.064	0.064	pass
+table	T15 2005 esm_only	0.118	0.1179	pass
+table	T15 2005 full_model	0.149	0.1486	pass
+table	T15 2008 structure	0.214	0.2143	pass
+table	T15 2008 frequency_only	0.042	0.0423	pass
+table	T15 2008 conservation_only	0.08	0.08	pass
+table	T15 2008 esm_only	0.052	0.0521	pass
+table	T15 2008 full_model	0.162	0.1621	pass
+table	T15 2010 structure	0.217	0.2165	pass
+table	T15 2010 frequency_only	0.042	0.0418	pass
+table	T15 2010 conservation_only	0.057	0.057	pass
+table	T15 2010 esm_only	-0.011	-0.0107	pass
+table	T15 2010 full_model	0.123	0.1231	pass
+table	T15 2012 structure	0.23	0.2298	pass
+table	T15 2012 frequency_only	0.053	0.0531	pass
+table	T15 2012 conservation_only	0.057	0.0569	pass
+table	T15 2012 esm_only	0.05	0.0499	pass
+table	T15 2012 full_model	0.09	0.0896	pass
+table	T15 2015 structure	0.171	0.1705	pass
+table	T15 2015 frequency_only	0.021	0.0206	pass
+table	T15 2015 conservation_only	0.169	0.1688	pass
+table	T15 2015 esm_only	0.101	0.1011	pass
+table	T15 2015 full_model	0.075	0.0753	pass
+table	T16 2005 train before	41.0	41	pass
+table	T16 2005 train after	39.0	39	pass
+table	T16 2005 committed	0.175	0.1749	pass
+table	T16 2005 same rows	0.181	0.181	pass
+table	T16 2005 pre-cutoff	0.179	0.1794	pass
+table	T16 2008 train before	47.0	47	pass
+table	T16 2008 train after	45.0	45	pass
+table	T16 2008 committed	0.197	0.1971	pass
+table	T16 2008 same rows	0.19	0.1896	pass
+table	T16 2008 pre-cutoff	0.193	0.193	pass
+table	T16 2010 train before	52.0	52	pass
+table	T16 2010 train after	46.0	46	pass
+table	T16 2010 committed	0.185	0.1851	pass
+table	T16 2010 same rows	0.182	0.1817	pass
+table	T16 2010 pre-cutoff	0.179	0.1792	pass
+table	T16 2012 train before	59.0	59	pass
+table	T16 2012 train after	49.0	49	pass
+table	T16 2012 committed	0.23	0.2298	pass
+table	T16 2012 same rows	0.19	0.1896	pass
+table	T16 2012 pre-cutoff	0.169	0.1692	pass
+table	T16 2015 train before	70.0	70	pass
+table	T16 2015 train after	51.0	51	pass
+table	T16 2015 committed	0.171	0.1705	pass
+table	T16 2015 same rows	0.102	0.1024	pass
+table	T16 2015 pre-cutoff	0.109	0.1094	pass
+table	T16 2012 train with a post-cutoff record	26	26	pass
+table	T16 2012 labels that would flip	1	1	pass
+table	T16 2012 without a pre-cutoff record	10	10	pass
+table	T17 position_blocks structure_only random	0.755	0.7553	pass
+table	T17 position_blocks structure_only matched	0.753	0.753	pass
+table	T17 position_blocks structure_only gap	0.002	0.0023	pass
+table	T17 position_blocks structure_only_forest random	0.756	0.7555	pass
+table	T17 position_blocks structure_only_forest matched	0.768	0.7684	pass
+table	T17 position_blocks structure_only_forest gap	-0.013	-0.0129	pass
+table	T17 position_blocks full_model random	0.693	0.6929	pass
+table	T17 position_blocks full_model matched	0.706	0.7063	pass
+table	T17 position_blocks full_model gap	-0.013	-0.0134	pass
+table	T17 position_blocks full_model_forest random	0.739	0.7389	pass
+table	T17 position_blocks full_model_forest matched	0.754	0.7541	pass
+table	T17 position_blocks full_model_forest gap	-0.015	-0.0152	pass
+table	T17 leave_one_gene_out structure_only random	0.73	0.7298	pass
+table	T17 leave_one_gene_out structure_only matched	0.728	0.7278	pass
+table	T17 leave_one_gene_out structure_only gap	0.002	0.002	pass
+table	T17 leave_one_gene_out structure_only_forest random	0.754	0.7539	pass
+table	T17 leave_one_gene_out structure_only_forest matched	0.755	0.7547	pass
+table	T17 leave_one_gene_out structure_only_forest gap	-0.001	-0.0008	pass
+table	T17 leave_one_gene_out full_model random	0.621	0.6209	pass
+table	T17 leave_one_gene_out full_model matched	0.624	0.6238	pass
+table	T17 leave_one_gene_out full_model gap	-0.003	-0.0029	pass
+table	T17 leave_one_gene_out full_model_forest random	0.693	0.6932	pass
+table	T17 leave_one_gene_out full_model_forest matched	0.693	0.6928	pass
+table	T17 leave_one_gene_out full_model_forest gap	0.0	0.0004	pass
+table	T18 position_blocks alone	0.305	0.3053	pass
+table	T18 position_blocks resid	-0.011	-0.0109	pass
+table	T18 leave_one_gene_out alone	0.138	0.1378	pass
+table	T18 leave_one_gene_out resid	-0.113	-0.1134	pass
+table	T19 freq_count/freq_frequency	1.0	0.9996	pass
+table	T19 freq_count/freq_observed	0.998	0.9977	pass
+table	T19 freq_frequency/freq_observed	0.997	0.9974	pass
+table	T19 cons_site_variability/freq_frequency	0.888	0.8877	pass
+table	T19 cons_site_variability/freq_count	0.888	0.8876	pass
+table	T19 cons_site_variability/freq_observed	0.886	0.8855	pass
+table	T19 esm_masked_marginal/esm_ref_logprob	-0.889	-0.8892	pass
+table	T20 baseline:structure_only|ridge unbuffered	0.905	0.9047	pass
+table	T20 baseline:structure_only|ridge buffered	0.95	0.9504	pass
+table	T20 baseline:structure_only|ridge change	0.046	0.0457	pass
+table	T20 baseline:structure_only|ridge control agrees	True	True	pass
+table	T20 baseline:structure_only|ridge all rows scored	119	119	pass
+table	T20 baseline:structure_only|forest unbuffered	0.916	0.916	pass
+table	T20 baseline:structure_only|forest buffered	0.889	0.8892	pass
+table	T20 baseline:structure_only|forest change	-0.027	-0.0268	pass
+table	T20 baseline:structure_only|forest control agrees	True	True	pass
+table	T20 baseline:structure_only|forest all rows scored	119	119	pass
+table	T20 staged:stage5_plus_esm|ridge unbuffered	0.887	0.8872	pass
+table	T20 staged:stage5_plus_esm|ridge buffered	0.889	0.8888	pass
+table	T20 staged:stage5_plus_esm|ridge change	0.002	0.0016	pass
+table	T20 staged:stage5_plus_esm|ridge control agrees	True	True	pass
+table	T20 staged:stage5_plus_esm|ridge all rows scored	119	119	pass
+table	T20 baseline:esm_only|ridge unbuffered	0.848	0.8475	pass
+table	T20 baseline:esm_only|ridge buffered	0.853	0.8526	pass
+table	T20 baseline:esm_only|ridge change	0.005	0.0051	pass
+table	T20 baseline:esm_only|ridge control agrees	True	True	pass
+table	T20 baseline:esm_only|ridge all rows scored	119	119	pass
+table	T20 baseline:frequency_only|ridge unbuffered	0.748	0.7482	pass
+table	T20 baseline:frequency_only|ridge buffered	0.831	0.831	pass
+table	T20 baseline:frequency_only|ridge change	0.083	0.0828	pass
+table	T20 baseline:frequency_only|ridge control agrees	True	True	pass
+table	T20 baseline:frequency_only|ridge all rows scored	119	119	pass
+table	T20 baseline:conservation_only|ridge unbuffered	0.729	0.7293	pass
+table	T20 baseline:conservation_only|ridge buffered	0.787	0.7871	pass
+table	T20 baseline:conservation_only|ridge change	0.058	0.0578	pass
+table	T20 baseline:conservation_only|ridge control agrees	True	True	pass
+table	T20 baseline:conservation_only|ridge all rows scored	119	119	pass
+table	T20 buffer width	50	50	pass
+table	T21 baseline:structure_only|forest committed	0.916	0.916	pass
+table	T21 baseline:structure_only|forest engineered	0.911	0.9107	pass
+table	T21 baseline:structure_only|forest change	-0.005	-0.005300000000000082	pass
+table	T21 baseline:structure_only|ridge committed	0.905	0.9047	pass
+table	T21 baseline:structure_only|ridge engineered	0.895	0.8952	pass
+table	T21 baseline:structure_only|ridge change	-0.01	-0.009499999999999953	pass
+table	T21 staged:stage5_plus_esm|ridge committed	0.887	0.8872	pass
+table	T21 staged:stage5_plus_esm|ridge engineered	0.873	0.8733	pass
+table	T21 staged:stage5_plus_esm|ridge change	-0.014	-0.013900000000000023	pass
+table	T21 baseline:esm_only|ridge committed	0.848	0.8475	pass
+table	T21 baseline:esm_only|ridge engineered	0.844	0.844	pass
+table	T21 baseline:esm_only|ridge change	-0.004	-0.0035000000000000586	pass
+table	T21 baseline:frequency_only|ridge committed	0.748	0.7482	pass
+table	T21 baseline:frequency_only|ridge engineered	0.745	0.7452	pass
+table	T21 baseline:frequency_only|ridge change	-0.003	-0.0030000000000000027	pass
+table	T21 baseline:conservation_only|ridge committed	0.729	0.7293	pass
+table	T21 baseline:conservation_only|ridge engineered	0.715	0.7152	pass
+table	T21 baseline:conservation_only|ridge change	-0.014	-0.014100000000000001	pass
+table	T21 labels of weaker provenance	17	17	pass
+table	T21 class flips	1	1	pass
+table	T21 every label has an engineered record	True	True	pass
+table	T21 no row dropped	119	119	pass
+table	T22 exists data/release/reclassification_table.tsv	True	True	pass
+table	T22 exists data/release/accession_list.tsv	True	True	pass
+table	T22 exists data/release/master_variant_table.tsv	True	True	pass
+table	T22 exists data/release/DATA_DICTIONARY.md	True	True	pass
+table	T22 exists data/interim/patient_collapse.tsv	True	True	pass
+table	T22 exists data/processed/feature_correlation_matrix.tsv	True	True	pass
+table	T22 exists reports/phase4/PRE_DECLARATION.md	True	True	pass
+table	T22 exists reports/phase4/msa_sensitivity.json	True	True	pass
+table	T22 exists reports/phase2/selection_msa_check.json	True	True	pass
+table	T22 exists reports/phase4/requery_check.json	True	True	pass
+table	T22 exists data/release/tier_provenance_table.tsv	True	True	pass
+table	T22 exists data/release/primary_reference_table.tsv	True	True	pass
+table	T22 exists reports/phase4/figures/figure_data.json	True	True	pass
+table	T22 exists scripts/	True	True	pass
+table	abstract quotes the per-gene APs	True	True	pass
+table	abstract HSV1:UL23 AP	0.988	0.9883	pass
+table	abstract HSV1:UL5 AP	0.583	0.5833	pass
+table	abstract HSV1:UL52 AP	0.444	0.4444	pass
+table	3.6.1 quotes the drug-class APs	True	True	pass
+table	3.6.1 nucleoside_analogue AP	0.916	0.916	pass
+table	3.6.1 nucleotide_analogue AP	0.927	0.9273	pass
+table	3.6.1 pyrophosphate_analogue AP	0.875	0.875	pass
+table	3.6.1 quotes the HPI class figures	True	True	pass
+table	3.6.1 HPI class AP	0.592	0.5917	pass
+table	3.6.1 HPI class floor	0.571	0.5714	pass
+table	prose same-gene pairs within 50 residues	356	356	pass
+table	prose such pairs in different blocks	139	139	pass
+table	prose closest pair across a block boundary	3	3	pass
+table	prose simulated E[AP] above prevalence	0.741	0.741	pass
+table	prose prevalence it is compared with	0.7311	0.7311	pass
+table	prose observed log10 FC sd	0.76	0.76	pass
+table	prose frequency prediction sd	0.82	0.82	pass
+table	prose frequency prediction min	-8.0	-8.0	pass
+table	prose frequency prediction max	1.0	1.0	pass
+table	prose frequency distinct values	17	17	pass
+table	prose conservation prediction sd	0.15	0.15	pass
+table	prose observed never below -0.05	True	True	pass
+table	prose buffer drops at least	10	10	pass
+table	prose buffer drops at most	36	36	pass
+table	prose buffer median drop	19	19	pass
+cell	T2 United States HSV1	128.0	128	pass
+cell	T2 United States HSV2	222.0	222	pass
+cell	T2 United States total	350.0	350	pass
+cell	T2 United States pct	83.9	83.9	pass
+cell	T2 Africa (9 countries) HSV1	13.0	13	pass
+cell	T2 Africa (9 countries) HSV2	20.0	20	pass
+cell	T2 Africa (9 countries) total	33.0	33	pass
+cell	T2 Africa (9 countries) pct	7.9	7.9	pass
+cell	T2 Asia (4 countries) HSV1	11.0	11	pass
+cell	T2 Asia (4 countries) HSV2	5.0	5	pass
+cell	T2 Asia (4 countries) total	16.0	16	pass
+cell	T2 Asia (4 countries) pct	3.8	3.8	pass
+cell	T2 South America (2 countries) HSV1	1.0	1	pass
+cell	T2 South America (2 countries) HSV2	12.0	12	pass
+cell	T2 South America (2 countries) total	13.0	13	pass
+cell	T2 South America (2 countries) pct	3.1	3.1	pass
+cell	T2 Europe (3 countries) HSV1	4.0	4	pass
+cell	T2 Europe (3 countries) HSV2	1.0	1	pass
+cell	T2 Europe (3 countries) total	5.0	5	pass
+cell	T2 Europe (3 countries) pct	1.2	1.2	pass
+cell	T2 notrec HSV1	152.0	152	pass
+cell	T2 notrec HSV2	30.0	30	pass
+cell	T2 notrec total	182.0	182	pass
+cell	T2 every country mapped	[]	[]	pass
+cell	T2 region sum == recorded	417	417	pass
+cell	T9 R222C freq	0.046	0.046025	pass
+cell	T9 R222C carriers	11.0	11.0	pass
+cell	T9 R222C studies	3.0	3.0	pass
+cell	T9 R222C share	0.73	0.7273	pass
+cell	T9 R222C loso	0.0134	0.013393	pass
+cell	T9 R222C fc	98.0	98.0	pass
+cell	T9 R176Q freq	0.017	0.016736	pass
+cell	T9 R176Q carriers	4.0	4.0	pass
+cell	T9 R176Q studies	1.0	1.0	pass
+cell	T9 R176Q share	1.0	1.0	pass
+cell	T9 R176Q loso	0.0	0.0	pass
+cell	T9 R176Q fc	200.0	200.0	pass
+cell	T9 R41H freq	0.05	0.050209	pass
+cell	T9 R41H carriers	12.0	12.0	pass
+cell	T9 R41H studies	5.0	5.0	pass
+cell	T9 R41H share	0.33	0.3333	pass
+cell	T9 R41H loso	0.0381	0.038095	pass
+cell	T9 R41H fc	2.3	2.3	pass
+cell	T14 HSV2_to_HSV1 train	30.0	30	pass
+cell	T14 HSV2_to_HSV1 test	89.0	89	pass
+cell	T14 HSV2_to_HSV1 floor	0.685	0.6854	pass
+cell	T14 HSV2_to_HSV1 struct ridge	0.902	0.9017	pass
+cell	T14 HSV2_to_HSV1 struct forest	0.825	0.8248	pass
+cell	T14 HSV2_to_HSV1 full ridge	0.632	0.6324	pass
+cell	T14 HSV1_to_HSV2 train	89.0	89	pass
+cell	T14 HSV1_to_HSV2 test	30.0	30	pass
+cell	T14 HSV1_to_HSV2 floor	0.867	0.8667	pass
+cell	T14 HSV1_to_HSV2 struct ridge	0.996	0.9958	pass
+cell	T14 HSV1_to_HSV2 struct forest	1.0	1.0	pass
+cell	T14 HSV1_to_HSV2 full ridge	0.916	0.9161	pass

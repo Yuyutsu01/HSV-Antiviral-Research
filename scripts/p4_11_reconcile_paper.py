@@ -427,4 +427,17 @@ print()
 print('EXTRA  PASS %d   FAIL %d'%(len(X)-len(nf),len(nf)))
 for tag,got,exp,_ in nf: print('  FAIL  %-30s paper=%-14s source=%s'%(tag,got,exp))
 
+if '--report' in sys.argv:
+    i=sys.argv.index('--report')
+    dest=sys.argv[i+1] if len(sys.argv)>i+1 else os.path.join(
+        'reports','phase4','reconcile_report.tsv')
+    rowset=([('table',t,g,e,'pass') for t,g,e in OK]
+            +[('table',t,g,e,'FAIL') for t,g,e in FAIL]
+            +[('cell',t,g,e,'pass' if ok else 'FAIL') for t,g,e,ok in X])
+    with open(dest,'w',encoding='utf-8',newline='') as fh:
+        w=csv.writer(fh,delimiter='\t',lineterminator='\n')
+        w.writerow(['scope','check','paper_value','source_value','result'])
+        for r in rowset: w.writerow([str(x) for x in r])
+    print('%d checks written to %s'%(len(rowset),dest))
+
 sys.exit(1 if (FAIL or nf) else 0)

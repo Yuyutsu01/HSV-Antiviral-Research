@@ -21,10 +21,11 @@ residue.
 
 | If you want | Read |
 | --- | --- |
-| The paper | [`reports/phase4/PAPER.md`](reports/phase4/PAPER.md) — the manuscript, venue-neutral, 19 tables and 3 figures |
+| The paper | [`reports/phase4/PAPER.md`](reports/phase4/PAPER.md) — the manuscript, venue-neutral, 22 tables and 3 figures |
 | The full explainer | [`RESEARCH_GUIDE.md`](RESEARCH_GUIDE.md) — what was measured, how the pipeline works, every result with its benchmarks, and the alternatives that were rejected and why |
 | The tables | [`data/release/DATA_DICTIONARY.md`](data/release/DATA_DICTIONARY.md) — column definitions for every released table |
 | What was promised beforehand | [`reports/phase4/PRE_DECLARATION.md`](reports/phase4/PRE_DECLARATION.md) — the plan, audited item by item, with the deviations |
+| To check the paper yourself | [`reports/phase4/VERIFICATION_GUIDE.md`](reports/phase4/VERIFICATION_GUIDE.md) — every claim mapped to the artefact behind it, the commands that re-derive it, and the claims no script checks |
 
 `reports/phase4/MANUSCRIPT.md` is the earlier technical write-up. It is kept as
 a record, but **`PAPER.md` supersedes it** and the two have diverged: several
@@ -153,8 +154,16 @@ Two gates run over the write-up itself rather than over the data.
 README, pre-declaration and data dictionary from its source summary — 276
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
-from — 321 checks. Both exit non-zero on a single disagreement, and both are
+from — 332 checks. Both exit non-zero on a single disagreement, and both are
 stages of `run_all.py`, so neither can be skipped by running the pipeline.
+
+Run either with `--report <path>` and it also writes every comparison it made
+— the value in the document, the value in the artefact, and the verdict — as
+a TSV, which is how to read the checks rather than only trust them.
+`scripts/trace.py` follows a single claim the other way, from a number or a
+substitution back through the features, the label, the per-record
+measurements and their DOIs, to the raw catalogue row. Both are described in
+[`reports/phase4/VERIFICATION_GUIDE.md`](reports/phase4/VERIFICATION_GUIDE.md).
 
 ## What is committed and why
 
