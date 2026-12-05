@@ -16,23 +16,24 @@ polymorphism and a resistance determinant cannot be told apart. We assembled
 allele frequencies for every catalogued substitution in thymidine kinase
 (UL23), DNA polymerase (UL30), helicase (UL5) and primase (UL52) from 599
 curated public genomes, and used them to re-read the catalogue. Of 644
-catalogued substitutions, 128 are present in circulating virus and 516 are
-not; eleven are the majority allele, so the reference sequence carries the
+catalogued substitutions, 128 are present in circulating virus and 515 were
+sought and not found, one lying outside the aligned genes and so unassessed;
+eleven are the majority allele, so the reference sequence carries the
 minority residue at those positions, and a further fifteen exceed 10%. Seven
 entries meet our criteria for reclassification as polymorphisms, and 41 are
 common yet carry no measured fold change in the literature, which makes them
 the clearest priority for assay work. Three substitutions initially resembled circulating resistance
 alleles, but none survived scrutiny of per-submission contribution. Among the
 241 substitutions carrying a numeric phenotype, none exceeding 5% frequency
-exceeded 2.4-fold resistance, indicating that no common strongly resistant
-allele is present in circulating HSV. Thymidine kinase proved to be under
+exceeded 2.4-fold resistance, so no common strongly resistant allele is present
+in this predominantly North American sample. Thymidine kinase proved to be under
 markedly weaker purifying selection than polymerase (pN/pS 0.371 versus 0.173;
 difference +0.1980, 95% CI +0.1664 to +0.2361, higher in 100% of bootstrap
 resamples). No HSV-1 isolate among 251 UL5 and 299 UL52 sequences carried a
 catalogued helicase–primase substitution, establishing a pre-therapeutic
 baseline of effectively zero before pritelivir and amenamevir enter wide use.
 Finally, ligand distance and solvent accessibility ranked measured fold change
-far better than population frequency (average precision 0.916 versus 0.723
+far better than population frequency (average precision 0.916 versus 0.748
 against a 0.731 no-skill floor), but the signal is concentrated in thymidine
 kinase (0.988) and absent for helicase (0.567) and primase (0.411); only for
 primase is the active site demonstrably unresolved. The best model reached a
@@ -284,6 +285,15 @@ need not come from the same record. Among the seven reclassification candidates
 this happens twice: HSV-1 UL23 E43A and I326V are retained at tier B on the
 strength of a laboratory-selected record that reports only a qualitative call,
 while the 1.3-fold value attached to each comes from a clinical-isolate record.
+
+**It also happens for 17 of the 119 primary labels, and that bears on how
+Section 3.6 should be read.** Every one of the 119 has at least one engineered
+record — the tier is not in question — but for 17 of them the modelled number
+was measured in a weaker background: 12 in a laboratory-selected strain and 5 in
+a clinical isolate. The 119 are therefore **tier A entries**, not 119 engineered
+measurements, and the phrase used for them in the sections that follow should be
+read in that sense. Section 3.8.7 reruns the reported models on labels
+recomputed from engineered records alone.
 Second, Equation 1 ranges over numeric values only. A record may instead carry
 a qualitative call — "Polymorphism" or "Resistant" — and such calls never enter
 the fold change. Across the 48 entries examined individually in Section 3.1
@@ -562,8 +572,17 @@ Table 4: The grouped cross-validation schemes
 
 The six gene groups hold 45 (HSV-1 UL30), 31 (HSV-1 UL23), 18 (HSV-2 UL30), 12
 (HSV-2 UL23), 7 (HSV-1 UL5) and 6 (HSV-1 UL52) variants. The 44 position blocks
-hold 1 to 13 variants each and are assigned whole to folds, so no residue within
-50 positions of a test residue in the same gene is ever in training.
+hold 1 to 13 variants each and are assigned whole to folds, so residues that
+share a block are never split across it.
+
+**That is weaker than a separation guarantee, and the difference matters.**
+Blocking on `floor(pos/50)` keeps a block together; it does not keep a test
+residue 50 positions away from every training residue, because two residues on
+opposite sides of a block boundary belong to different blocks and can therefore
+be drawn into different folds. In this dataset 139 of the 356 same-gene variant
+pairs within 50 residues of one another lie in different blocks, and the closest
+such pair is 3 residues apart — HSV-1 UL30 697 and 700. Section 3.8.6 measures
+what an explicit buffer costs.
 
 Hyperparameters are selected **inside each training fold only**, by an inner
 `GroupKFold` with $\min(3, |G_{\text{train}}|)$ splits over that fold's own
@@ -595,17 +614,36 @@ tie-breaking. With $y_k \in \lbrace 0,1 \rbrace$ the label of the $k$-th ranked
 variant and $P = \sum_k y_k$ the number of positives,
 
 $$
-\mathrm{AP} = \frac{1}{P} \sum_{k=1}^{n} y_k \cdot
-  \frac{\sum_{j \le k} y_j}{k}.
+\mathrm{AP} = \sum_{i=1}^{m}
+  \frac{T_i - T_{i-1}}{P} \cdot \frac{T_i}{k_i},
+\qquad T_0 = 0.
 \tag{8}
 $$
 
-This is the step-wise sum — precision at each positive, averaged over the
-positives — not the trapezoidal area under an interpolated precision–recall
-curve. The two differ at small $n$, and the choice is stated because it moves
-the third decimal of every figure in Section 3.6. A scoring independent of the
-labels has $\mathbb{E}[\mathrm{AP}] = P/n$, the prevalence, which is why average
-precision is never reported here without it [23].
+Here $s_1 > s_2 > \dots > s_m$ are the **distinct** predicted scores, $k_i$ is
+the number of variants scoring at least $s_i$, and $T_i$ the number of positives
+among them, so each term is a recall increment times the precision at that
+threshold. This is the step-wise sum — precision at each attainable threshold,
+weighted by the recall it gains — not the trapezoidal area under an interpolated
+precision–recall curve. The two differ at small $n$, and the choice is stated
+because it moves the third decimal of every figure in Section 3.6.
+
+**Tied scores form one threshold, not several.** A ranking cannot separate
+variants it scores identically, so precision and recall are evaluated only at
+the $m$ distinct score values rather than at all $n$ rows. This matters here
+because the frequency and conservation feature sets are coarse: the
+frequency-only ridge takes 17 distinct values over the 119 primary variants, and
+a formulation that adds a term per row rather than per threshold makes the
+result depend on the order the rows happen to occupy in the dataset file.
+Section 5 records that this is a correction to an earlier released figure.
+
+Prevalence $P/n$ is the conventional no-skill reference, and average precision is
+never reported here without it [23]. It is a reference rather than an
+expectation: the expected average precision of a label-independent ranking sits
+slightly **above** prevalence at these sample sizes. Simulating 100,000 random
+rankings at $n = 119$ and $P = 87$ gives $\mathbb{E}[\mathrm{AP}] = 0.7410$
+against a prevalence of 0.7311. The lift column is therefore conservative by
+about 0.010, and a lift smaller than that should not be read as skill.
 
 **Precision at 95% recall** is precision at the smallest rank $k$ at which
 cumulative recall reaches 0.95.
@@ -650,14 +688,16 @@ whether *any* model beats the baseline, which is a family-wise question.
 
 ### 3.1 The catalogue, read with a denominator
 
-Of the 644 catalogued substitutions, 128 occur in circulating virus and 516 do
-not (Figure 1A, Table 5).
+Of the 644 catalogued substitutions, 128 occur in circulating virus, 515 were
+looked for at a position covered by 160 to 300 isolates and not found, and one
+could not be assessed at all (Figure 1A, Table 5).
 
 Table 5: The population frequency bands for the catalogued substitutions in UL23, UL30, UL5 and UL52, across the 599 independent isolates
 
 | Band | n | Note |
 | --- | --- | --- |
-| Not observed | 516 | No population evidence either way — 515 callable and unobserved, plus the one UL29 entry with no coverage (Section 2.3) |
+| Not observed | 515 | Sought at a position covered by 160 to 300 isolates and not found |
+| Not assessed | 1 | HSV-1 UL29 P597L: no isolate carries a called residue at that position, so the entry has no denominator (Section 2.3) |
 | Singleton | 45 | One carrier |
 | Rare (<1%) | 21 | |
 | Uncommon (1–10%) | 36 | |
@@ -678,7 +718,8 @@ Table 6: The interpretive flags for the catalogued substitutions in this study
 
 | Flag | n | What it means |
 | --- | --- | --- |
-| `not_observed` | 516 | Absent from circulating virus |
+| `not_observed` | 515 | Sought in the isolates covering that position and absent |
+| `not_assessed` | 1 | No isolate covers that position, so absence cannot be asserted |
 | `consistent_rare` | 60 | Rare, as a resistance determinant should be |
 | `unphenotyped_but_common` | 41 | Above 1% in circulation, no numeric fold change on record |
 | `reference_artifact` | 10 | Majority allele, no measured resistance |
@@ -698,7 +739,8 @@ Table 7 names the seven. All are carried by more than 1% of circulating
 virus and none has a measured fold change above the pre-declared two-fold
 threshold; the two highest, HSV-1 UL30 P920S at 23.3% and D672N at 20.3%, are
 a fifth of the sequenced population each. P920S is the cleanest case: it is
-tier A, measured in a recombinant background against an isogenic wild type, and
+tier A, with at least one record measured in a recombinant background against
+an isogenic wild type, and
 the originating study reports it as susceptible to every drug tested.
 
 Table 7: The seven substitutions proposed for reclassification as polymorphisms, with the primary studies their phenotype records come from
@@ -801,8 +843,8 @@ places them first in the queue rather than outside it.
 
 **Figure 1. The catalogue against the population it is applied to.**
 (**A**) Frequency distribution of all 644 catalogued substitutions in UL23,
-UL30, UL5 and UL52 across 599 isolates, binned as in Table 5. 516 are absent
-from circulating virus; 11 are the majority allele, meaning the reference
+UL30, UL5 and UL52 across 599 isolates, binned as in Table 5. 515 were sought
+and not found and one could not be assessed; 11 are the majority allele, meaning the reference
 sequence carries the minority residue at that position. (**B**) Maximum measured
 fold change against population frequency, both on log axes, for the 241
 substitutions carrying a numeric phenotype. Substitutions never observed in
@@ -918,10 +960,18 @@ substitutions that clear the threshold does so on the drug its gene activates.
 The nearest approach to a counterexample is UL23 R222C, at 98-fold and 4.6%,
 just below the cut — and Section 3.2 is the reason it does not qualify on
 frequency either: 8 of its 11 carriers come from one submission, and dropping
-that submission takes it to 1.3%. Subject to that, there is no substitution in
-circulating HSV that is both reasonably common and strongly resistant by
-measurement. The absence is the reassuring reading of the first aim, and it is
-only visible once the denominator exists.
+that submission takes it to 1.3%. Subject to that, no substitution in these 599
+isolates is both reasonably common and strongly resistant by measurement. The
+absence is the reassuring reading of the first aim, and it is only visible once
+the denominator exists.
+
+**What that absence does and does not cover.** It is an absence among
+catalogued substitutions in these 599 accessions: 417 carry a recorded country
+and 350 of those are from the United States, none carries a treatment history,
+and nothing outside the HerpesDRG catalogue was looked for (Section 5, Table 2).
+A common strongly resistant allele circulating in a population these submissions
+do not represent, or at a site the catalogue does not list, would not appear
+here. The claim is about what this sample contains, not about HSV worldwide.
 
 ### 3.4 Thymidine kinase is under weaker purifying selection than polymerase
 
@@ -1002,9 +1052,11 @@ Table 11: Carriage of catalogued helicase–primase resistance substitutions in 
 No HSV-1 isolate carries any catalogued helicase–primase resistance
 substitution. In HSV-2 UL5, two isolates of 247 carry one substitution, H334R,
 at 0.8%. Pritelivir and amenamevir are new enough that this is a genuine
-pre-therapeutic baseline, and it is the cleanest result in the study: there is
-essentially no pre-existing helicase–primase resistance in circulating HSV. Any
-future rise is measurable against this.
+pre-therapeutic baseline, and it is the cleanest result in the study: these 599
+isolates carry essentially no pre-existing helicase–primase resistance. The
+baseline is as geographically narrow as the sample behind it, and it is a
+baseline for the substitutions the catalogue lists; any future rise is measurable
+against it on those same terms.
 
 **The HSV-2 UL52 zero carries no information.** The catalogue holds no HSV-2
 UL52 substitution to look for, so that row records an empty query rather than a
@@ -1049,28 +1101,47 @@ Table 12: The out-of-fold performance on the primary tier A set (119 variants) o
 | **Structure only (forest)** | **0.916** [0.853, 0.962] | **+0.185** | 0.790 | 0.15 |
 | Structure only (ridge) | 0.905 [0.834, 0.957] | +0.174 | 0.798 | 0.15 |
 | ESM-2 only (ridge) | 0.848 | +0.116 | 0.728 | degenerate |
-| BLOSUM62 only (forest) | 0.802 | +0.071 | 0.722 | −0.10 |
+| BLOSUM62 only (forest) | 0.798 | +0.067 | 0.722 | −0.10 |
 | Amino-acid properties only (ridge) | 0.751 | +0.020 | 0.735 | 0.02 |
-| **Frequency only (ridge)** | **0.723** | **−0.008** | 0.762 | −0.08 |
-| Conservation only (ridge) | 0.717 | −0.014 | 0.741 | 0.07 |
-| BLOSUM62 only (ridge) | 0.715 | −0.016 | 0.735 | degenerate |
+| **Frequency only (ridge)** | **0.748** | **+0.017** | 0.762 | −0.08 |
+| Conservation only (ridge) | 0.729 | −0.002 | 0.743 | 0.07 |
+| BLOSUM62 only (ridge) | 0.717 | −0.014 | 0.735 | degenerate |
 
-**Frequency scores below its own no-skill floor, and so does conservation.**
-The statement "the models beat the frequency baseline" is therefore true and
-very nearly vacuous: the baseline has no skill to beat. The reason is
+**Frequency and conservation both sit at their own no-skill floor.** Frequency
+lifts it by +0.017 and conservation by −0.002, against the 0.010 by which a
+label-independent ranking is expected to exceed prevalence at this sample size
+(Section 2.8) — so neither lift is distinguishable from no skill at all. The
+statement "the models beat the frequency baseline" is therefore true and very
+nearly vacuous: the baseline has almost no skill to beat. The reason is
 structural rather than statistical — only **14 of the 119** phenotyped tier A
 variants are observed in circulating virus at all, so the frequency features are
 near-constant across this set. The denominator that makes the first three aims
 answerable is the very thing the fourth aim lacks.
 
 Under multiplicity correction across the 21 comparisons — every model except the
-frequency baseline itself, which is the thing being compared against — **only
-three models beat frequency on average precision** at Holm-adjusted $p < 0.05$:
-structure-only with a random forest (difference +0.162, 95% CI +0.074 to +0.258,
-$p_{\text{Holm}} < 0.001$), structure-only with ridge (+0.150, +0.061 to +0.245,
-$p_{\text{Holm}} = 0.02$) and the full model with ESM-2 added (+0.141, +0.051 to
-+0.238, $p_{\text{Holm}} = 0.038$). Seven clear $p < 0.05$ uncorrected, so the
-correction is what separates a reportable result from a grid of near-misses. The
+frequency baseline itself, which is the thing being compared against — **five
+models beat frequency on average precision** at Holm-adjusted $p < 0.05$:
+structure-only with a random forest (difference +0.166, 95% CI +0.081 to +0.253,
+$p_{\text{Holm}} < 0.001$), structure-only with ridge (+0.153, +0.070 to +0.240,
+$p_{\text{Holm}} < 0.001$), the full model with ESM-2 added under a forest
+(+0.145, +0.060 to +0.233, $p_{\text{Holm}} < 0.001$) and under ridge (+0.139,
++0.054 to +0.226, $p_{\text{Holm}} = 0.018$), and the full model without ESM-2
+under a forest (+0.136, +0.053 to +0.225, $p_{\text{Holm}} = 0.034$). Eight are
+clear at $p < 0.05$ uncorrected, so the correction is what separates a reportable
+result from a grid of near-misses.
+
+**Two differences are quoted for the same comparison, and they are not the same
+quantity.** Table 12 gives the observed out-of-fold average precisions, whose
+difference for the structural forest against frequency is 0.916 − 0.748 =
+**0.168**. The figure carrying the inference above is **+0.166**, the mean of
+2,000 paired bootstrap differences, and it is that mean the confidence interval
+belongs to. They agree here to within 0.002, and either may be quoted so long as
+it is named: the point estimate describes this out-of-fold vector, while the
+bootstrap mean estimates the difference with its sampling error attached and sits
+slightly below the point estimate because resampling 119 rows with replacement
+pulls an extreme average precision inward. An earlier draft quoted 0.193 beside
++0.162 without distinguishing them; most of that larger discrepancy was an
+artefact of the tie handling corrected in Section 5, not of the bootstrap. The
 protocol anticipated this in terms: an uncorrected pairwise win on one split is
 not evidence of superiority.
 
@@ -1083,29 +1154,36 @@ Table 13: Average precision by both virus and gene with regard to the structure-
 
 | Gene | n | Prevalence | Structure AP | Frequency AP |
 | --- | --- | --- | --- | --- |
-| HSV-1 UL23 | 31 | 0.84 | **0.988** | 0.774 |
-| HSV-2 UL23 | 12 | 0.67 | **1.000** | 0.647 |
-| HSV-1 UL30 | 45 | 0.62 | 0.823 | 0.622 |
-| HSV-1 UL5 | 7 | 0.57 | **0.567** | 0.525 |
-| HSV-1 UL52 | 6 | 0.50 | **0.411** | 0.533 |
-| HSV-2 UL30 | 18 | 1.00 | undefined | undefined |
+| HSV-1 UL23 | 31 | 0.84 | **0.988** | 0.790 |
+| HSV-2 UL23 | 12 | 0.67 | **1.000** | 0.681 |
+| HSV-1 UL30 | 45 | 0.62 | 0.823 | 0.672 |
+| HSV-1 UL5 | 7 | 0.57 | **0.583** | 0.571 |
+| HSV-1 UL52 | 6 | 0.50 | **0.444** | 0.500 |
+| HSV-2 UL30 | 18 | 1.00 | 1.000, uninformative | 1.000, uninformative |
 
 The six rows sum to the 119 primary variants. HSV-2 UL30 contributes 18, all of
-them resistant, so its prevalence is 1.00 and average precision is undefined on
-it — a ranking metric needs both classes present. It is shown rather than
-dropped, because omitting it would leave the breakdown summing to 101 against a
-119 used everywhere else.
+them resistant, so its prevalence is 1.00. Average precision is not undefined
+there — by equation 8 every threshold has precision 1, so AP is exactly 1.000 —
+but it is uninformative: with no negatives to rank below the positives, any
+ranking whatsoever scores 1.000, and the value measures nothing about the model.
+It is shown rather than dropped, because omitting it would leave the breakdown
+summing to 101 against a 119 used everywhere else.
 
-Thymidine kinase, with a well-resolved nucleoside pocket, is essentially solved.
-Polymerase is intermediate. Helicase and primase both show no skill, and primase
-scores *below* both its prevalence floor and the frequency baseline.
+Thymidine kinase, with a well-resolved nucleoside pocket, is where the ranking
+is strongest: 0.988 against a floor of 0.84 on 31 HSV-1 labels and 1.000 against
+0.67 on 12 HSV-2 labels. On samples this small that is a strong ranking result,
+not a solved problem — 31 and 12 labels cannot establish that the gene is
+generally predictable. Polymerase is intermediate. Helicase and primase both
+show no skill, and primase scores *below* both its prevalence floor and the
+frequency baseline.
 
 **The two failing genes fail for different reasons, and only one of them fails
 for the reason the structural account would predict.** All 6 HSV-1 UL52 labels
 carry `site_resolved = 0`, so for primase the ligand-distance feature genuinely
-has nothing to measure, and an average precision of 0.411 against a 0.50 floor
+has nothing to measure, and an average precision of 0.444 against a 0.50 floor
 is what that produces. **All 7 HSV-1 UL5 labels carry `site_resolved = 1`.**
-Helicase has a resolved site, and its 0.567 against a 0.571 floor therefore
+Helicase has a resolved site, and its 0.583 against a 0.571 floor — a lift of
++0.012, inside the margin by which chance alone exceeds prevalence — therefore
 cannot be attributed to an unresolved active site. With seven labels in one
 group the interval spans most of the available range, and the honest reading is
 that UL5 is uninformative rather than that the feature failed there. The
@@ -1138,20 +1216,40 @@ Structure is the best feature group at every cut-off.
 
 #### 3.6.2 Good ranking, unusable decisions
 
-At the pre-declared two-fold operating point the best model's Matthews
-correlation is **0.15**, and **8 of the 22 models predict a single class for
-every variant** — their coefficient is undefined, not missing. Calibration is
-not the problem: the three models that survive multiplicity correction have
-slopes of 0.77, 0.95 and 1.20, close enough to one. The problem is that the
-feature sets which fail do so by predicting almost nothing at all. Frequency's
-calibration slope is 0.06 and conservation's 0.17, which is a near-constant
-prediction dressed as a model.
+At the pre-declared two-fold operating point the best-ranking model's Matthews
+correlation is **0.15**, the highest across all models is 0.31, and **8 of the
+22 models predict a single class for every variant** — their coefficient is
+undefined, not missing. Calibration is not the problem: the five models that
+survive multiplicity correction have slopes of 0.73, 0.77, 0.95, 0.96 and 1.20,
+all within reach of one.
 
-The sharpest illustration is that one model is in both groups at once. The full
-model with ESM-2 added beats the frequency baseline on average precision after
-Holm correction, and is simultaneously one of the eight that predict a single
-class at the threshold. It ranks significantly better than the baseline and
-decides nothing.
+The feature sets that fail do so in two different ways, and the calibration
+slope alone does not distinguish them. Section 2.8 regresses observed fold
+change *on* predicted score, so the slope is
+$\operatorname{cov}(\text{obs}, \text{pred}) / \operatorname{var}(\text{pred})$
+and a near-constant prediction, having almost no variance, would give a *large*
+slope rather than a small one. The small slopes therefore mean something else:
+that the prediction moves without the observation following it.
+
+**Conservation is the near-constant one; frequency is the opposite.**
+Conservation's slope is 0.17 and its predicted scores have a standard deviation
+of 0.15 against 0.76 in the observed values, so it genuinely barely moves — a
+near-constant prediction dressed as a model. Frequency's slope is 0.06, but its
+predictions are the **most** dispersed of any model here, with a standard
+deviation of 0.82 and a range from −8.0 to +1.0 over just 17 distinct values,
+against observed values that never fall below −0.05. It is not predicting
+nothing; it is swinging violently on a three-feature set that carries one bit
+(Section 3.8.4), and the ridge extrapolates far outside the observed range on
+the handful of variants that are actually seen in circulation. Either failure
+makes the model unusable at a threshold, but only one of them is the failure the
+phrase "predicting almost nothing" describes.
+
+The sharpest illustration is that models can be in both groups at once. Two of
+the five that beat the frequency baseline on average precision after Holm
+correction — the full model with structure added and the full model with ESM-2
+added, both under a random forest — are simultaneously among the eight that
+predict a single class at the threshold. They rank significantly better than the
+baseline and decide nothing.
 
 A model can therefore rank variants well and still make no usable decision at
 the threshold anyone would deploy. The protocol's insistence on reporting
@@ -1175,11 +1273,11 @@ Table 14: Cross-virus transfer ability for the structure-only model
 
 | Direction | Train n | Test n | Floor | Structure AP (ridge) | Structure AP (forest) | Full model AP (ridge) |
 | --- | --- | --- | --- | --- | --- | --- |
-| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.904** (+0.218) | 0.824 (+0.139) | 0.632 (−0.053) |
+| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.902** (+0.216) | 0.825 (+0.139) | 0.632 (−0.053) |
 | HSV-1 → HSV-2 | 89 | 30 | 0.867 | 0.996 (+0.129) | 1.000 (+0.133) | 0.916 (+0.049) |
 
 The honest direction holds up. Trained on just 30 labels from the other virus,
-structure alone transfers at a lift of +0.218, larger than the +0.185 it
+structure alone transfers at a lift of +0.216, larger than the +0.185 it
 achieves in cross-validation on the full set. The full model does not transfer:
 with ridge it collapses to 0.632, below the floor of 0.685, which is what
 overfitting 30 training rows across five feature groups looks like. Both
@@ -1187,12 +1285,30 @@ estimators are reported for each direction because they disagree by more than
 the difference between the directions, and quoting whichever is higher in each
 row would overstate the result.
 
-#### 3.7.2 Temporal hold-out
+#### 3.7.2 Retrospective temporal hold-out
 
-This is the protocol's strongest declared test: train on mutations characterised
-before a cut-off year and test on those characterised after. It approximates
-prospective validation — knowing only what had been published by a given date,
-can the model identify what was subsequently discovered?
+The protocol's strongest declared test: train on mutations characterised before
+a cut-off year and test on those characterised after.
+
+**It is a retrospective split with contemporary features, and it is not
+prospective validation.** The distinction is worth stating plainly because an
+earlier draft of this work claimed the stronger thing. Only the assignment of a
+variant to one side or the other uses the cut-off. Everything else is of today:
+the structural features come from today's PDB entries, the conservation and
+frequency features from today's 599 genomes, the language-model features from
+today's ESM-2 weights, and each variant's label from the maximum fold change
+over all of its records, later ones included. No reweighting of this dataset can
+reconstruct what a 2005 feature set would have contained. The split tests
+whether structure generalises from earlier-characterised variants to
+later-characterised ones; it does not establish what a model built in 2005 could
+have predicted.
+
+**The five splits are also nested, not independent.** The training side is
+every variant with a year at or below the cut-off, so each training set
+contains the one before it and each test set is contained in the one before it:
+the 2015 training set holds all 59 of the 2012 training variants. Agreement
+across the five is therefore agreement among overlapping samples and must not be
+read as five replications.
 
 A mutation's year is the earliest among its references. All 89 distinct study
 DOIs resolved to a publication year through Crossref, spanning 1987 to 2025
@@ -1211,26 +1327,66 @@ Table 15: Across five temporal holdouts, the average-precision lift exceeds the 
 
 | Cut-off | Train → test | Structure | Frequency | Conservation | ESM-2 | Full |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2005 | 41 → 78 | **+0.195** | −0.077 | +0.085 | +0.118 | +0.149 |
-| 2008 | 47 → 72 | **+0.215** | +0.019 | +0.100 | +0.052 | +0.162 |
-| 2010 | 52 → 67 | **+0.218** | +0.020 | +0.062 | −0.011 | +0.123 |
-| **2012** | **59 → 60** | **+0.229** | +0.030 | +0.042 | +0.050 | +0.090 |
-| 2015 | 70 → 49 | **+0.170** | −0.006 | +0.162 | +0.101 | +0.075 |
+| 2005 | 41 → 78 | **+0.191** | −0.006 | +0.064 | +0.118 | +0.149 |
+| 2008 | 47 → 72 | **+0.214** | +0.042 | +0.080 | +0.052 | +0.162 |
+| 2010 | 52 → 67 | **+0.217** | +0.042 | +0.057 | −0.011 | +0.123 |
+| **2012** | **59 → 60** | **+0.230** | +0.053 | +0.057 | +0.050 | +0.090 |
+| 2015 | 70 → 49 | **+0.171** | +0.021 | +0.169 | +0.101 | +0.075 |
 
-On the secondary set of 235 variants the structure lift runs from **+0.254 to
-+0.349** and frequency from +0.001 to +0.025.
+On the secondary set of 235 variants the structure lift runs from **+0.253 to
++0.349** and frequency from +0.036 to +0.049.
 
 **Structure-only is the best feature group at every cut-off on both sets**, with
-a lift that never falls below +0.170, while no alternative exceeds +0.1621 at
-any split. Nothing else is stable: conservation ranges from +0.042 to +0.162
-across the five splits, ESM-2 from −0.011 to +0.118, and the full model from
-+0.075 to +0.162 — all positive on balance, none within reach of structure, and
-none holding a consistent rank against the others. Frequency straddles zero
-throughout.
+a lift that never falls below +0.171, while no alternative exceeds +0.169 at any
+split. That margin is not uniform: at 2015 conservation reaches +0.169 against
+structure's +0.171, so on that split the two are indistinguishable and the
+ranking rests on the third decimal. Nothing else is stable: conservation ranges
+from +0.057 to +0.169 across the five splits, ESM-2 from −0.011 to +0.118, and
+the full model from +0.075 to +0.162 — all positive on balance, none holding a
+consistent rank against the others. Frequency stays within 0.06 of its floor
+throughout, dipping marginally below it only at 2005.
 
-This is the most persuasive single result in the study: five independent
-prospective splits, no tuning against any of them, and the same feature group
-winning each time by a margin no alternative approaches.
+This is the most persuasive single result in the study, with the two
+qualifications above attached: no tuning against any split, and the same feature
+group winning at every cut-off by a margin no alternative approaches — across
+five nested retrospective splits of one dataset rather than five independent
+tests.
+
+**How much of that rests on labels the field did not yet have.** A training
+variant is placed on the training side by its earliest reference, but its label
+is the maximum over all its records, some published after the cut-off. At the
+primary 2012 cut-off, **26 of the 59 training variants have at least one
+post-cut-off record**, though only **one** of the 59 would carry a different
+2-fold call on pre-cut-off evidence alone, and **10** have no numeric
+pre-cut-off record at all. The same counts at the other cut-offs are 17, 16, 21
+and 36 training variants with a post-cut-off record, 0, 0, 0 and 1 flipped
+calls, and 2, 2, 6 and 19 with no pre-cut-off number.
+
+Recomputing every training label from pre-cut-off records only — the test side
+untouched — necessarily also drops the variants with no such record, so the two
+causes were separated by a third arm that drops the same rows but keeps the
+committed labels (Table 16).
+
+Table 16: The structure-only random forest lift under committed labels, the same training rows with committed labels, and pre-cut-off labels. Table 15 takes the better of the two estimators at each cut-off, so its structure column is not directly comparable with the first column here.
+
+| Cut-off | Train n | Committed | Same rows, committed labels | Pre-cut-off labels |
+| --- | --- | --- | --- | --- |
+| 2005 | 41 → 39 | +0.175 | +0.181 | +0.179 |
+| 2008 | 47 → 45 | +0.197 | +0.190 | +0.193 |
+| 2010 | 52 → 46 | +0.185 | +0.182 | +0.179 |
+| **2012** | **59 → 49** | **+0.230** | **+0.190** | **+0.169** |
+| 2015 | 70 → 51 | +0.171 | +0.102 | +0.109 |
+
+**Almost none of the structural lift comes from post-cut-off labels; most of the
+sensitivity is to training-set size.** At 2012 the lift falls from +0.230 to
++0.190 on dropping 10 training rows and only from +0.190 to +0.169 on relabelling
+the rest; at 2015 it falls from +0.171 to +0.102 on dropping 19 rows, and
+relabelling then moves it marginally back up. Frequency is unchanged at four of
+the five cut-offs, because its label-bearing records are nearly all
+pre-cut-off. Structure remains the leading feature group in every arm at every
+cut-off. The honest summary is that the temporal result is robust to the label
+leak and fragile to sample size, which at 41 to 70 training variants is what
+should be expected.
 
 **One confound the split exposes is a finding about the literature rather than
 about the models.** Resistance prevalence falls sharply from train to test at
@@ -1283,7 +1439,7 @@ exactly the ones a reader would want to compare against. This is not a caveat
 specific to HSV. It applies to any leave-one-group-out design where the groups
 differ in mean outcome, which is most of them.
 
-#### 3.8.2 The conservation-matched negative gap is zero
+#### 3.8.2 The conservation-matched negative gap is small, and not positive
 
 Resistance mutations are catalogued at conserved, buried, active-site
 positions — and so is every other functionally important residue. A model that
@@ -1294,23 +1450,28 @@ The protocol therefore asks for identical models evaluated against random and
 against conservation-matched negatives, with the difference reported as a
 headline number. Each conservation-matched draw is paired here with a random draw
 of **identical class counts**, so the only thing differing between the two arms
-is whether the conservation distributions were equalised (Table 16).
+is whether the conservation distributions were equalised (Table 17).
 
-Table 16: The average precision against random and conservation-matched negatives, with the difference reported as the gap
+Table 17: The average precision against random and conservation-matched negatives, with the difference reported as the gap
 
 | Scheme | Model | Random AP | Matched AP | Gap |
 | --- | --- | --- | --- | --- |
-| Position blocks | Structure (ridge) | 0.760 | 0.757 | **+0.003** |
-| Position blocks | Structure (forest) | 0.758 | 0.770 | −0.013 |
+| Position blocks | Structure (ridge) | 0.755 | 0.753 | **+0.002** |
+| Position blocks | Structure (forest) | 0.756 | 0.768 | −0.013 |
 | Position blocks | Full (ridge) | 0.693 | 0.706 | −0.013 |
 | Position blocks | Full (forest) | 0.739 | 0.754 | **−0.015** |
-| Leave-one-gene-out | Structure (ridge) | 0.733 | 0.732 | +0.001 |
+| Leave-one-gene-out | Structure (ridge) | 0.730 | 0.728 | +0.002 |
 | Leave-one-gene-out | Structure (forest) | 0.754 | 0.755 | −0.001 |
 | Leave-one-gene-out | Full (ridge) | 0.621 | 0.624 | −0.003 |
-| Leave-one-gene-out | Full (forest) | 0.693 | 0.693 | +0.001 |
+| Leave-one-gene-out | Full (forest) | 0.693 | 0.693 | +0.000 |
 
-**The gap is zero across all eight model-and-scheme combinations**, with a range
-of −0.015 to +0.003. The structural signal is not a conservation proxy.
+**The gap is small across all eight model-and-scheme combinations**, spanning
+−0.015 to +0.002 against bootstrap intervals roughly 0.1 wide on each arm. Every
+gap is therefore well inside the noise of the quantity being differenced, and
+four of the eight are negative, which is the direction opposite to a conservation
+proxy. The structural signal is not a conservation proxy; what these eight
+numbers exclude is a gap of the size that would make it one, not a gap of
+literally zero.
 
 The size matching is what makes that statement possible. Conservation matching
 necessarily discards rows — **64 of the 119** survive it here — so a matched arm
@@ -1318,9 +1479,10 @@ compared against the full set would differ in sample size as well as in
 conservation, and average precision is sensitive enough to $n$ at this scale that
 such a comparison returns a gap of ambiguous origin. Pairing each matched draw
 with a random draw of identical size and class balance removes that confound, and
-only then does a gap of zero mean that conservation was not carrying the signal.
+only then does a gap this small mean that conservation was not carrying the
+signal.
 Both arms sit at a prevalence of 0.50 by construction, which is also why the
-absolute average precisions in Table 16 are lower than the 0.916 of Table 12:
+absolute average precisions in Table 17 are lower than the 0.916 of Table 12:
 they are measured on a balanced subset of 64, not on the full set of 119.
 
 #### 3.8.3 Language model scores do not survive residualisation
@@ -1328,9 +1490,9 @@ they are measured on a balanced subset of 64, not on the full set of 119.
 For each language-model feature, an ordinary least-squares fit on the
 conservation and structural features gives a fitted value, and the feature is
 replaced by its residual. What survives is the part of the language model's
-signal that conservation and structure cannot account for (Table 17).
+signal that conservation and structure cannot account for (Table 18).
 
-Table 17: Rank correlation with observed log fold change for ESM-2
+Table 18: Rank correlation with observed log fold change for ESM-2
 
 | Scheme | ESM-2 alone | Residualised against conservation and structure |
 | --- | --- | --- |
@@ -1358,11 +1520,11 @@ conservation and structural context is **not supported here**.
 
 #### 3.8.4 Feature collinearity accounts for the remainder
 
-Table 18 shows all feature pairs with an absolute rank correlation at or above
+Table 19 shows all feature pairs with an absolute rank correlation at or above
 0.5, from the full matrix of 17 features published in
 `data/processed/feature_correlation_matrix.tsv`.
 
-Table 18: Feature pairs with an absolute rank correlation at or above 0.5
+Table 19: Feature pairs with an absolute rank correlation at or above 0.5
 
 | Feature | Feature | $\rho$ |
 | --- | --- | --- |
@@ -1379,8 +1541,8 @@ feature** at $\rho$ = +0.888, which is why they fail together, fail in the same
 direction, and why adding conservation to frequency never helped at any staged
 step. And **no structural feature appears in this list at all**: structure is
 uncorrelated with conservation and with frequency, which is why it is the only
-group that works and why the matched-negative gap in Section 3.8.2 comes out at
-zero.
+group that works and why the matched-negative gap in Section 3.8.2 comes out
+negligible.
 
 The three frequency features being mutually collinear at $\rho \approx 1.0$ also
 confirms, from the model side, the Aim 1 finding that the frequency signal is
@@ -1393,12 +1555,101 @@ substitutions and 5.0× for the 211 unobserved ones.
 
 #### 3.8.5 Leakage
 
-We found no evidence of leakage. Leakage would push a permutation null **above**
-zero, and the maximum observed null mean is **+0.079** under position blocks and
-**−0.159** under leave-one-gene-out. The position-blocks maximum is small,
-positive and confined to the forest variants, which is consistent with residual
-position-block structure rather than with label leakage; the
-leave-one-gene-out maximum is negative, which leakage cannot produce.
+We found no evidence of leakage. Label leakage would push a permutation null
+**above** zero, and the maximum observed null mean is **+0.079** under position
+blocks and **−0.159** under leave-one-gene-out. The position-blocks maximum is
+small, positive and confined to the forest variants, which is consistent with
+residual position-block structure rather than with label leakage; the
+leave-one-gene-out maximum is negative, which is evidence against label leakage
+in that scheme.
+
+**This is evidence against one mechanism, not a proof against all of them.** A
+permutation null tests whether the association between features and labels
+survives destroying that association; it says nothing about leakage routed
+through the features themselves, such as a structural annotation derived from a
+structure solved because the residue was already known to confer resistance, or
+about the label provenance and temporal leaks treated in Sections 3.7.2 and 5.
+Those are addressed separately and are not covered by this test.
+
+#### 3.8.6 The structural advantage survives a buffered position-block split
+
+Because position blocking does not separate residues across a block boundary
+(Section 2.7), the same six models were rerun with an explicit buffer: after each
+outer split, every training variant within 50 residues of any test variant in the
+same virus and gene was dropped. The guarantee the original text claimed then
+holds by construction. Every other element — the outer splitter, the inner
+hyperparameter loop, the estimators and the metric — is imported unchanged from
+the unbuffered stage, and the unbuffered arm was rerun first as a control and
+reproduced all six committed average precisions exactly, so any difference is
+attributable to the buffer alone.
+
+Table 20: The effect of a 50-residue training buffer on the position-block split, primary tier A set
+
+| Feature set | Unbuffered AP | Buffered AP | Change |
+| --- | --- | --- | --- |
+| **Structure only (ridge)** | 0.905 | **0.950** | +0.046 |
+| Structure only (forest) | 0.916 | 0.889 | −0.027 |
+| Full model with ESM-2 (ridge) | 0.887 | 0.889 | +0.002 |
+| ESM-2 only (ridge) | 0.848 | 0.853 | +0.005 |
+| Frequency only (ridge) | 0.748 | 0.831 | +0.083 |
+| Conservation only (ridge) | 0.729 | 0.787 | +0.058 |
+
+The buffer removes 10 to 36 training variants per fold, a median of 19 out of
+roughly 95, and all 119 variants are still scored in every arm, so the two
+columns are measured on the same test rows.
+
+**The structural advantage survives, and it is not inflated by block-boundary
+proximity.** A buffer only ever removes training rows, so a drop was the
+expected direction; instead five of the six models move up and only the
+structural forest moves down. At this sample size that is the signature of
+removing near-duplicate neighbours that were being overfitted rather than of
+removing information. Structure remains the best feature group under the buffer,
+at 0.950 against frequency's 0.831.
+
+**The margin narrows, and the narrowing is the honest cost of the correction.**
+The best structural model beats frequency by +0.168 unbuffered and by +0.119
+buffered. The weaker baselines gain most from the buffer, which is consistent
+with their having been the ones most hurt by near-duplicate training rows, and it
+means the unbuffered comparison in Table 12 flatters structure by roughly a third
+of its margin. A single buffered run on 119 variants cannot resolve +0.119 from
++0.168 with any confidence; what it does establish is that the structural
+advantage is not an artefact of the blocking scheme, which is the question
+raised.
+
+#### 3.8.7 The result does not depend on labels of mixed provenance
+
+Seventeen of the 119 primary labels take their numeric value from a
+laboratory-selected or clinical-isolate record rather than an engineered one
+(Section 2.4). Because the label is what the models are fitted to, that is a
+potential confound in its own right: if the structural signal were an artefact
+of the weaker measurements, restricting the labels to engineered evidence should
+remove it.
+
+Every one of the 119 has an engineered record carrying a numeric value, so the
+label vector can be recomputed from engineered records alone without dropping
+any row, and the two arms are measured on the same 119 variants. Doing so
+changes **one** 2-fold class call: HSV-1 UL30 L1007M falls from 3.2-fold across
+all records to 1.84-fold on engineered evidence alone, crossing the threshold
+from resistant to susceptible. Prevalence moves from 0.731 to 0.723.
+
+Table 21: Average precision under committed and engineered-only labels, position-block split, 119 primary variants
+
+| Feature set | Committed labels | Engineered-only labels | Change |
+| --- | --- | --- | --- |
+| **Structure only (forest)** | **0.916** | **0.911** | −0.005 |
+| Structure only (ridge) | 0.905 | 0.895 | −0.010 |
+| Full model with ESM-2 (ridge) | 0.887 | 0.873 | −0.014 |
+| ESM-2 only (ridge) | 0.848 | 0.844 | −0.004 |
+| Frequency only (ridge) | 0.748 | 0.745 | −0.003 |
+| Conservation only (ridge) | 0.729 | 0.715 | −0.014 |
+
+**Every model moves by less than 0.015 and the ranking is unchanged.** Under
+leave-one-gene-out the structural forest moves the other way, from 0.868 to
+0.925, while every other model again moves by less than 0.032. The headline
+comparison is therefore not an artefact of label provenance. This is a weak
+test by construction — only one label changed class, so the two vectors are
+nearly identical and the arms are not independent — and it is reported as a
+check that the result survives rather than as evidence in its favour.
 
 ## 4. Discussion
 
@@ -1550,6 +1801,46 @@ fates are unchanged. No analysis in this work read the `country` column, which i
 why the defect survived to the release stage — and that is itself the point, since
 a field nothing consumes is a field nothing tests.
 
+**Absence was recorded without a denominator in the first release, and is a
+corrected artefact.** The reclassification stage took each substitution's
+denominator from its allele-frequency row, and an unobserved substitution has no
+such row. All 516 unobserved entries therefore shipped with `coverage = 0`,
+`frequency = 0` and a Wilson interval of exactly $[0, 0]$ — which asserts that
+the substitution is absent with no uncertainty whatever, and made a position no
+alignment reaches indistinguishable from one where 239 isolates all carry the
+reference residue. The denominator is now taken from a per-position coverage
+table emitted by the frequency stage, verified against the 747 observed rows
+whose coverage was already recorded. 515 of the 516 carry a real denominator of
+160 to 300 isolates and a Wilson upper bound between 0.0126 and 0.0234; HSV-1
+UL23 H7P, for instance, moves from $[0, 0]$ to $[0, 0.0158]$ on 0 of 239. The
+remaining entry, HSV-1 UL29 P597L, lies outside the four genes aligned here, has
+no denominator at all, and is now flagged `not_assessed` rather than
+`not_observed`: there is no evidence it is absent, only no evidence either way.
+`reclassification_table.tsv` and `master_variant_table.tsv` and their recorded
+digests change accordingly. **No reclassification decision changes**, because
+every such decision requires a positive observation and these rows have none;
+what changes is that a reader can now see how hard each absent substitution was
+looked for.
+
+**Average precision was computed without grouping tied scores in the first
+release, and is a corrected artefact.** The implementation added a precision
+term per row rather than per distinct score (Section 2.8), which makes the value
+depend on the order the rows occupy in the dataset file. For the coarse feature
+sets this was material: the frequency-only ridge takes 17 distinct values over
+the 119 primary variants, and permuting the rows moved its average precision
+between 0.711 and 0.791 — the released 0.723 sat near the pessimistic end,
+against 0.748 under the corrected definition. The repository was internally
+inconsistent as a result: the phase 3 baseline summary, which uses
+`sklearn`, had carried 0.748 all along while the phase 4 metrics carried 0.723,
+and the manuscript quoted the latter. The two now agree. The structural results
+are substantially unmoved — structure-only with a forest stays at 0.916, and the
+paired-bootstrap difference against frequency moves from +0.162 to +0.166 —
+because those models' predictions are near-continuous and carry almost no ties.
+What moves is the frequency and conservation baselines, upward, and with them the
+lift column of Table 12: frequency no longer sits below its own floor but on it.
+The direction of every reported comparison is unchanged, and the count of models
+beating frequency after Holm correction rises from three to five.
+
 **Inherited geometry.** HSV-2 structural features are inherited from HSV-1 by
 alignment. This is reasonable at the identity the two references actually show
 over these genes — 74% for UL23, 83% for UL52, 89% for UL5 and 91% for UL30 —
@@ -1636,17 +1927,21 @@ the minority residue at that position. Seven meet our criteria for
 reclassification as polymorphisms. Forty-one are common enough to be encountered
 in routine genotyping yet have never been assigned a measured fold change; what
 the literature records for them is a qualitative call, in almost every case a
-polymorphism call. Of the substitutions that
-are reasonably common in circulation, none is strongly resistant by measurement:
-above 5% frequency the strongest phenotype in the catalogue is 2.4-fold, nothing
-reaches five-fold, and the three alleles that appear to combine circulation with
-resistance each dissolve on inspection — two on ascertainment, one on phenotype.
+polymorphism call. Of the catalogued substitutions that
+are reasonably common across these 599 isolates, none is strongly resistant by
+measurement: above 5% frequency the strongest phenotype in the catalogue is
+2.4-fold, nothing reaches five-fold, and the three alleles that appear to combine
+circulation with resistance each dissolve on inspection — two on ascertainment,
+one on phenotype. That sample is predominantly North American, carries no
+treatment history, and was interrogated only at catalogued positions, so these
+are statements about it rather than estimates of global prevalence.
 
 Thymidine kinase is under markedly weaker purifying selection than DNA
 polymerase, which offers a population-genetic account of why it dominates
 resistance catalogues. Catalogued helicase–primase resistance is effectively
-absent from circulating virus, establishing a pre-therapeutic baseline while one
-can still be established.
+absent from these isolates, establishing a pre-therapeutic baseline — for this
+sample and for the catalogued substitutions — while one can still be
+established.
 
 Structural context predicts measured resistance considerably better than
 population frequency, and it is the only feature group that does so consistently —
@@ -1667,10 +1962,10 @@ byte count and row count of each of the three release tables, together with the
 frozen query strings and their retrieval date, so that a reader can confirm the
 tables they hold are the tables these results were computed from.
 
-Table 19 has the released artefacts. The reclassification table is intended as a
+Table 22 has the released artefacts. The reclassification table is intended as a
 standalone deposited resource and is the study's primary deliverable.
 
-Table 19: Released artefacts
+Table 22: Released artefacts
 
 | Artefact | Path | Content |
 | --- | --- | --- |
@@ -1684,6 +1979,7 @@ Table 19: Released artefacts
 | Alignment sensitivity | `reports/phase4/msa_sensitivity.json` | The codon-aware multiple alignment compared against the pairwise calls, variant by variant |
 | Selection alignment sensitivity | `reports/phase2/selection_msa_check.json` | pN/pS re-derived under the codon-aware alignment, per gene and for the Aim 2 contrast, with the pairwise control that reproduces the committed values |
 | Re-query check | `reports/phase4/requery_check.json` | The frozen queries re-run after the freeze, with the counts beside the frozen ones and what relaxing the length bound would admit |
+| Label provenance | `data/release/tier_provenance_table.tsv` | One row per tier A label: the maximum fold change over all contributing records and over engineered records only, which record and drug each came from, and whether the 2× call differs between them |
 | Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates and the 41 common unphenotyped substitutions, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
 | Figure source values | `reports/phase4/figures/figure_data.json` | Every plotted value for all three figures, so each panel can be checked against its source |
 | Pipeline | `scripts/` | 29 files: 27 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver and one unit test |

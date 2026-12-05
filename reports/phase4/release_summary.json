@@ -39,12 +39,12 @@
       "bytes": 186637
     },
     "data/release/master_variant_table.tsv": {
-      "sha256": "ba0264c4aeea8829bc071d9754837fe97b48020bdb1ec7c341b15832f1aa83f4",
-      "bytes": 190668
+      "sha256": "11b500f872825a892c19641caa6a98b160a75f28ca89be33867e1a99806a270f",
+      "bytes": 194271
     },
     "data/release/reclassification_table.tsv": {
-      "sha256": "b5c668cef782a635e6b38d181a385dfac58c40782ffdf90781a1cd1769fc1edb",
-      "bytes": 87350
+      "sha256": "257dc4d657ee00496681edaebde9256dc15fb591697b139543234026de0d91e6",
+      "bytes": 90953
     }
   }
 }

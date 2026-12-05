@@ -13,14 +13,17 @@ easier one is the one usually reported without saying so:
   leave_one_gene_out   train on other genes, predict a held-out gene. Tests
                        whether the model learned anything transferable. Hard,
                        and the honest test for a method claiming to generalise.
-  position_blocks      group by 50-residue blocks within a gene, so the model
-                       sees the same gene in training but never a neighbouring
-                       residue. Tests prediction of new variants in a gene that
-                       is already characterised.
+  position_blocks      group by 50-residue blocks within a gene, so a block is
+                       never split across the fold boundary. Tests prediction of
+                       new variants in a gene that is already characterised.
 
-Both are grouped, so no variant's immediate neighbours ever appear in the
-training fold. Hyperparameters are chosen in an inner grouped loop, so the
-reported numbers are not tuned on the test fold.
+Grouping keeps variants that share a group together; it does not guarantee a
+minimum separation. Two residues on opposite sides of a block boundary are in
+different blocks and can land in different folds: 139 of the 356 same-gene pairs
+within 50 residues sit in different blocks here, the closest 3 residues apart
+(HSV-1 UL30 697 and 700). p3_07_buffered_cv.py reruns the same models with an
+explicit buffer and measures what that costs. Hyperparameters are chosen in an
+inner grouped loop, so the reported numbers are not tuned on the test fold.
 
 Confidence intervals come from a bootstrap over outer-fold predictions. With
 n around 120 they are wide, and that width is a finding rather than a nuisance.

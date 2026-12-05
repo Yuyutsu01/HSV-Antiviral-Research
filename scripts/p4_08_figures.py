@@ -130,7 +130,8 @@ def figure1():
     axA, axB = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
 
     # ---- panel A: the 644 by frequency band
-    order = [("not_observed", "Not observed"), ("singleton", "Singleton"),
+    order = [("not_assessed", "Not assessed"),
+             ("not_observed", "Not observed"), ("singleton", "Singleton"),
              ("rare", "Rare (<1%)"), ("uncommon_polymorphism", "Uncommon (1-10%)"),
              ("common_polymorphism", "Common (10-50%)"),
              ("majority_allele", "Majority (>50%)")]

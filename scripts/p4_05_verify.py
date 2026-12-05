@@ -80,6 +80,18 @@ def main():
 
     check("observed in circulation", sum(1 for r in rc if r["observed"] == "1"), 128)
     check("not observed", sum(1 for r in rc if r["observed"] == "0"), 516)
+    # The 516 unobserved rows split into 515 that were looked for in 160 to 300
+    # isolates and not found, and one (HSV-1 UL29 P597L) that no alignment
+    # covers and so was never assessed in either direction.
+    check("callable but not observed",
+          sum(1 for r in rc if r["flag"] == "not_observed"), 515)
+    check("not assessed", sum(1 for r in rc if r["flag"] == "not_assessed"), 1)
+    check("every unobserved callable row carries a real denominator",
+          sum(1 for r in rc if r["flag"] == "not_observed"
+              and int(float(r["coverage"])) == 0), 0)
+    check("and a non-zero Wilson upper bound",
+          sum(1 for r in rc if r["flag"] == "not_observed"
+              and float(r["ci_high"]) <= 0), 0)
 
     bands = {}
     flags = {}
@@ -123,6 +135,7 @@ def main():
         ("catalogued substitutions",
          "| Catalogued substitutions examined | %d |" % len(rc)),
         ("not observed band", "| Not observed | %d |" % g_bands["not_observed"]),
+        ("not assessed band", "| Not assessed | %d |" % g_bands["not_assessed"]),
         ("majority band",
          "| **Majority (>50%%)** | **%d** |" % g_bands["majority_allele"]),
         ("reclassifications",
@@ -231,14 +244,17 @@ def main():
     check("structure ridge AP", m["baseline:structure_only|ridge"]["average_precision"],
           0.905, 0.001)
     check("frequency AP", m["baseline:frequency_only|ridge"]["average_precision"],
-          0.723, 0.001)
-    check("frequency lift below floor",
-          m["baseline:frequency_only|ridge"]["ap_lift_over_prevalence"], -0.008, 0.001)
+          0.748, 0.001)
+    # Both baselines now sit *at* their floor rather than below it. Grouping
+    # tied scores raised them by about 0.025 and 0.012; the names of these two
+    # checks changed with the direction they assert.
+    check("frequency lift at floor",
+          m["baseline:frequency_only|ridge"]["ap_lift_over_prevalence"], 0.017, 0.001)
     check("conservation AP", m["baseline:conservation_only|ridge"]["average_precision"],
-          0.717, 0.001)
-    check("conservation lift below floor",
+          0.729, 0.001)
+    check("conservation lift at floor",
           m["baseline:conservation_only|ridge"]["ap_lift_over_prevalence"],
-          -0.014, 0.001)
+          -0.002, 0.001)
     check("frequency P@95",
           m["baseline:frequency_only|ridge"]["precision_at_95_recall"], 0.762, 0.001)
     check("esm AP", m["baseline:esm_only|ridge"]["average_precision"], 0.848, 0.001)
@@ -246,30 +262,32 @@ def main():
           m["baseline:structure_only|forest"]["precision_at_95_recall"], 0.790, 0.001)
     check("structure forest MCC",
           m["baseline:structure_only|forest"]["mcc_at_2x"], 0.152, 0.001)
-    check("models surviving Holm", pb["n_beating_frequency_after_holm"], 3)
+    check("models surviving Holm", pb["n_beating_frequency_after_holm"], 5)
     check("degenerate at 2x",
           sum(1 for v in m.values() if v["threshold_degenerate"]), 8)
-    # §5.2 names the three survivors, and §5.4 quotes their calibration slopes.
+    # §5.2 names the five survivors, and §5.4 quotes their calibration slopes.
     for name, slope in (("baseline:structure_only|forest", 0.77),
                         ("baseline:structure_only|ridge", 1.20),
-                        ("staged:stage5_plus_esm|forest", 0.95)):
+                        ("staged:stage4_plus_structure|forest", 0.73),
+                        ("staged:stage5_plus_esm|forest", 0.95),
+                        ("staged:stage5_plus_esm|ridge", 0.96)):
         check(f"{name} calibration slope", m[name]["calibration"]["slope"],
               slope, 0.005)
     check("uncorrected wins over frequency",
           sum(1 for k, v in m.items()
               if k != pb["frequency_baseline"]
               and (v.get("vs_frequency_ap") or {}).get("p_two_sided") is not None
-              and v["vs_frequency_ap"]["p_two_sided"] < 0.05), 7)
+              and v["vs_frequency_ap"]["p_two_sided"] < 0.05), 8)
 
     gene = pb["breakdowns"]["gene"]
     for key, n, ap in (("HSV1:UL23", 31, 0.988), ("HSV2:UL23", 12, 1.000),
-                       ("HSV1:UL30", 45, 0.823), ("HSV1:UL5", 7, 0.567),
-                       ("HSV1:UL52", 6, 0.411)):
+                       ("HSV1:UL30", 45, 0.823), ("HSV1:UL5", 7, 0.583),
+                       ("HSV1:UL52", 6, 0.444)):
         check(f"{key} n", gene[key]["n"], n)
         check(f"{key} structure AP", gene[key]["best_model_ap"], ap, 0.001)
     dc = pb["breakdowns"]["drug_class"]
     check("HPI class AP", dc["helicase_primase_inhibitor"]["best_model_ap"],
-          0.582, 0.001)
+          0.592, 0.001)
     check("HPI class n", dc["helicase_primase_inhibitor"]["n"], 14)
 
     # ------------------------------------------------------ circularity audit
@@ -330,7 +348,7 @@ def main():
     check("HSV2->HSV1 test n", h2h1["n_test"], 89)
     check("HSV2->HSV1 train n", h2h1["n_train"], 30)
     check("HSV2->HSV1 structure AP",
-          h2h1["models"]["structure_only"]["average_precision"], 0.904, 0.001)
+          h2h1["models"]["structure_only"]["average_precision"], 0.902, 0.001)
     check("HSV2->HSV1 floor",
           h2h1["models"]["structure_only"]["prevalence"], 0.685, 0.001)
     check("HSV2->HSV1 full model AP",
@@ -356,20 +374,20 @@ def main():
 
     # the lift table quoted in the manuscript, primary Tier A
     want_lift = {
-        "2005": {"structure_only": 0.195, "frequency_only": -0.077,
-                 "conservation_only": 0.085, "esm_only": 0.118,
+        "2005": {"structure_only": 0.191, "frequency_only": -0.006,
+                 "conservation_only": 0.064, "esm_only": 0.118,
                  "full_model": 0.110, "_split": (41, 78)},
-        "2008": {"structure_only": 0.215, "frequency_only": 0.019,
-                 "conservation_only": 0.100, "esm_only": 0.052,
+        "2008": {"structure_only": 0.214, "frequency_only": 0.042,
+                 "conservation_only": 0.080, "esm_only": 0.052,
                  "full_model": 0.126, "_split": (47, 72)},
-        "2010": {"structure_only": 0.218, "frequency_only": 0.020,
-                 "conservation_only": 0.062, "esm_only": -0.011,
+        "2010": {"structure_only": 0.217, "frequency_only": 0.042,
+                 "conservation_only": 0.057, "esm_only": -0.011,
                  "full_model": 0.123, "_split": (52, 67)},
-        "2012": {"structure_only_forest": 0.229, "frequency_only": 0.030,
-                 "conservation_only": 0.042, "esm_only": 0.050,
+        "2012": {"structure_only_forest": 0.230, "frequency_only": 0.053,
+                 "conservation_only": 0.057, "esm_only": 0.050,
                  "full_model": 0.090, "_split": (59, 60)},
-        "2015": {"structure_only_forest": 0.170, "frequency_only": -0.006,
-                 "conservation_only": 0.162, "esm_only": 0.101,
+        "2015": {"structure_only_forest": 0.171, "frequency_only": 0.021,
+                 "conservation_only": 0.169, "esm_only": 0.101,
                  "full_model": 0.066, "_split": (70, 49)},
     }
     for cutoff, wants in want_lift.items():
@@ -395,14 +413,17 @@ def main():
                 f"manuscript claims structure lift never below +0.13; "
                 f"{cutoff} gives {max(s, sf)}")
         # §5.6 no longer claims the alternatives change sign — they do not. It
-        # claims instead that none of them reaches +0.163 at any split, which
-        # is the comparison the table is actually making.
+        # claims instead that none of them reaches +0.169 at any split, which
+        # is the comparison the table is actually making. The bound was +0.163
+        # before tied scores were grouped; conservation at 2015 now reaches
+        # +0.1688, against structure's +0.1705 on the same split, so the two
+        # are separated by less than 0.002 there and the prose says so.
         others = max(m["ap_lift_over_prevalence"]
                      for name, m in c["models"].items()
                      if not name.startswith("structure_only"))
-        if others > 0.163:
+        if others > 0.169:
             failures.append(
-                f"manuscript claims no non-structure lift exceeds +0.163; "
+                f"manuscript claims no non-structure lift exceeds +0.169; "
                 f"{cutoff} gives {others}")
         if c["train_prevalence"] <= c["test_prevalence"]:
             failures.append(
@@ -413,15 +434,15 @@ def main():
     # the bounds are over the flattened set, not over a per-cut-off maximum.
     sec = [c["models"][m]["ap_lift_over_prevalence"] for c in ts.values()
            for m in ("structure_only", "structure_only_forest")]
-    check("secondary structure lift min", round(min(sec), 3), 0.245, 0.001)
+    check("secondary structure lift min", round(min(sec), 3), 0.243, 0.001)
     check("secondary structure lift max", round(max(sec), 3), 0.349, 0.001)
     n_sec_struct = sum(1 for c in ts.values()
                        if c["best_by_average_precision"].startswith("structure"))
     check("secondary cut-offs won by structure", n_sec_struct, 5)
     sec_freq = [c["models"]["frequency_only"]["ap_lift_over_prevalence"]
                 for c in ts.values()]
-    check("secondary frequency lift min", round(min(sec_freq), 3), 0.001, 0.001)
-    check("secondary frequency lift max", round(max(sec_freq), 3), 0.025, 0.001)
+    check("secondary frequency lift min", round(min(sec_freq), 3), 0.036, 0.001)
+    check("secondary frequency lift max", round(max(sec_freq), 3), 0.049, 0.001)
 
     # ----------------------------------------------------------- release stats
     st = release["master_table"]

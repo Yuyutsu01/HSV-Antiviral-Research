@@ -124,6 +124,12 @@ def main():
     rows = []
     calls = []          # long format: one row per isolate per non-reference residue
     coverage_rows = []  # per isolate per gene, so a denominator can be recomputed
+    # Per position per stratum. Needed because a catalogued substitution that is
+    # never observed still has a denominator: the isolates that carry a called
+    # residue at that position. Without this table the reclassification stage
+    # had no denominator for an absent variant and recorded coverage 0, which
+    # made its Wilson interval [0, 0] rather than [0, upper bound].
+    position_coverage_rows = []
     summary = {}
 
     for faa in sorted(GENE_DIR.glob("*_*.faa")):
@@ -187,6 +193,17 @@ def main():
                         "ci_low": round(lo, 6), "ci_high": round(hi, 6),
                     })
 
+        for pos in sorted(coverage):
+            for stratum in ("naive_proxy", "treatment_associated"):
+                n = coverage[pos][stratum]
+                if n == 0:
+                    continue
+                position_coverage_rows.append({
+                    "virus": virus, "gene": gene, "position": pos,
+                    "ref_aa": ref[pos - 1], "stratum": stratum,
+                    "coverage": n,
+                })
+
         variable = sum(1 for pos in counts
                        if any(a != ref[pos - 1] for a in counts[pos]))
         summary[f"{virus}:{gene}"] = {
@@ -210,7 +227,8 @@ def main():
 
     for name, data in (("allele_frequencies.tsv", rows),
                        ("variant_calls.tsv", calls),
-                       ("isolate_coverage.tsv", coverage_rows)):
+                       ("isolate_coverage.tsv", coverage_rows),
+                       ("position_coverage.tsv", position_coverage_rows)):
         with open(OUT / name, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(data[0].keys()),
                                delimiter="\t")

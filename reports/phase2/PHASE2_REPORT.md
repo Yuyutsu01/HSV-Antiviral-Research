@@ -26,7 +26,9 @@ Threshold: at least one labelled variant above 1% in naive isolates.
 ## Aim 1 — the reclassification table
 
 644 catalogued substitutions joined to their frequency in circulating virus.
-128 are observed at all; 516 are absent from 599 isolates.
+128 are observed at all; 515 were sought at a position covered by 160 to 300
+of the 599 isolates and not found; 1 (HSV-1 UL29 P597L) lies outside the four
+aligned genes and has no denominator, so it could not be assessed either way.
 
 | Frequency band | n |
 | --- | --- |
@@ -35,7 +37,8 @@ Threshold: at least one labelled variant above 1% in naive isolates.
 | Uncommon polymorphism (1–10%) | 36 |
 | Rare (<1%) | 21 |
 | Singleton (one isolate) | 45 |
-| Not observed | 516 |
+| Not observed | 515 |
+| Not assessed | 1 |
 
 Every variant carries a leave-one-study-out range, recomputed by dropping each
 contributing study in turn. This matters more than expected: it marks three of

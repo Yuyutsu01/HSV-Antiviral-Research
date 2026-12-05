@@ -1,0 +1,169 @@
+{
+  "class_flips": [
+    {
+      "aa_change": "L1007M",
+      "all_records": 3.2,
+      "engineered_only": 1.84,
+      "gene": "UL30",
+      "virus": "HSV1"
+    }
+  ],
+  "every_label_has_an_engineered_record": true,
+  "max_record_tier_counts": {
+    "A_engineered": 102,
+    "B_lab_selected": 12,
+    "C_clinical_isolate": 5
+  },
+  "n_class_flips_engineered_only": 1,
+  "n_tier_A": 119,
+  "n_value_from_engineered_record": 102,
+  "n_value_from_weaker_record": 17,
+  "n_without_numeric_engineered_record": 0,
+  "question": "does the primary result depend on labels whose numeric value comes from a non-engineered record?",
+  "seed": 20261102,
+  "sensitivity": {
+    "n": 119,
+    "n_positive_committed": 87,
+    "n_positive_engineered_only": 86,
+    "prevalence_committed": 0.7311,
+    "prevalence_engineered_only": 0.7227,
+    "schemes": {
+      "leave_one_gene_out": {
+        "committed_labels": {
+          "baseline:conservation_only|ridge": {
+            "ap_lift_over_prevalence": -0.0158,
+            "average_precision": 0.7153,
+            "n_scored": 119
+          },
+          "baseline:esm_only|ridge": {
+            "ap_lift_over_prevalence": 0.0653,
+            "average_precision": 0.7964,
+            "n_scored": 119
+          },
+          "baseline:frequency_only|ridge": {
+            "ap_lift_over_prevalence": -0.0158,
+            "average_precision": 0.7153,
+            "n_scored": 119
+          },
+          "baseline:structure_only|forest": {
+            "ap_lift_over_prevalence": 0.1366,
+            "average_precision": 0.8677,
+            "n_scored": 119
+          },
+          "baseline:structure_only|ridge": {
+            "ap_lift_over_prevalence": 0.1431,
+            "average_precision": 0.8742,
+            "n_scored": 119
+          },
+          "staged:stage5_plus_esm|ridge": {
+            "ap_lift_over_prevalence": 0.1079,
+            "average_precision": 0.839,
+            "n_scored": 119
+          }
+        },
+        "engineered_only_labels": {
+          "baseline:conservation_only|ridge": {
+            "ap_lift_over_prevalence": -0.0204,
+            "average_precision": 0.7023,
+            "n_scored": 119
+          },
+          "baseline:esm_only|ridge": {
+            "ap_lift_over_prevalence": 0.0717,
+            "average_precision": 0.7944,
+            "n_scored": 119
+          },
+          "baseline:frequency_only|ridge": {
+            "ap_lift_over_prevalence": -0.016,
+            "average_precision": 0.7067,
+            "n_scored": 119
+          },
+          "baseline:structure_only|forest": {
+            "ap_lift_over_prevalence": 0.2025,
+            "average_precision": 0.9252,
+            "n_scored": 119
+          },
+          "baseline:structure_only|ridge": {
+            "ap_lift_over_prevalence": 0.1198,
+            "average_precision": 0.8424,
+            "n_scored": 119
+          },
+          "staged:stage5_plus_esm|ridge": {
+            "ap_lift_over_prevalence": 0.1087,
+            "average_precision": 0.8314,
+            "n_scored": 119
+          }
+        }
+      },
+      "position_blocks": {
+        "committed_labels": {
+          "baseline:conservation_only|ridge": {
+            "ap_lift_over_prevalence": -0.0018,
+            "average_precision": 0.7293,
+            "n_scored": 119
+          },
+          "baseline:esm_only|ridge": {
+            "ap_lift_over_prevalence": 0.1164,
+            "average_precision": 0.8475,
+            "n_scored": 119
+          },
+          "baseline:frequency_only|ridge": {
+            "ap_lift_over_prevalence": 0.0171,
+            "average_precision": 0.7482,
+            "n_scored": 119
+          },
+          "baseline:structure_only|forest": {
+            "ap_lift_over_prevalence": 0.1849,
+            "average_precision": 0.916,
+            "n_scored": 119
+          },
+          "baseline:structure_only|ridge": {
+            "ap_lift_over_prevalence": 0.1736,
+            "average_precision": 0.9047,
+            "n_scored": 119
+          },
+          "staged:stage5_plus_esm|ridge": {
+            "ap_lift_over_prevalence": 0.1561,
+            "average_precision": 0.8872,
+            "n_scored": 119
+          }
+        },
+        "engineered_only_labels": {
+          "baseline:conservation_only|ridge": {
+            "ap_lift_over_prevalence": -0.0075,
+            "average_precision": 0.7152,
+            "n_scored": 119
+          },
+          "baseline:esm_only|ridge": {
+            "ap_lift_over_prevalence": 0.1213,
+            "average_precision": 0.844,
+            "n_scored": 119
+          },
+          "baseline:frequency_only|ridge": {
+            "ap_lift_over_prevalence": 0.0225,
+            "average_precision": 0.7452,
+            "n_scored": 119
+          },
+          "baseline:structure_only|forest": {
+            "ap_lift_over_prevalence": 0.188,
+            "average_precision": 0.9107,
+            "n_scored": 119
+          },
+          "baseline:structure_only|ridge": {
+            "ap_lift_over_prevalence": 0.1725,
+            "average_precision": 0.8952,
+            "n_scored": 119
+          },
+          "staged:stage5_plus_esm|ridge": {
+            "ap_lift_over_prevalence": 0.1507,
+            "average_precision": 0.8733,
+            "n_scored": 119
+          }
+        }
+      }
+    }
+  },
+  "weaker_record_tiers": {
+    "B_lab_selected": 12,
+    "C_clinical_isolate": 5
+  }
+}

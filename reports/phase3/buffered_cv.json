@@ -1,0 +1,108 @@
+{
+  "buffer_residues": 50,
+  "median_training_rows_dropped_per_fold": 19,
+  "models": {
+    "baseline:conservation_only|ridge": {
+      "buffered_ap": 0.7871,
+      "buffered_n_scored": 119,
+      "buffered_spearman": 0.1941,
+      "committed_ap": 0.7293,
+      "control_agrees": true,
+      "delta_ap": 0.0578,
+      "training_rows_dropped_per_fold": [
+        10,
+        19,
+        36,
+        19,
+        21
+      ],
+      "unbuffered_ap": 0.7293
+    },
+    "baseline:esm_only|ridge": {
+      "buffered_ap": 0.8526,
+      "buffered_n_scored": 119,
+      "buffered_spearman": 0.2916,
+      "committed_ap": 0.8475,
+      "control_agrees": true,
+      "delta_ap": 0.0051,
+      "training_rows_dropped_per_fold": [
+        10,
+        19,
+        36,
+        19,
+        21
+      ],
+      "unbuffered_ap": 0.8475
+    },
+    "baseline:frequency_only|ridge": {
+      "buffered_ap": 0.831,
+      "buffered_n_scored": 119,
+      "buffered_spearman": 0.1501,
+      "committed_ap": 0.7482,
+      "control_agrees": true,
+      "delta_ap": 0.0828,
+      "training_rows_dropped_per_fold": [
+        10,
+        19,
+        36,
+        19,
+        21
+      ],
+      "unbuffered_ap": 0.7482
+    },
+    "baseline:structure_only|forest": {
+      "buffered_ap": 0.8892,
+      "buffered_n_scored": 119,
+      "buffered_spearman": 0.3815,
+      "committed_ap": 0.916,
+      "control_agrees": true,
+      "delta_ap": -0.0268,
+      "training_rows_dropped_per_fold": [
+        10,
+        19,
+        36,
+        19,
+        21
+      ],
+      "unbuffered_ap": 0.916
+    },
+    "baseline:structure_only|ridge": {
+      "buffered_ap": 0.9504,
+      "buffered_n_scored": 119,
+      "buffered_spearman": 0.4688,
+      "committed_ap": 0.9047,
+      "control_agrees": true,
+      "delta_ap": 0.0457,
+      "training_rows_dropped_per_fold": [
+        10,
+        19,
+        36,
+        19,
+        21
+      ],
+      "unbuffered_ap": 0.9047
+    },
+    "staged:stage5_plus_esm|ridge": {
+      "buffered_ap": 0.8888,
+      "buffered_n_scored": 119,
+      "buffered_spearman": 0.3768,
+      "committed_ap": 0.8872,
+      "control_agrees": true,
+      "delta_ap": 0.0016,
+      "training_rows_dropped_per_fold": [
+        10,
+        19,
+        36,
+        19,
+        21
+      ],
+      "unbuffered_ap": 0.8872
+    }
+  },
+  "n": 119,
+  "n_blocks": 44,
+  "n_positive": 87,
+  "prevalence": 0.7311,
+  "question": "does the structural advantage survive a buffered position-block split?",
+  "seed": 20261102
+}

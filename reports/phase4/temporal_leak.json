@@ -1,0 +1,376 @@
+{
+  "cutoffs": {
+    "2005": {
+      "corrected_arm": {
+        "models": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.0625,
+            "average_precision": 0.7292
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": 0.111,
+            "average_precision": 0.7776
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0378,
+            "average_precision": 0.7045
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": 0.1186,
+            "average_precision": 0.7853
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.15,
+            "average_precision": 0.8166
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.1934,
+            "average_precision": 0.86
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.1794,
+            "average_precision": 0.8461
+          }
+        },
+        "n_train": 39,
+        "same_rows_committed_labels": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.0625,
+            "average_precision": 0.7292
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": 0.1168,
+            "average_precision": 0.7834
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": -0.0136,
+            "average_precision": 0.6531
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": 0.0942,
+            "average_precision": 0.7609
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.155,
+            "average_precision": 0.8217
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.1924,
+            "average_precision": 0.8591
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.181,
+            "average_precision": 0.8477
+          }
+        },
+        "test_prevalence": 0.6667,
+        "train_prevalence_committed": 0.8462,
+        "train_prevalence_pre_cutoff": 0.8462
+      },
+      "n_test": 78,
+      "n_train": 41,
+      "n_train_label_would_flip": 0,
+      "n_train_with_post_cutoff_record": 17,
+      "n_train_without_pre_cutoff_record": 2
+    },
+    "2008": {
+      "corrected_arm": {
+        "models": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.08,
+            "average_precision": 0.7189
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": 0.025,
+            "average_precision": 0.6639
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0423,
+            "average_precision": 0.6812
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": 0.1129,
+            "average_precision": 0.7518
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.1412,
+            "average_precision": 0.7801
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.218,
+            "average_precision": 0.8569
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.193,
+            "average_precision": 0.8319
+          }
+        },
+        "n_train": 45,
+        "same_rows_committed_labels": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.08,
+            "average_precision": 0.7189
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": 0.0465,
+            "average_precision": 0.6853
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0246,
+            "average_precision": 0.6635
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": 0.0995,
+            "average_precision": 0.7384
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.1441,
+            "average_precision": 0.783
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.218,
+            "average_precision": 0.8569
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.1896,
+            "average_precision": 0.8285
+          }
+        },
+        "test_prevalence": 0.6389,
+        "train_prevalence_committed": 0.8667,
+        "train_prevalence_pre_cutoff": 0.8667
+      },
+      "n_test": 72,
+      "n_train": 47,
+      "n_train_label_would_flip": 0,
+      "n_train_with_post_cutoff_record": 16,
+      "n_train_without_pre_cutoff_record": 2
+    },
+    "2010": {
+      "corrected_arm": {
+        "models": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.0588,
+            "average_precision": 0.6707
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": -0.0337,
+            "average_precision": 0.5782
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0418,
+            "average_precision": 0.6537
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": 0.0684,
+            "average_precision": 0.6803
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.0208,
+            "average_precision": 0.6327
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.2194,
+            "average_precision": 0.8313
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.1792,
+            "average_precision": 0.7912
+          }
+        },
+        "n_train": 46,
+        "same_rows_committed_labels": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.0588,
+            "average_precision": 0.6707
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": -0.0281,
+            "average_precision": 0.5838
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0418,
+            "average_precision": 0.6537
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": 0.0393,
+            "average_precision": 0.6512
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.0186,
+            "average_precision": 0.6305
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.2162,
+            "average_precision": 0.8281
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.1817,
+            "average_precision": 0.7937
+          }
+        },
+        "test_prevalence": 0.6119,
+        "train_prevalence_committed": 0.8696,
+        "train_prevalence_pre_cutoff": 0.8696
+      },
+      "n_test": 67,
+      "n_train": 52,
+      "n_train_label_would_flip": 0,
+      "n_train_with_post_cutoff_record": 21,
+      "n_train_without_pre_cutoff_record": 6
+    },
+    "2012": {
+      "corrected_arm": {
+        "models": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.0569,
+            "average_precision": 0.6569
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": -0.0233,
+            "average_precision": 0.5767
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0531,
+            "average_precision": 0.6531
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": -0.0427,
+            "average_precision": 0.5573
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.0528,
+            "average_precision": 0.6528
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.1848,
+            "average_precision": 0.7848
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.1692,
+            "average_precision": 0.7692
+          }
+        },
+        "n_train": 49,
+        "same_rows_committed_labels": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.0569,
+            "average_precision": 0.6569
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": -0.0123,
+            "average_precision": 0.5877
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0531,
+            "average_precision": 0.6531
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": -0.0306,
+            "average_precision": 0.5694
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.0556,
+            "average_precision": 0.6556
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.1846,
+            "average_precision": 0.7846
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.1896,
+            "average_precision": 0.7896
+          }
+        },
+        "test_prevalence": 0.6,
+        "train_prevalence_committed": 0.8776,
+        "train_prevalence_pre_cutoff": 0.8571
+      },
+      "n_test": 60,
+      "n_train": 59,
+      "n_train_label_would_flip": 1,
+      "n_train_with_post_cutoff_record": 26,
+      "n_train_without_pre_cutoff_record": 10
+    },
+    "2015": {
+      "corrected_arm": {
+        "models": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.1575,
+            "average_precision": 0.8106
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": 0.005,
+            "average_precision": 0.658
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0206,
+            "average_precision": 0.6737
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": -0.0421,
+            "average_precision": 0.6109
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.0388,
+            "average_precision": 0.6919
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.1353,
+            "average_precision": 0.7883
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.1094,
+            "average_precision": 0.7625
+          }
+        },
+        "n_train": 51,
+        "same_rows_committed_labels": {
+          "conservation_only": {
+            "ap_lift_over_prevalence": 0.1575,
+            "average_precision": 0.8106
+          },
+          "esm_only": {
+            "ap_lift_over_prevalence": 0.0108,
+            "average_precision": 0.6639
+          },
+          "frequency_only": {
+            "ap_lift_over_prevalence": 0.0206,
+            "average_precision": 0.6737
+          },
+          "full_model": {
+            "ap_lift_over_prevalence": -0.0339,
+            "average_precision": 0.6191
+          },
+          "full_model_forest": {
+            "ap_lift_over_prevalence": 0.0436,
+            "average_precision": 0.6967
+          },
+          "structure_only": {
+            "ap_lift_over_prevalence": 0.1364,
+            "average_precision": 0.7895
+          },
+          "structure_only_forest": {
+            "ap_lift_over_prevalence": 0.1024,
+            "average_precision": 0.7554
+          }
+        },
+        "test_prevalence": 0.6531,
+        "train_prevalence_committed": 0.8824,
+        "train_prevalence_pre_cutoff": 0.8627
+      },
+      "n_test": 49,
+      "n_train": 70,
+      "n_train_label_would_flip": 1,
+      "n_train_with_post_cutoff_record": 36,
+      "n_train_without_pre_cutoff_record": 19
+    }
+  },
+  "doi_years_retrieved": "2026-11-02T12:05:45Z",
+  "mutation_year_rule": "earliest year among the mutation's references",
+  "n": 119,
+  "question": "how much post-cut-off information do the temporal training labels carry?",
+  "seed": 20261102,
+  "split_is": "retrospective, with contemporary features",
+  "splits_are_nested": true
+}

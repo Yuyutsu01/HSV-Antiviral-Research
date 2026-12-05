@@ -58,7 +58,7 @@ a model.
 python scripts/run_all.py
 ```
 
-27 analysis stages in order, from a clean checkout, under a fixed seed. Stages
+30 analysis stages in order, from a clean checkout, under a fixed seed. Stages
 that need the network or a GPU are skipped when their outputs are already
 present, so everything downstream of them reproduces offline on CPU. Add
 `--force` to re-run them, `--list` to see the stages, `--dry-run` to see what
@@ -150,10 +150,10 @@ ones), `primary_refs.json` (the primary-reference audit summarised), and
 
 Two gates run over the write-up itself rather than over the data.
 `scripts/p4_05_verify.py` re-reads every figure quoted in the manuscript,
-README, pre-declaration and data dictionary from its source summary — 269
+README, pre-declaration and data dictionary from its source summary — 274
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
-from — 222 checks. Both exit non-zero on a single disagreement, and both are
+from — 321 checks. Both exit non-zero on a single disagreement, and both are
 stages of `run_all.py`, so neither can be skipped by running the pipeline.
 
 ## What is committed and why

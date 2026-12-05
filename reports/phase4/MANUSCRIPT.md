@@ -23,8 +23,8 @@ We assembled allele frequencies for every catalogued HSV mutation in thymidine
 kinase (UL23), DNA polymerase (UL30), helicase (UL5) and primase (UL52) from
 599 publicly deposited genomes, and used them to recontextualise the catalogue.
 
-Of 644 catalogued substitutions, **128 occur in circulating virus and 516 do
-not**. Eleven are the *majority* allele, meaning the reference sequence carries
+Of 644 catalogued substitutions, **128 occur in circulating virus, 515 were
+sought at a covered position and not found, and 1 could not be assessed**. Eleven are the *majority* allele, meaning the reference sequence carries
 the minority residue; a further 15 exceed 10%. Seven are recommended for
 reclassification as polymorphisms. Forty-one are common in circulation but have
 never been phenotyped, and are the clearest target for future assay work.
@@ -50,16 +50,17 @@ Finally, we asked whether sequence- and structure-based features predict
 measured fold change better than population frequency. They do, but the finding
 that matters is narrower: distance to the bound ligand and solvent accessibility
 reach an average precision of 0.916 against a no-skill floor of 0.731, while
-population frequency reaches 0.723 — **below its own floor**. The structural
+population frequency reaches 0.748 — **at its own floor**. The structural
 signal is confined to thymidine kinase, where a nucleoside pocket is resolved
-(AP 0.988); it disappears for helicase and primase (0.567 and 0.411), and for
-primase the active site is demonstrably unresolved. It survives a prospective
-test: across five temporal hold-outs
+(AP 0.988); it disappears for helicase and primase (0.583 and 0.444), and for
+primase the active site is demonstrably unresolved. It survives a retrospective
+temporal test with contemporary features: across five nested hold-outs
 splitting the literature from 2005 to 2015, structure is the best feature group
-at every cut-off, at a lift of +0.170 to +0.229 against a best-of-the-rest that
-never exceeds +0.163. At the pre-declared 2-fold operating point the best
-model's Matthews correlation is 0.15, and 8 of 22 models classify every variant
-identically. A model that ranks well and decides uselessly is the honest
+at every cut-off, at a lift of +0.171 to +0.230 against a best-of-the-rest that
+never exceeds +0.169. It also survives an explicit 50-residue training buffer
+around every test fold, and labels recomputed from engineered records alone. At
+the pre-declared 2-fold operating point the best-ranking model's Matthews
+correlation is 0.15, and 8 of 22 models classify every variant identically. A model that ranks well and decides uselessly is the honest
 summary.
 
 ---
@@ -556,7 +557,8 @@ Of 644 catalogued substitutions, 128 occur in circulating virus (Figure 1A).
 
 | Band | n | |
 | --- | --- | --- |
-| Not observed | 516 | No population evidence either way — 515 callable and unobserved, plus the one UL29 entry with no coverage (§2.3) |
+| Not observed | 515 | Sought at a position covered by 160 to 300 isolates and not found |
+| Not assessed | 1 | HSV-1 UL29 P597L: no isolate covers that position, so the entry has no denominator (§2.3) |
 | Singleton | 45 | One carrier |
 | Rare (<1%) | 21 | |
 | Uncommon (1–10%) | 36 | |
@@ -889,8 +891,8 @@ No-skill floor (prevalence): **0.731**.
 | ESM-2 only | 0.848 | +0.116 | 0.728 | degenerate |
 | BLOSUM62 only (forest) | 0.802 | +0.071 | 0.722 | −0.10 |
 | Amino-acid properties only | 0.751 | +0.020 | 0.735 | 0.02 |
-| **Frequency only** | **0.723** | **−0.008** | 0.762 | −0.08 |
-| Conservation only | 0.717 | −0.014 | 0.741 | 0.07 |
+| **Frequency only** | **0.748** | **+0.017** | 0.762 | −0.08 |
+| Conservation only | 0.729 | −0.002 | 0.743 | 0.07 |
 | BLOSUM62 only (ridge) | 0.715 | −0.016 | 0.735 | degenerate |
 
 **Frequency scores below its own no-skill floor, and so does conservation.**
@@ -916,8 +918,8 @@ Figure 3A gives the same breakdown against each gene's prevalence floor.
 | HSV-1 UL23 | 31 | 0.84 | **0.988** | 0.774 |
 | HSV-2 UL23 | 12 | 0.67 | **1.000** | 0.647 |
 | HSV-1 UL30 | 45 | 0.62 | 0.823 | 0.622 |
-| HSV-1 UL5 | 7 | 0.57 | **0.567** | 0.525 |
-| HSV-1 UL52 | 6 | 0.50 | **0.411** | 0.533 |
+| HSV-1 UL5 | 7 | 0.57 | **0.583** | 0.571 |
+| HSV-1 UL52 | 6 | 0.50 | **0.444** | 0.500 |
 | HSV-2 UL30 | 18 | 1.00 | undefined | undefined |
 
 The six rows sum to the 119 primary variants. HSV-2 UL30 contributes 18, all
@@ -935,9 +937,9 @@ frequency.
 
 The distinction matters because `site_resolved` separates them. All 6 HSV-1
 UL52 labels carry `site_resolved = 0`, so for primase the ligand-distance
-feature genuinely has nothing to measure, and its AP of 0.411 against a 0.50
+feature genuinely has nothing to measure, and its AP of 0.444 against a 0.50
 floor is what that produces. **All 7 HSV-1 UL5 labels carry
-`site_resolved = 1`.** Helicase has a resolved site, and its AP of 0.567
+`site_resolved = 1`.** Helicase has a resolved site, and its AP of 0.583
 against a 0.57 floor therefore cannot be attributed to an unresolved active
 site. With 7 labels in one group the interval on that figure spans most of the
 available range, and the honest reading is that UL5 is uninformative rather
@@ -946,7 +948,7 @@ established for UL52 alone.
 
 By drug mechanism class the same pattern appears: nucleoside analogues AP 0.916,
 pyrophosphate analogue 0.875, nucleotide analogue 0.927, but
-**helicase–primase inhibitors 0.582 against a 0.57 floor**.
+**helicase–primase inhibitors 0.592 against a 0.57 floor**.
 
 This is mechanistically coherent rather than a curiosity: the feature is
 distance to a bound ligand, and where no ligand defines the site the feature
@@ -981,7 +983,7 @@ derived from its own training virus.
 
 | Direction | Train n | Test n | Floor | Structure AP (ridge) | Structure AP (forest) | Full model AP (ridge) |
 | --- | --- | --- | --- | --- | --- | --- |
-| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.904** (+0.218) | 0.824 (+0.139) | 0.632 (−0.053) |
+| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.902** (+0.216) | 0.825 (+0.139) | 0.632 (−0.053) |
 | HSV-1 → HSV-2 | 89 | 30 | 0.867 | 0.996 (+0.129) | 1.000 (+0.133) | 0.916 (+0.049) |
 
 The honest direction holds up: trained on 30 labels from the other virus,
@@ -1019,7 +1021,7 @@ Average-precision **lift over the test-set prevalence floor**, primary Tier A
 
 | Cut-off | Train → test | Structure | Frequency | Conservation | ESM-2 | Full |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2005 | 41 → 78 | **+0.195** | −0.077 | +0.085 | +0.118 | +0.149 |
+| 2005 | 41 → 78 | **+0.191** | −0.006 | +0.064 | +0.118 | +0.149 |
 | 2008 | 47 → 72 | **+0.215** | +0.019 | +0.100 | +0.052 | +0.162 |
 | 2010 | 52 → 67 | **+0.218** | +0.020 | +0.062 | −0.011 | +0.123 |
 | **2012** | **59 → 60** | **+0.229** | +0.030 | +0.042 | +0.050 | +0.090 |
@@ -1029,7 +1031,7 @@ Secondary set, 235 variants: structure lift **+0.254 to +0.349**, frequency
 **+0.001 to +0.025**.
 
 **Structure-only is the best model at every cut-off on both sets**, with a lift
-that never falls below +0.170 and no alternative reaching +0.163 at any split.
+that never falls below +0.171 and no alternative reaching +0.169 at any split.
 Nothing else is stable: conservation ranges from +0.042 to +0.162 across the
 five splits, ESM-2 from −0.011 to +0.118, and the full model from +0.075 to
 +0.162 — all positive, none within reach of structure, and none holding a
@@ -1327,7 +1329,8 @@ summaries, and every plotted value is in `figures/figure_data.json`.
 
 **Figure 1. The catalogue against the population it is applied to.**
 (**A**) Frequency distribution of all 644 catalogued substitutions in UL23,
-UL30, UL5 and UL52 across 599 isolates, binned as in §3. 516 are absent from
+UL30, UL5 and UL52 across 599 isolates, binned as in §3. 515 were sought and
+not found and 1 could not be assessed; they are absent from
 circulating virus; 11 are the majority allele, meaning the reference sequence
 carries the minority residue at that position. (**B**) Maximum measured fold
 change against population frequency, both on log axes, for the 241
@@ -1366,7 +1369,7 @@ flag. (**B**) Average-precision
 lift over the test-set floor for each feature group across the five temporal
 hold-outs, training on substitutions first characterised before the cut-off year
 and testing on those characterised after. Structure is the best feature group at
-every cut-off; no alternative exceeds +0.163 at any split.
+every cut-off; no alternative exceeds +0.169 at any split.
 
 Figures are generated by `scripts/p4_08_figures.py` from the committed summary
 files alone. The gate checks every plotted value against its source summary, so

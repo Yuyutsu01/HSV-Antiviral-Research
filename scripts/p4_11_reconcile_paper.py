@@ -77,6 +77,9 @@ met=J('reports/phase4/metrics_summary.json')['label_sets']['primary_tier_A']['sc
 cg=J('reports/phase4/circularity_gap.json'); aud=J('reports/phase3/audit_summary.json')
 tem=J('reports/phase4/temporal_holdout.json')['label_sets']['primary_tier_A']['cutoffs']
 cv=J('reports/phase4/cross_virus.json')
+buf=J('reports/phase3/buffered_cv.json')
+tp=J('reports/phase3/tier_provenance.json')
+leak=J('reports/phase4/temporal_leak.json')['cutoffs']
 
 # ---- T1 curation cascade
 fates=Counter(r['fate'] for r in acc)
@@ -163,7 +166,9 @@ for c in cells(13):
     if not m: continue
     k='HSV%s:%s'%(m.group(1),m.group(2)); g=gb[k]
     chk('T13 %s n'%k,num(c[1]),g['n'])
-    if 'undefined' in c[3].lower(): chk('T13 %s undefined'%k,'best_model_ap' not in g,True)
+    if 'uninformative' in c[3].lower() or 'undefined' in c[3].lower():
+        chk('T13 %s single-class'%k,'best_model_ap' not in g,True)
+        chk('T13 %s single-class noted'%k,'single-class' in g.get('note',''),True)
     else:
         chk('T13 %s prev'%k,num(c[2]),g['prevalence'],0.006)
         chk('T13 %s struct'%k,num(c[3]),g['best_model_ap'],0.0006)
@@ -181,37 +186,151 @@ for c in cells(15):
         exp=max(M[x]['ap_lift_over_prevalence'] for x in cand[g] if x in M)
         chk('T15 %s %s'%(yr,g),num(c[i]),exp,0.0006)
 
-# ---- T16 matched gap
+# ---- T16 temporal label leak
+for c in cells(16):
+    yr=c[0].strip()
+    if yr not in leak: continue
+    e=leak[yr]; arm=e['corrected_arm']
+    M='structure_only_forest'
+    chk('T16 %s train before'%yr,num(c[1].split('\u2192')[0]),e['n_train'])
+    chk('T16 %s train after'%yr,num(c[1].split('\u2192')[1]),arm['n_train'])
+    chk('T16 %s committed'%yr,num(c[2]),
+        tem[yr]['models'][M]['ap_lift_over_prevalence'],0.0006)
+    chk('T16 %s same rows'%yr,num(c[3]),
+        arm['same_rows_committed_labels'][M]['ap_lift_over_prevalence'],0.0006)
+    chk('T16 %s pre-cutoff'%yr,num(c[4]),
+        arm['models'][M]['ap_lift_over_prevalence'],0.0006)
+# The prose counts for the primary cut-off.
+chk('T16 2012 train with a post-cutoff record',
+    leak['2012']['n_train_with_post_cutoff_record'],26)
+chk('T16 2012 labels that would flip',
+    leak['2012']['n_train_label_would_flip'],1)
+chk('T16 2012 without a pre-cutoff record',
+    leak['2012']['n_train_without_pre_cutoff_record'],10)
+
+# ---- T17 matched gap
 sch={'Position blocks':'position_blocks','Leave-one-gene-out':'leave_one_gene_out'}
 mdl={'Structure (ridge)':'structure_only','Structure (forest)':'structure_only_forest',
      'Full (ridge)':'full_model','Full (forest)':'full_model_forest'}
-for c in cells(16):
-    s=sch.get(c[0]); m=mdl.get(c[1])
-    if not s or not m: FAIL.append(('T16 unknown row',c[0]+'/'+c[1],'')); continue
-    e=cg['schemes'][s][m]['average_precision']
-    chk('T16 %s %s random'%(s,m),num(c[2]),e['random']['mean'],0.0006)
-    chk('T16 %s %s matched'%(s,m),num(c[3]),e['matched']['mean'],0.0006)
-    chk('T16 %s %s gap'%(s,m),num(c[4]),-e['gap_random_minus_matched'] if False else e['gap_random_minus_matched'],0.0006)
-
-# ---- T17 ESM residualisation
 for c in cells(17):
+    s=sch.get(c[0]); m=mdl.get(c[1])
+    if not s or not m: FAIL.append(('T17 unknown row',c[0]+'/'+c[1],'')); continue
+    e=cg['schemes'][s][m]['average_precision']
+    chk('T17 %s %s random'%(s,m),num(c[2]),e['random']['mean'],0.0006)
+    chk('T17 %s %s matched'%(s,m),num(c[3]),e['matched']['mean'],0.0006)
+    chk('T17 %s %s gap'%(s,m),num(c[4]),-e['gap_random_minus_matched'] if False else e['gap_random_minus_matched'],0.0006)
+
+# ---- T18 ESM residualisation
+for c in cells(18):
     s=sch.get(c[0])
     if not s: continue
     e=aud[s]['esm_residualised']
-    chk('T17 %s alone'%s,num(c[1]),e['esm_alone']['spearman'],0.0006)
-    chk('T17 %s resid'%s,num(c[2]),e['esm_alone_residualised']['spearman'],0.0006)
+    chk('T18 %s alone'%s,num(c[1]),e['esm_alone']['spearman'],0.0006)
+    chk('T18 %s resid'%s,num(c[2]),e['esm_alone_residualised']['spearman'],0.0006)
 
-# ---- T18 correlations
+# ---- T19 correlations
 pairs={(p['a'],p['b']):p['spearman'] for p in cg['correlation_matrix']['pairs_above_0.5']}
-for c in cells(18):
+for c in cells(19):
     a,b=c[0].strip('`'),c[1].strip('`')
     v=pairs.get((a,b),pairs.get((b,a)))
-    chk('T18 %s/%s'%(a,b),num(c[2]),v,0.0011)
+    chk('T19 %s/%s'%(a,b),num(c[2]),v,0.0011)
 
-# ---- T19 artefacts exist
-for c in cells(19):
+# ---- T20 buffered position blocks
+BUFROW={'Structure only (ridge)':'baseline:structure_only|ridge',
+        'Structure only (forest)':'baseline:structure_only|forest',
+        'Full model with ESM-2 (ridge)':'staged:stage5_plus_esm|ridge',
+        'ESM-2 only (ridge)':'baseline:esm_only|ridge',
+        'Frequency only (ridge)':'baseline:frequency_only|ridge',
+        'Conservation only (ridge)':'baseline:conservation_only|ridge'}
+for c in cells(20):
+    k=BUFROW.get(c[0])
+    if not k: continue
+    v=buf['models'][k]
+    chk('T20 %s unbuffered'%k,num(c[1]),v['unbuffered_ap'],0.0006)
+    chk('T20 %s buffered'%k,num(c[2]),v['buffered_ap'],0.0006)
+    chk('T20 %s change'%k,num(c[3]),v['delta_ap'],0.0011)
+    # The control is what makes the change attributable to the buffer at all.
+    chk('T20 %s control agrees'%k,v['control_agrees'],True)
+    chk('T20 %s all rows scored'%k,v['buffered_n_scored'],buf['n'])
+chk('T20 buffer width',buf['buffer_residues'],50)
+
+# ---- T21 engineered-only labels
+PROVROW={'Structure only (forest)':'baseline:structure_only|forest',
+         'Structure only (ridge)':'baseline:structure_only|ridge',
+         'Full model with ESM-2 (ridge)':'staged:stage5_plus_esm|ridge',
+         'ESM-2 only (ridge)':'baseline:esm_only|ridge',
+         'Frequency only (ridge)':'baseline:frequency_only|ridge',
+         'Conservation only (ridge)':'baseline:conservation_only|ridge'}
+PB=tp['sensitivity']['schemes']['position_blocks']
+for c in cells(21):
+    k=PROVROW.get(c[0])
+    if not k: continue
+    a=PB['committed_labels'][k]['average_precision']
+    b=PB['engineered_only_labels'][k]['average_precision']
+    chk('T21 %s committed'%k,num(c[1]),a,0.0006)
+    chk('T21 %s engineered'%k,num(c[2]),b,0.0006)
+    chk('T21 %s change'%k,num(c[3]),b-a,0.0011)
+chk('T21 labels of weaker provenance',tp['n_value_from_weaker_record'],17)
+chk('T21 class flips',tp['n_class_flips_engineered_only'],1)
+chk('T21 every label has an engineered record',
+    tp['every_label_has_an_engineered_record'],True)
+chk('T21 no row dropped',tp['sensitivity']['n'],tp['n_tier_A'])
+
+# ---- T22 artefacts exist
+for c in cells(22):
     p=c[1].strip('`')
-    chk('T19 exists %s'%p,os.path.exists(p),True)
+    chk('T22 exists %s'%p,os.path.exists(p),True)
+
+# ---- prose claims with no table behind them
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from p4_01_metrics import average_precision                     # noqa: E402
+preds=R('data/processed/model_predictions_primary_tier_A.tsv')
+# 2.7: what position blocking does and does not separate.
+_rows=[r for r in mod if r['tier']=='A']
+_blk=lambda r:(r['virus'],r['gene'],int(r['position'])//50)
+_near=_split=0; _min=None
+for _i in range(len(_rows)):
+    for _j in range(_i+1,len(_rows)):
+        a,b=_rows[_i],_rows[_j]
+        if a['virus']!=b['virus'] or a['gene']!=b['gene']: continue
+        _d=abs(int(a['position'])-int(b['position']))
+        if _d<=50:
+            _near+=1
+            if _blk(a)!=_blk(b):
+                _split+=1
+                if _min is None or _d<_min: _min=_d
+chk('prose same-gene pairs within 50 residues',_near,356)
+chk('prose such pairs in different blocks',_split,139)
+chk('prose closest pair across a block boundary',_min,3)
+
+# 2.8: the expected average precision of a label-independent ranking, which
+# the text states is above prevalence rather than equal to it.
+import numpy as _np
+_y=_np.zeros(119); _y[:87]=1.0
+_rng=_np.random.default_rng(20261102)
+_sim=_np.mean([average_precision(_y,_rng.random(119)) for _ in range(20000)])
+chk('prose simulated E[AP] above prevalence',round(float(_sim),3),0.741,0.0021)
+chk('prose prevalence it is compared with',round(87/119.0,4),0.7311,0.0001)
+
+# 3.6.2: the dispersion figures that distinguish the two kinds of failure.
+_pred={c:_np.array([float(r[c]) for r in preds]) for c in preds[0] if '|' in c}
+_obs=_np.array([float(r['log10_fc']) for r in preds])
+chk('prose observed log10 FC sd',round(float(_obs.std()),2),0.76,0.005)
+_fr=_pred['position_blocks|baseline:frequency_only|ridge']
+_co=_pred['position_blocks|baseline:conservation_only|ridge']
+chk('prose frequency prediction sd',round(float(_fr.std()),2),0.82,0.005)
+chk('prose frequency prediction min',round(float(_fr.min()),1),-8.0,0.05)
+chk('prose frequency prediction max',round(float(_fr.max()),1),1.0,0.05)
+chk('prose frequency distinct values',len(set(_np.round(_fr,10))),17)
+chk('prose conservation prediction sd',round(float(_co.std()),2),0.15,0.005)
+chk('prose observed never below -0.05',bool(_obs.min()>-0.05),True)
+
+# 3.8.6: how much training data the buffer removes.
+_d=[d for v in buf['models'].values() for d in v['training_rows_dropped_per_fold']]
+chk('prose buffer drops at least',min(_d),10)
+chk('prose buffer drops at most',max(_d),36)
+chk('prose buffer median drop',buf['median_training_rows_dropped_per_fold'],19)
 
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()

@@ -97,9 +97,18 @@ disjunction is the project's central finding, so either `in_catalogue` or
 | --- | --- |
 | `observed` | 0/1, seen in at least one analysed isolate |
 | `count` | Isolates carrying the allele, after patient-level collapse |
-| `coverage` | Isolates with a called residue at that position |
-| `frequency` | `count / coverage` |
-| `ci_low`, `ci_high` | Wilson score interval, 95% |
+| `coverage` | Isolates with a called residue at that position, whether or not the allele was seen. 0 only where no isolate covers the position at all, which is one row (HSV-1 UL29 P597L, outside the four aligned genes) |
+| `frequency` | `count / coverage`, and 0 where `count` is 0 and `coverage` is not |
+| `ci_low`, `ci_high` | Wilson score interval, 95%. For an unobserved allele this is `[0, upper]` with the upper bound set by `coverage`: between 0.0126 and 0.0234 across the 515 unobserved callable rows. It is `[0, 0]` only for the single `not_assessed` row, where there is no denominator |
+
+A `coverage` of 0 was recorded for every unobserved substitution in the first
+release, which made `frequency` an undefined 0/0 and the interval `[0, 0]` for
+516 rows, asserting absence with no uncertainty and hiding the difference
+between a position no alignment reaches and one where 239 isolates all carry the
+reference residue. The denominator now comes from a per-position coverage table.
+No reclassification verdict changed, since every verdict needs a positive
+observation; the recorded SHA-256 digests of this table and of
+`master_variant_table.tsv` did change.
 
 **Ascertainment** — the columns that decide whether a frequency is real:
 
@@ -139,7 +148,8 @@ population sides above, plus:
 
 | Value | n | Definition |
 | --- | --- | --- |
-| `not_observed` | 516 | Absent from all analysed isolates |
+| `not_observed` | 515 | Sought at a covered position and absent from all analysed isolates |
+| `not_assessed` | 1 | No analysed isolate covers that position, so absence cannot be asserted |
 | `singleton` | 45 | Exactly one carrier |
 | `rare` | 21 | Below 1% |
 | `uncommon_polymorphism` | 36 | 1% to 5% |
@@ -153,7 +163,8 @@ determinations.**
 
 | Value | n | Meaning |
 | --- | --- | --- |
-| `not_observed` | 516 | No population evidence either way |
+| `not_observed` | 515 | Looked for in the 160 to 300 isolates covering that position and not found |
+| `not_assessed` | 1 | No coverage at that position: no evidence of absence, as distinct from evidence of absence |
 | `consistent_rare` | 60 | Rare in circulation, as a resistance determinant should be |
 | `unphenotyped_but_common` | 41 | Common in circulation, no measured fold change. The group most in need of phenotyping |
 | `reference_artifact` | 10 | Majority allele with no measured resistance: the reference sequence, not the virus, is the outlier |

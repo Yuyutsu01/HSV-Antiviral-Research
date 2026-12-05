@@ -61,16 +61,38 @@ def read_tsv(path):
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
+def threshold_ends(s_sorted):
+    """Index of the last row in each run of equal scores.
+
+    A score that several rows share is one decision threshold, not several:
+    a ranking cannot separate rows it scores identically. These are the only
+    indices at which precision and recall are defined.
+    """
+    return np.r_[np.nonzero(np.diff(s_sorted))[0], len(s_sorted) - 1]
+
+
 def average_precision(y, s):
-    """AP as the step-wise sum used by sklearn, without the dependency."""
+    """AP as the step-wise sum over the distinct score thresholds.
+
+    Tied scores are one threshold. An earlier version of this function walked
+    the rows in sorted order and added a precision term at every row, which
+    made the result depend on the order the rows happened to occupy in the
+    dataset file: for a model taking 17 distinct values over 119 rows,
+    permuting the rows moved AP between 0.711 and 0.791. Grouping equal scores
+    removes that dependence and agrees with
+    `sklearn.metrics.average_precision_score` on every column scored here.
+    `auroc` below already handled ties by mid-ranks; this function did not.
+    """
     order = np.argsort(-s, kind="mergesort")
     y = y[order]
-    tp = np.cumsum(y)
-    precision = tp / np.arange(1, len(y) + 1)
     n_pos = y.sum()
     if n_pos == 0:
         return float("nan")
-    return float(np.sum(precision * y) / n_pos)
+    ends = threshold_ends(s[order])
+    tp = np.cumsum(y)[ends]
+    precision = tp / (ends + 1.0)
+    recall = tp / n_pos
+    return float(np.sum(np.diff(np.r_[0.0, recall]) * precision))
 
 
 def precision_at_recall(y, s, target=TARGET_RECALL):
@@ -84,12 +106,15 @@ def precision_at_recall(y, s, target=TARGET_RECALL):
     n_pos = y.sum()
     if n_pos == 0:
         return float("nan")
-    tp = np.cumsum(y)
+    # Only a real threshold can be taken: a cut inside a run of tied scores
+    # is not one, so recall is read at the end of each run.
+    ends = threshold_ends(s[order])
+    tp = np.cumsum(y)[ends]
     recall = tp / n_pos
     hit = np.searchsorted(recall, target, side="left")
-    if hit >= len(y):
+    if hit >= len(ends):
         return float("nan")
-    return float(tp[hit] / (hit + 1))
+    return float(tp[hit] / (ends[hit] + 1.0))
 
 
 def confusion_at_2x(y, s, threshold=LOG_THRESHOLD):

@@ -19,11 +19,12 @@ Two panels, side by side.
 
 Vertical bar chart. One bar per frequency band, **x axis ordered from absent to
 most common** (not by height). Y axis: "Catalogued substitutions", **log scale**,
-because one bar is 516 and another is 11. Print the count above every bar.
+because one bar is 515 and another is 1. Print the count above every bar.
 
 | Band (x-axis label) | Count |
 | --- | --- |
-| Not observed | 516 |
+| Not assessed | 1 |
+| Not observed | 515 |
 | Singleton | 45 |
 | Rare (<1%) | 21 |
 | Uncommon (1–10%) | 36 |

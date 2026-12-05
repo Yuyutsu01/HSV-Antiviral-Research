@@ -48,7 +48,8 @@ antiviral drugs target, using 599 publicly deposited HSV genomes. The headline:
 | Finding | Number |
 | --- | --- |
 | Catalogued substitutions examined | 644 |
-| Never seen in circulating virus | 516 |
+| Sought in circulating virus and not found | 515 |
+| Not assessable — no isolate covers the position | 1 |
 | Seen in circulating virus | 128 |
 | **Are the *majority* allele** — the reference genome carries the rarer residue | **11** |
 | **Recommended for reclassification as polymorphisms** | **7** |
@@ -354,7 +355,7 @@ of **+0.185**, not a 0.916-sized achievement.
 
 ## 6. How the experiment runs
 
-The whole study is 27 scripted stages, driven by a single runner:
+The whole study is 30 scripted stages, driven by a single runner:
 
 ```bash
 python scripts/run_all.py
@@ -410,7 +411,8 @@ Of 644 catalogued substitutions, **128 occur in circulating virus**.
 
 | Band | n | Meaning |
 | --- | --- | --- |
-| Not observed | 516 | No population evidence either way |
+| Not observed | 515 | Sought at a covered position and not found |
+| Not assessed | 1 | No isolate covers that position, so absence cannot be asserted |
 | Singleton | 45 | Exactly one carrier |
 | Rare (<1%) | 21 | |
 | Uncommon (1–10%) | 36 | |
@@ -602,16 +604,17 @@ anything.
 | **Structure only (forest)** | **0.916** [0.853, 0.962] | **+0.185** | 0.790 | 0.15 |
 | Structure only (ridge) | 0.905 [0.834, 0.957] | +0.174 | 0.798 | 0.15 |
 | ESM-2 only | 0.848 | +0.116 | 0.728 | degenerate |
-| BLOSUM62 only (forest) | 0.802 | +0.071 | 0.722 | −0.10 |
+| BLOSUM62 only (forest) | 0.798 | +0.067 | 0.722 | −0.10 |
 | Amino-acid properties only | 0.751 | +0.020 | 0.735 | 0.02 |
-| **Frequency only** | **0.723** | **−0.008** | 0.762 | −0.08 |
-| Conservation only | 0.717 | −0.014 | 0.741 | 0.07 |
-| BLOSUM62 only (ridge) | 0.715 | −0.016 | 0.735 | degenerate |
+| **Frequency only** | **0.748** | **+0.017** | 0.762 | −0.08 |
+| Conservation only | 0.729 | −0.002 | 0.743 | 0.07 |
+| BLOSUM62 only (ridge) | 0.717 | −0.014 | 0.735 | degenerate |
 
-**Read the bottom of that table first.** Frequency scores *below its own
-no-skill floor*, and so does conservation. "The models beat the frequency
-baseline" is therefore true and nearly vacuous — the baseline has no skill to
-beat.
+**Read the bottom of that table first.** Frequency and conservation both sit
+*at* their own no-skill floor, lifting it by +0.017 and −0.002 against the 0.010
+by which a label-independent ranking is expected to beat prevalence at this
+sample size. "The models beat the frequency baseline" is therefore true and
+nearly vacuous — the baseline has almost no skill to beat.
 
 The reason is structural: **only 14 of the 119 phenotyped Tier A variants are
 observed in circulating virus at all**, so the frequency features are
@@ -858,13 +861,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **269 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **274 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **222 checks**, and a
+processed table or committed summary it came from: **321 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

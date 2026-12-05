@@ -52,10 +52,18 @@ def tsv(path):
     return list(csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"))
 
 
-def classify(freq, observed, count, fc):
-    """Population-frequency band."""
+def classify(freq, observed, count, fc, coverage=None):
+    """Population-frequency band.
+
+    `not_observed` means the substitution was looked for in `coverage`
+    isolates and not found; `not_assessed` means no isolate carries a called
+    residue at that position, so the catalogue entry could not be evaluated in
+    either direction. Collapsing the two was wrong: it put a substitution that
+    239 isolates all declined to show in the same category as one no alignment
+    reaches.
+    """
     if not observed:
-        return "not_observed"
+        return "not_observed" if coverage else "not_assessed"
     if count < MIN_COUNT:
         return "singleton"
     if freq > 0.5:
@@ -82,6 +90,8 @@ def disagreement(band, fc, tier):
         return "unphenotyped_but_common"
     if band in ("rare", "singleton"):
         return "consistent_with_resistance" if strong else "consistent_rare"
+    if band == "not_assessed":
+        return "not_assessed"
     return "not_observed"
 
 
@@ -95,6 +105,15 @@ def main():
              if r["stratum"] == "naive_proxy"}
     calls = tsv(PROC / "variant_calls.tsv")
     cover = tsv(PROC / "isolate_coverage.tsv")
+    # Denominator at every covered position, so a catalogued substitution that
+    # is never seen still gets the number of isolates that could have shown it.
+    # Earlier this stage recorded coverage 0 for every unobserved substitution,
+    # which made frequency 0/0 and the Wilson interval [0, 0] for all of them,
+    # and left "zero coverage" unable to distinguish a position no alignment
+    # reaches from one where 239 isolates all carry the reference residue.
+    pos_cover = {(r["virus"], r["gene"], int(r["position"])): int(r["coverage"])
+                 for r in tsv(PROC / "position_coverage.tsv")
+                 if r["stratum"] == "naive_proxy"}
 
     # Who carries each variant, and which studies contributed it.
     carriers = defaultdict(set)
@@ -137,10 +156,18 @@ def main():
         f = freqs.get(k)
         observed = f is not None
         count = int(f["count"]) if observed else 0
-        covn = int(f["coverage"]) if observed else 0
-        freq = float(f["frequency"]) if observed else 0.0
-        lo = float(f["ci_low"]) if observed else 0.0
-        hi = float(f["ci_high"]) if observed else 0.0
+        if observed:
+            covn = int(f["coverage"])
+            freq = float(f["frequency"])
+            lo = float(f["ci_low"])
+            hi = float(f["ci_high"])
+        else:
+            # Not seen. The denominator is still the isolates called at that
+            # position; where there is none the substitution was never assessed.
+            covn = pos_cover.get((virus, gene, pos), 0)
+            freq = 0.0
+            lo, hi = wilson(0, covn) if covn else (0.0, 0.0)
+            lo, hi = round(lo, 6), round(hi, 6)
         fc = float(lab["max_fold_change"]) if lab["max_fold_change"] else None
 
         # Leave-one-study-out over the studies that contribute isolates to this
@@ -164,7 +191,7 @@ def main():
         max_share = (round(max(carrier_studies.values()) / sum(carrier_studies.values()), 4)
                      if carrier_studies else "")
 
-        band = classify(freq, observed, count, fc)
+        band = classify(freq, observed, count, fc, covn)
         flag = disagreement(band, fc, lab["evidence_tier"])
 
         # A frequency that collapses below the notable threshold when one study
