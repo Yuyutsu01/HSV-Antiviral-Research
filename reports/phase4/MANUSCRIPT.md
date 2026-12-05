@@ -246,9 +246,10 @@ alignment, by re-deriving pN/pS with the codon mapping taken from the multiple
 alignment (`p2_04_selection_msa_check.py`, which imports its arithmetic from
 the selection script so that only the alignment differs, and whose pairwise
 control reproduces all eight committed per-gene values exactly). Every gene
-reported as an estimate is unchanged: the four HSV-1 genes move by exactly
-zero, HSV-2 UL30 by −0.0014, and the Aim 2 contrast is identical at **+0.1980
-[+0.1664, +0.2361], 100% support**. The multiple-alignment estimate falls
+reported as an estimate is unchanged: three of the four HSV-1 genes return a
+bit-identical estimate, HSV-1 UL30 moves by 3×10⁻⁷, HSV-2 UL30 by −0.0014,
+and the Aim 2 contrast is identical at **+0.1980 [+0.1664, +0.2361], 100%
+support**. The multiple-alignment estimate falls
 inside the pairwise bootstrap interval for all eight virus–gene sets and no
 reliability status changes. The one material movement, HSV-2 UL23 from 2.4561
 to 2.0971, is in the gene that fails the reliability rule on both counts and

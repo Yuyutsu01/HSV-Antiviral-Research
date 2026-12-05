@@ -373,8 +373,9 @@ importing every piece of the arithmetic from the selection script so that only
 the alignment differs; as a control, the same code run with the pairwise
 mapping reproduces all eight committed per-gene values exactly.
 
-**All five genes reported as estimates are unchanged.** The four HSV-1 genes
-move by **exactly zero** and HSV-2 UL30 by **−0.0014** (0.4907 to 0.4893). The
+**All five genes reported as estimates are unchanged.** Three of the four
+HSV-1 genes — UL23, UL5 and UL52 — return a bit-identical estimate; HSV-1 UL30
+moves by **3×10⁻⁷**, and HSV-2 UL30 by **−0.0014** (0.4907 to 0.4893). The
 Aim 2 contrast is identical to four decimal places under both schemes:
 **+0.1980, 95% CI +0.1664 to +0.2361, 100% of resamples**. Across all eight
 virus–gene sets the multiple-alignment estimate falls inside the pairwise

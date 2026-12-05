@@ -110,9 +110,10 @@ nonsynonymous one — and are therefore checked separately by
 the codon-aware alignment, importing its arithmetic from `p2_02_selection.py`
 so that only the alignment differs; run with the pairwise mapping as a control
 it reproduces all eight committed per-gene values exactly. Every gene reported
-as an estimate is unchanged: the four HSV-1 genes move by exactly zero, HSV-2
-UL30 by −0.0014, and the Aim 2 contrast is identical at **+0.1980 [+0.1664,
-+0.2361], 100% support**. The only material movement is HSV-2 UL23, 2.4561 to
+as an estimate is unchanged: three of the four HSV-1 genes return a
+bit-identical estimate, HSV-1 UL30 moves by 3×10⁻⁷, HSV-2 UL30 by −0.0014, and
+the Aim 2 contrast is identical at **+0.1980 [+0.1664, +0.2361], 100%
+support**. The only material movement is HSV-2 UL23, 2.4561 to
 2.0971, in the gene that fails the reliability rule on both counts and carries
 no claim either way.
 
