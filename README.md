@@ -154,7 +154,7 @@ Two gates run over the write-up itself rather than over the data.
 README, pre-declaration and data dictionary from its source summary — 288
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
-from — 584 checks. Both exit non-zero on a single disagreement, and both are
+from — 650 checks. Both exit non-zero on a single disagreement, and both are
 stages of `run_all.py`, so neither can be skipped by running the pipeline.
 
 Run either with `--report <path>` and it also writes every comparison it made

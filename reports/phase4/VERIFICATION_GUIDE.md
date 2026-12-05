@@ -45,12 +45,12 @@ python scripts/p4_05_verify.py --report reports/phase4/verify_report.tsv
 
 | Gate | Checks | Reads | What it compares |
 | --- | --- | --- | --- |
-| `p4_11_reconcile_paper.py` | 584 | **PAPER.md** | Every cell of the numbered tables, plus 263 checks on prose: 28 figures quoted outside any table, and 235 on the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
+| `p4_11_reconcile_paper.py` | 650 | **PAPER.md** | Every cell of the numbered tables, plus 329 checks on prose: 28 figures quoted outside any table, and 301 on the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
 | `p4_05_verify.py` | 288 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, and the reference list of MANUSCRIPT.md |
 
 Each report row is `check`, the value read out of the document, the value read
 out of the artefact, and `pass` / `FAIL`. Open them in a spreadsheet, sort by
-`result`, and you have 872 individually inspectable comparisons.
+`result`, and you have 938 individually inspectable comparisons.
 
 **Gate 1 parses the tables out of PAPER.md on every run.** It does not read a
 stored snapshot. If you edit a number in the paper, the gate reads your edited
@@ -59,7 +59,7 @@ number. That is the property that makes it a check rather than a record of one.
 Prove that to yourself before trusting it:
 
 ```powershell
-python -c "import io; p='reports/phase4/PAPER.md'; s=io.open(p,encoding='utf-8',newline='').read(); io.open(p,'w',encoding='utf-8',newline='').write(s.replace('**0.916** [0.853, 0.962]','**0.999** [0.853, 0.962]',1))"
+python -c "import io; p='reports/phase4/PAPER.md'; s=io.open(p,encoding='utf-8',newline='').read(); io.open(p,'w',encoding='utf-8',newline='').write(s.replace('**0.916** [0.855, 0.963]','**0.999** [0.855, 0.963]',1))"
 ```
 
 Then run gate 1 again: it must report `FAIL  T12 Structure only (forest) AP
@@ -311,7 +311,7 @@ no gate mentions them.
    everything else.
 2. Run both gates with `--report`, then break one number on purpose and watch
    gate 1 fail (§1). Now you know the receipts mean something.
-3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 872
+3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 938
    rows, each one a number in a document beside the number in a file.
 4. `python scripts/run_all.py --from p4`, then `git status --short`. A clean
    tree means the phase 4 metrics re-derive. Add `--from p2` when you have the

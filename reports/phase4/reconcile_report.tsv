@@ -270,8 +270,11 @@ table	abstract HSV1:UL5 AP	0.583	0.5833	pass
 table	abstract HSV1:UL52 AP	0.444	0.4444	pass
 table	3.6.1 quotes the drug-class APs	True	True	pass
 table	3.6.1 nucleoside_analogue AP	0.916	0.916	pass
+table	3.6.1 nucleoside_analogue floor	0.731	0.7311	pass
 table	3.6.1 nucleotide_analogue AP	0.927	0.9273	pass
+table	3.6.1 nucleotide_analogue floor	0.828	0.8276	pass
 table	3.6.1 pyrophosphate_analogue AP	0.875	0.875	pass
+table	3.6.1 pyrophosphate_analogue floor	0.677	0.6768	pass
 table	3.6.1 quotes the HPI class figures	True	True	pass
 table	3.6.1 HPI class AP	0.592	0.5917	pass
 table	3.6.1 HPI class floor	0.571	0.5714	pass
@@ -479,6 +482,69 @@ table	of which not observed	210	210	pass
 table	and not assessed	1	1	pass
 table	the caption splits them	True	True	pass
 table	and no longer calls the whole strip not observed	False	False	pass
+table	T12 has a row for Structure only (forest)	1	1	pass
+table	T12 Structure only (forest) quotes an interval	True	True	pass
+table	T12 Structure only (forest) AP CI low	0.855	0.855	pass
+table	T12 Structure only (forest) AP CI high	0.963	0.963	pass
+table	T12 has a row for Structure only (ridge)	1	1	pass
+table	T12 Structure only (ridge) quotes an interval	True	True	pass
+table	T12 Structure only (ridge) AP CI low	0.836	0.836	pass
+table	T12 Structure only (ridge) AP CI high	0.957	0.957	pass
+table	T12 rows carrying an interval	2	2	pass
+table	T12 lists the eight baselines	8	8	pass
+table	and every row is a single-group baseline	[]	[]	pass
+table	the caption says which models it holds	True	True	pass
+table	model-versus-baseline comparisons	21	21	pass
+table	models beating frequency after Holm	5	5	pass
+table	and clear uncorrected	8	8	pass
+table	3.6 says five	True	True	pass
+table	the frequency baseline on the HPI subset	0.5929	0.5929	pass
+table	which is above the structure model there	True	True	pass
+table	and 3.6.1 says so	True	True	pass
+table	3.6.1 says what the classes group	True	True	pass
+table	and that the label is the maximum over every drug	True	True	pass
+table	variants in the HPI class	14	14	pass
+table	of which outside UL5 and UL52	[('UL23', 'R163H')]	[('UL23', 'R163H')]	pass
+table	R163H's helicase-primase readings	['1.6', '1.7']	['1.6', '1.7']	pass
+table	both below the two-fold threshold	True	True	pass
+table	3.6.1 names it and its values	True	True	pass
+table	HSV-1 UL23 isolates analysed	239	239	pass
+table	R222C carriers among them	11	11	pass
+table	HSV-1 UL23 isolates without the patient collapse	253	253	pass
+table	R222C carriers among those	19	19	pass
+table	the pre-collapse frequency	0.075	0.075	pass
+table	carriers the patient level discards	9	9	pass
+table	carriers that exist only when it runs	1	1	pass
+table	which nets to the eight the paper quotes	8	8	pass
+table	3.2 quotes 7.5% rather than 7.6%	True	True	pass
+table	and no longer says 7.6%	False	False	pass
+table	3.2 separates the nine from the net eight	True	True	pass
+table	units carrying R222C in any sample	14	14	pass
+table	which is a frequency of	0.059	0.059	pass
+table	3.2 gives that reading too	True	True	pass
+table	accessions the patient level collapsed	18	18	pass
+table	of which carry R222C	10	10	pass
+table	and the retained representative of two of their three patients does not	['HSV1|25926637|10', 'HSV1|ACC:KX|20', 'HSV1|ACC:KX|914']	['HSV1|25926637|10', 'HSV1|ACC:KX|20', 'HSV1|ACC:KX|914']	pass
+table	3.2 says the retained sample need not carry it	True	True	pass
+table	and no longer calls every discard a repeat of a counted carrier	False	False	pass
+table	calibration slope baseline:conservation_only|ridge	0.17	0.17	pass
+table	calibration slope baseline:frequency_only|ridge	0.06	0.06	pass
+table	calibration slope baseline:conservation_only|forest	0.02	0.02	pass
+table	calibration slope baseline:frequency_only|forest	0.49	0.49	pass
+table	3.6.2 names the estimator	True	True	pass
+table	and no longer attributes them to the feature set alone	False	False	pass
+table	the two degenerate Holm winners	['staged:stage4_plus_structure|forest', 'staged:stage5_plus_esm|forest']	['staged:stage4_plus_structure|forest', 'staged:stage5_plus_esm|forest']	pass
+table	3.6.2 names stage 4 as it is named in 3.6	True	True	pass
+table	and not as the full model with structure added	False	False	pass
+table	gene groups with a defined average precision	['HSV1:UL23', 'HSV1:UL30', 'HSV1:UL5', 'HSV1:UL52', 'HSV2:UL23']	['HSV1:UL23', 'HSV1:UL30', 'HSV1:UL5', 'HSV1:UL52', 'HSV2:UL23']	pass
+table	variants in the plotted groups	101	101	pass
+table	and the one left out is single-class	['HSV2:UL30']	['HSV2:UL30']	pass
+table	the Figure 3 caption says so	True	True	pass
+table	the recombinant record behind the 2.3-fold	1	1	pass
+table	its three non-foscarnet readings	[1.0, 1.0, 1.1]	[1.0, 1.0, 1.1]	pass
+table	so they are not all 1.0	2	2	pass
+table	and the foscarnet one is the 2.3	2.3	2.3	pass
+table	3.2 gives the range rather than a single value	True	True	pass
 table	P597L is flagged not_assessed	['not_assessed']	['not_assessed']	pass
 table	and it is the only such entry	1	1	pass
 table	2.3 does not file it under not observed	False	False	pass

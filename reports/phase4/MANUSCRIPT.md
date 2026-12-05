@@ -893,8 +893,8 @@ No-skill floor (prevalence): **0.731**.
 
 | Feature set | AP | Lift | P@95% recall | MCC @2× |
 | --- | --- | --- | --- | --- |
-| **Structure only (forest)** | **0.916** [0.853, 0.962] | **+0.185** | 0.790 | 0.15 |
-| Structure only (ridge) | 0.905 [0.834, 0.957] | +0.174 | 0.798 | 0.15 |
+| **Structure only (forest)** | **0.916** [0.855, 0.963] | **+0.185** | 0.790 | 0.15 |
+| Structure only (ridge) | 0.905 [0.836, 0.957] | +0.174 | 0.798 | 0.15 |
 | ESM-2 only | 0.848 | +0.116 | 0.728 | degenerate |
 | BLOSUM62 only (forest) | 0.802 | +0.071 | 0.722 | −0.10 |
 | Amino-acid properties only | 0.751 | +0.020 | 0.735 | 0.02 |
@@ -910,8 +910,8 @@ frequency features are near-constant on this set.
 
 Under multiplicity correction across the 21 comparisons — every model except
 the frequency baseline itself, which is the thing being compared against —
-**only 3 models beat frequency on average precision** (Holm-adjusted p < 0.05): the two
-structure-only variants, and the full model with ESM-2 added. Seven clear
+**five models beat frequency on average precision** (Holm-adjusted p < 0.05): the two
+structure-only variants, the full model with ESM-2 added under each estimator, and the full model without ESM-2 under a forest. Eight clear
 p < 0.05 uncorrected, so the correction is what separates a reportable result
 from a grid of near-misses. The protocol anticipated this in terms: "an uncorrected
 pairwise win on one split is not evidence of superiority."

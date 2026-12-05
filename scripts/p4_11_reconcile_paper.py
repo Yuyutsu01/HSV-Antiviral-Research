@@ -312,13 +312,18 @@ if _m:
     chk('abstract HSV1:UL23 AP',float(_m.group(1)),_gb['HSV1:UL23']['best_model_ap'],0.0006)
     chk('abstract HSV1:UL5 AP',float(_m.group(2)),_gb['HSV1:UL5']['best_model_ap'],0.0006)
     chk('abstract HSV1:UL52 AP',float(_m.group(3)),_gb['HSV1:UL52']['best_model_ap'],0.0006)
-_m=re.search(r'nucleoside analogues (\d\.\d+), nucleotide analogue '
-             r'(\d\.\d+), pyrophosphate analogue (\d\.\d+)',PAPERTEXT)
+# Each class is quoted against its own floor, since three of the four
+# floors are far above the fourth and the sentence reads as a comparison.
+_m=re.search(r'nucleoside analogues (\d\.\d+) against (\d\.\d+),'
+             r' nucleotide analogue (\d\.\d+) against (\d\.\d+),'
+             r' pyrophosphate analogue (\d\.\d+) against (\d\.\d+)',
+             PAPERTEXT)
 chk('3.6.1 quotes the drug-class APs',bool(_m),True)
 if _m:
-    for _i,_k in ((1,'nucleoside_analogue'),(2,'nucleotide_analogue'),
-                  (3,'pyrophosphate_analogue')):
+    for _i,_k in ((1,'nucleoside_analogue'),(3,'nucleotide_analogue'),
+                  (5,'pyrophosphate_analogue')):
         chk('3.6.1 %s AP'%_k,float(_m.group(_i)),_dc[_k]['best_model_ap'],0.0006)
+        chk('3.6.1 %s floor'%_k,float(_m.group(_i+1)),_dc[_k]['prevalence'],0.0006)
 _m=re.search(r'helicase\u2013primase inhibitors (\d\.\d+) against a (\d\.\d+) floor',PAPERTEXT)
 chk('3.6.1 quotes the HPI class figures',bool(_m),True)
 if _m:
@@ -1057,6 +1062,209 @@ chk('the caption splits them',
 chk('and no longer calls the whole strip not observed',
     'Substitutions never observed in circulating virus are placed in the'
     ' jittered strip' in PAPERTEXT,False)
+
+# ---------------------------------------------------------------------------
+# 3.2 and 3.6: the bracketed intervals, the drug-class caveat, and R222C
+# before the patient-level collapse.
+_s36=PAPERTEXT.split('### 3.6 ')[1].split('#### 3.6.1 ')[0]
+_s361=PAPERTEXT.split('#### 3.6.1 ')[1].split('#### 3.6.2 ')[0]
+
+# Table 12 quotes an interval beside two of its point estimates. The point
+# estimates were checked; the brackets were not, and both drifted.
+_mods=met['models']
+for _lab,_key in (('Structure only (forest)','baseline:structure_only|forest'),
+                  ('Structure only (ridge)','baseline:structure_only|ridge')):
+    _row=[c for c in cells(12) if c[0].replace('**','').strip()==_lab]
+    chk('T12 has a row for %s'%_lab,len(_row),1)
+    if not _row: continue
+    _m=re.search(r'\[([\d.]+), ([\d.]+)\]',_row[0][1])
+    chk('T12 %s quotes an interval'%_lab,bool(_m),True)
+    if _m:
+        _ci=_mods[_key]['ci95']['average_precision']
+        chk('T12 %s AP CI low'%_lab,float(_m.group(1)),round(_ci[0],3),0.0006)
+        chk('T12 %s AP CI high'%_lab,float(_m.group(2)),round(_ci[1],3),0.0006)
+
+# No other Table 12 row carries a bracket, so the two above are the whole of
+# what this check has to cover.
+chk('T12 rows carrying an interval',
+    sum(1 for c in cells(12) if '[' in c[1]),2)
+
+# 3.6: the table lists the single-group baselines only, and says so.
+chk('T12 lists the eight baselines',len(cells(12)),8)
+chk('and every row is a single-group baseline',
+    [c[0] for c in cells(12) if 'full model' in c[0].lower()
+     or 'stage' in c[0].lower()],[])
+chk('the caption says which models it holds',
+    'the eight single-group baselines' in PAPERTEXT,True)
+
+# 3.6: the Holm count, which three companion documents had stale.
+_cmp=[(k,v['vs_frequency_ap']) for k,v in _mods.items()
+      if v.get('vs_frequency_ap')]
+chk('model-versus-baseline comparisons',len(_cmp),21)
+chk('models beating frequency after Holm',
+    sum(1 for _,v in _cmp if v['significant_after_holm']),5)
+chk('and clear uncorrected',sum(1 for _,v in _cmp if v['p_two_sided']<0.05),8)
+chk('3.6 says five',
+    '**five\nmodels beat frequency on average precision**'.replace('\n',' ')
+    in PAPERTEXT,True)
+
+# 3.6.1: the drug classes group by the drugs tested, not by the label, and the
+# one variant that makes the difference visible is named.
+_hpi=_dc['helicase_primase_inhibitor']
+chk('the frequency baseline on the HPI subset',_hpi['frequency_ap'],0.5929,
+    0.0006)
+chk('which is above the structure model there',
+    _hpi['frequency_ap']>_hpi['best_model_ap'],True)
+chk('and 3.6.1 says so',
+    'the frequency baseline reaches 0.593, marginally above the structure'
+    ' model' in _s361,True)
+_msrc={(r['virus'],r['gene'],r['aa_change']):r for r in mas}
+_hpivars=[r for r in mod if r['tier']=='A'
+          and any(d in (_msrc.get((r['virus'],r['gene'],r['aa_change']),{})
+                        .get('drugs_tested','') or '')
+                  for d in ('Amenamevir','Pritelivir'))]
+chk('3.6.1 says what the classes group',
+    'These classes group the variants by the drugs they were tested'
+    ' against, not the labels.' in _s361,True)
+chk('and that the label is the maximum over every drug',
+    'while its label stays the maximum fold change over every drug'
+    in _s361,True)
+chk('variants in the HPI class',len(_hpivars),_hpi['n'])
+chk('of which outside UL5 and UL52',
+    sorted((r['gene'],r['aa_change']) for r in _hpivars
+           if r['gene'] not in ('UL5','UL52')),[('UL23','R163H')])
+_r163=[r for r in _rawall.values() if r['status'].strip()=='A'
+       and _nk(r['virus'])=='HSV1' and r['gene'].strip()=='UL23'
+       and r['aa_change'].strip()=='R163H']
+_hpivals=sorted(v for r in _r163 for v in
+                (r.get('Amenamevir','').strip(),r.get('Pritelivir','').strip())
+                if v)
+chk("R163H's helicase-primase readings",_hpivals,['1.6','1.7'])
+chk('both below the two-fold threshold',
+    all(float(v)<2.0 for v in _hpivals),True)
+chk('3.6.1 names it and its values',
+    'HSV-1 UL23 R163H, which enters as a positive on a 324-fold ganciclovir'
+    ' value while the two helicase' in _s361
+    and '1.7-fold for amenamevir and 1.6-fold for pritelivir' in _s361,True)
+
+# 3.2: the pre-collapse frequency, recomputed rather than quoted from a
+# superseded run. The patient level is switched off and the extractor rerun.
+import importlib,sys
+sys.path.insert(0,'scripts')
+_ex=importlib.import_module('p1_03_extract')
+_meta=_ex.parse_metadata()
+_recs,_qc,_nt=_ex.extract()
+def _r222(kept):
+    u=[(a,g['UL23']) for (v,a),g in kept.items()
+       if v=='HSV1' and 'UL23' in g]
+    return len(u),sum(1 for _,aa in u if len(aa)>=222 and aa[221]=='C'),\
+           {a for a,aa in u if len(aa)>=222 and aa[221]=='C'}
+_kept_on,_=_ex.deduplicate(_recs,_meta)
+_orig=_ex.patient_groups
+_ex.patient_groups=lambda r,m: {}
+try: _kept_off,_=_ex.deduplicate(_recs,_meta)
+finally: _ex.patient_groups=_orig
+_n_on,_c_on,_set_on=_r222(_kept_on)
+_n_off,_c_off,_set_off=_r222(_kept_off)
+chk('HSV-1 UL23 isolates analysed',_n_on,239)
+chk('R222C carriers among them',_c_on,11)
+chk('HSV-1 UL23 isolates without the patient collapse',_n_off,253)
+chk('R222C carriers among those',_c_off,19)
+chk('the pre-collapse frequency',round(_c_off/_n_off,3),0.075,0.0006)
+chk('carriers the patient level discards',len(_set_off-_set_on),9)
+chk('carriers that exist only when it runs',len(_set_on-_set_off),1)
+chk('which nets to the eight the paper quotes',
+    len(_set_off-_set_on)-len(_set_on-_set_off),_c_off-_c_on)
+chk('3.2 quotes 7.5% rather than 7.6%',
+    '19 carriers among 253 HSV-1 UL23 isolates, or 7.5%, against 11 among'
+    ' 239, or 4.6%' in PAPERTEXT,True)
+chk('and no longer says 7.6%','7.6%' in PAPERTEXT,False)
+chk('3.2 separates the nine from the net eight',
+    'Nine of the 19 are discarded by it' in PAPERTEXT
+    and 'Nine lost against one gained is the eight.' in PAPERTEXT,True)
+
+# 3.2: counting a unit as a carrier when any of its samples carries R222C.
+_groups=_ex.patient_groups(_recs,_meta)
+def _res(a):
+    g=_recs.get(('HSV1',a))
+    return g['UL23'][221] if g and 'UL23' in g and len(g['UL23'])>=222 else None
+_anyc=0
+for (v,a),g in _kept_on.items():
+    if v!='HSV1' or 'UL23' not in g: continue
+    _p=_groups.get((v,a))
+    _sibs=[a] if _p is None else [x for (vv,x),pp in _groups.items()
+                                  if vv==v and pp==_p]
+    if any(_res(x)=='C' for x in _sibs): _anyc+=1
+chk('units carrying R222C in any sample',_anyc,14)
+chk('which is a frequency of',round(_anyc/_n_on,3),0.059,0.0006)
+chk('3.2 gives that reading too',
+    'gives 14 of 239, or 5.9%' in PAPERTEXT,True)
+_pc=R('data/interim/patient_collapse.tsv')
+chk('accessions the patient level collapsed',len(_pc),18)
+chk('of which carry R222C',
+    sum(1 for r in _pc if _res(r['dropped_accession'])=='C'),10)
+chk('and the retained representative of two of their three patients does not',
+    sorted({r['patient_key'] for r in _pc
+            if _res(r['dropped_accession'])=='C'
+            and _res(r['kept_representative'])!='C'}),
+    ['HSV1|25926637|10','HSV1|ACC:KX|20','HSV1|ACC:KX|914'])
+chk('3.2 says the retained sample need not carry it',
+    'the retained sample is the lowest accession of the group rather than the'
+    ' one carrying the substitution' in PAPERTEXT,True)
+chk('and no longer calls every discard a repeat of a counted carrier',
+    'The carriers removed were repeat samples of patients already counted,'
+    ' not independent carriers.' in PAPERTEXT,False)
+
+# 3.6.2: the dispersion readings are of the ridge fits.
+for _k,_want in (('baseline:conservation_only|ridge',0.17),
+                 ('baseline:frequency_only|ridge',0.06),
+                 ('baseline:conservation_only|forest',0.02),
+                 ('baseline:frequency_only|forest',0.49)):
+    chk('calibration slope %s'%_k,
+         round(_mods[_k]['calibration']['slope'],2),_want,0.0006)
+chk('3.6.2 names the estimator',
+    'readings are of the ridge fits of those two feature sets; the forest fits'
+    ' of the same two behave differently, at slopes of 0.02 and 0.49' in
+    PAPERTEXT,True)
+chk('and no longer attributes them to the feature set alone',
+    "Conservation's slope is 0.17" in PAPERTEXT,False)
+
+# 3.6.2: stage 4 is named the same way in both places it appears.
+chk('the two degenerate Holm winners',
+    sorted(k for k,v in _cmp if v['significant_after_holm']
+           and _mods[k]['threshold_degenerate']),
+    ['staged:stage4_plus_structure|forest','staged:stage5_plus_esm|forest'])
+chk('3.6.2 names stage 4 as it is named in 3.6',
+    'the full model without ESM-2 and the full model with ESM-2 added, both'
+    ' under a random forest' in PAPERTEXT,True)
+chk('and not as the full model with structure added',
+    'the full model with structure added' in PAPERTEXT,False)
+
+# Figure 3A plots five of the six gene groups, and the caption says why.
+chk('gene groups with a defined average precision',
+    sorted(k for k,v in _gb.items() if 'best_model_ap' in v),
+    sorted(_fig['figure3A']))
+chk('variants in the plotted groups',
+    sum(v['n'] for k,v in _gb.items() if 'best_model_ap' in v),101)
+chk('and the one left out is single-class',
+    [k for k,v in _gb.items() if 'best_model_ap' not in v],['HSV2:UL30'])
+chk('the Figure 3 caption says so',
+    'HSV-2 UL30 is omitted: all 18 of its variants are positive' in PAPERTEXT,
+    True)
+
+# 3.2: R41H's other three readings are not all 1.0.
+_brun=[r for r in _rawall.values() if r['status'].strip()=='A'
+       and _nk(r['virus'])=='HSV1' and r['gene'].strip()=='UL23'
+       and r['aa_change'].strip()=='R41H'
+       and 'srep29903' in r.get('ref_doi','')]
+chk('the recombinant record behind the 2.3-fold',len(_brun),1)
+_vals=sorted(float(_brun[0][d]) for d in
+             ('Aciclovir','Penciclovir','Brivudine') if _brun[0][d].strip())
+chk("its three non-foscarnet readings",_vals,[1.0,1.0,1.1])
+chk('so they are not all 1.0',len(set(_vals)),2)
+chk('and the foscarnet one is the 2.3',float(_brun[0]['Foscarnet']),2.3)
+chk('3.2 gives the range rather than a single value',
+    'other three drugs sit between 1.0- and 1.1-fold' in PAPERTEXT,True)
 
 # 2.3: P597L is flagged not_assessed, which is its own band and its own flag.
 _p597=[r for r in rec if r['aa_change']=='P597L']

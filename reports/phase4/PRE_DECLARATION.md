@@ -113,8 +113,9 @@ two parts:
    model on the declared metrics from the saved out-of-fold predictions — the
    same fits, scored as declared — and the headline changes materially: under
    position blocks on the primary set, 8 of 22 models cleared the Phase 3
-   criterion, but only **2 of 21** beat the frequency baseline on average
-   precision after Holm correction. Both are structure-only.
+   criterion, but only **5 of 21** beat the frequency baseline on average
+   precision after Holm correction: the two structure-only models, the two
+   full models, and the full model without ESM-2 under a forest.
 3. **Multiplicity was uncorrected in Phase 3.** Added in Phase 4. This is the
    single change that most reduced the apparent result, and the protocol
    anticipated it in terms: "an uncorrected pairwise win on one split is not
@@ -132,8 +133,8 @@ two parts:
    probabilities and a Brier score is undefined for them. Fitting a calibrator
    on the same out-of-fold predictions used for evaluation would leak. The
    regression calibration — slope and intercept of observed on predicted — is
-   reported instead. The three models that survive multiplicity correction have
-   slopes of 0.77, 0.95 and 1.20; the failing feature sets have slopes near zero
+   reported instead. The five models that survive multiplicity correction have
+   slopes of 0.73, 0.77, 0.95, 0.96 and 1.20; the failing feature sets have slopes near zero
    (frequency 0.06, conservation 0.17), which is a near-constant prediction
    rather than a miscalibrated one.
 6. **Bootstrap intervals cover four metrics, not every figure.** The protocol

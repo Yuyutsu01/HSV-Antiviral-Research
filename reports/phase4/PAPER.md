@@ -940,33 +940,52 @@ Table 9: Assessment of HSV-1 variant frequency, source dependence, and phenotype
 | UL23 R41H | 0.050 | 12 | 5 | 0.33 | 0.0381 | 2.3× | Sound frequency, phenotype does not hold up |
 
 R222C is the entry that would have mattered most: 98-fold resistance at an
-apparent 7.6% frequency would have been a surveillance finding. It is not. The
+apparent 7.5% frequency would have been a surveillance finding. It is not. The
 98-fold is the aciclovir value from a laboratory-selected strain [48]; the
-catalogue's clinical-isolate records for the same substitution give 7.1-fold and
-9.8-fold [49] and 25-fold [50], with a further record reporting a qualitative
-resistant call [51]. Here and in the two substitutions that follow, the
-phenotype values are the ones the catalogue records against each study and were
-not read from the papers themselves; the studies are cited directly so that any
-one of them can be checked, and Section 2.3 states how far that check was taken
-for the entries named in Section 3.1. The substitution is genuinely
-resistance-associated. What fails is the frequency. Patient-level collapse reduced it from 19 carriers to 11
-and from 7.6% to 4.6%, and 8 of the 11 remaining carriers come from a single
-submission; dropping that submission takes the frequency to 1.3%.
+catalogue's clinical-isolate records for the same substitution give 7.1-fold
+and 9.8-fold [49] and 25-fold [50], with a further record reporting a
+qualitative resistant call [51]. Here and in the two substitutions that follow,
+the phenotype values are the ones the catalogue records against each study and
+were not read from the papers themselves; the studies are cited directly so
+that any one of them can be checked, and Section 2.3 states how far that check
+was taken for the entries named in Section 3.1. The substitution is genuinely
+resistance-associated. What fails is the frequency. Patient-level collapse
+reduced it from 19 carriers to 11 and from 7.5% to 4.6%, and 8 of the 11
+remaining carriers come from a single submission; dropping that submission
+takes the frequency to 1.3%.
 
 The obvious challenge to that verdict is that de-duplication discarded real
 carriers. It did, and every discard is documented accession by accession.
-Before patient-level collapse R222C had 19 carriers at 7.6%; the collapse
-removed eight of them and left 11 at 4.6%. The submission that dominates R222C
-contributes ten serial isolates from a single patient, carrying strain names of
-the form `10-1-2`, `10-6-1`, `10-6-2`, `10-7-1` and `10-11-3`. That sampling
-pattern is invisible to the two earlier de-duplication levels: each sample is a
-distinct sequence under a distinct strain name, so neither sequence-identity
-nor strain-name collapse removes it, and a single heavily sampled patient can
-therefore manufacture an apparently polymorphic allele. **The carriers removed
-were repeat samples of patients already counted, not independent carriers.**
-The patient grouping is inferred from a naming convention rather than stated by
-submitters, so every collapse is listed in `data/interim/patient_collapse.tsv`
-and a reader who rejects the grouping can reverse it and recompute.
+Re-running the de-duplication with the patient level switched off gives 19
+carriers among 253 HSV-1 UL23 isolates, or 7.5%, against 11 among 239, or 4.6%,
+with it. The net change of eight is not the number of carriers the patient
+level discarded. Nine of the 19 are discarded by it, seven from one submission
+— `10-7-1`, `10-6-1`, `10-1-2`, `10-6-2`, `10-11-3`, `5-1-1` and `5-4-2` — and
+two, `914-H2` and `914-Y2`, from another. One carrier, `INV-25B`, exists only
+because the collapse runs: sequence-identity is registered after the patient
+level, so an isolate the patient level drops never enters the registry, and a
+later isolate identical to it survives instead of being removed as a duplicate.
+Nine lost against one gained is the eight.
+
+The sampling pattern behind those nine is invisible to the two earlier
+de-duplication levels: each sample is a distinct sequence under a distinct
+strain name, so neither sequence-identity nor strain-name collapse removes it,
+and a single heavily sampled patient can therefore manufacture an apparently
+polymorphic allele. The patient behind five of those nine, whose samples carry
+strain names of the form `10-1-2`, `10-6-1`, `10-6-2`, `10-7-1` and `10-11-3`,
+contributes 11 isolates in all.
+
+**Every patient is counted once, but the retained sample is the lowest
+accession of the group rather than the one carrying the substitution, and for
+two of these three patients it does not carry it.** R222C therefore loses not
+only repeat samples of patients already counted as carriers — which is what
+patient 5's two discards are — but the whole of two patients' carriage.
+Counting a unit as a carrier when any of its samples carries R222C gives 14 of
+239, or 5.9%, which is still below the uncollapsed 7.5% and still concentrated
+in one submission, so the verdict does not turn on the choice. The patient
+grouping is inferred from a naming convention rather than stated by submitters,
+so every collapse is listed in `data/interim/patient_collapse.tsv` and a reader
+who rejects the grouping can reverse it and recompute.
 
 R176Q needs less discussion: all four carriers come from one submission, its
 leave-one-study-out frequency is zero, and a frequency that vanishes when one
@@ -982,12 +1001,12 @@ brivudine 1.0-fold [52]. Inagaki et al., also in a recombinant background, give
 aciclovir 0.8-fold [53].
 
 **The 2.3-fold that put R41H in this table is the foscarnet value of Brunnemann
-et al. [52].** Foscarnet is a pyrophosphate analogue that inhibits the viral DNA
-polymerase directly and requires no activation by thymidine kinase, so a UL23
-substitution has no mechanism by which to shift it; a 2.3-fold reading on an
-assay whose other three drugs sit at 1.0-fold is better read as the assay's own
-dispersion. For aciclovir — the drug UL23 does activate — the three studies
-agree on 0.8 to 1.0-fold.
+et al. [52].** Foscarnet is a pyrophosphate analogue that inhibits the viral
+DNA polymerase directly and requires no activation by thymidine kinase, so a
+UL23 substitution has no mechanism by which to shift it; a 2.3-fold reading on
+an assay whose other three drugs sit between 1.0- and 1.1-fold is better read
+as the assay's own dispersion. For aciclovir — the drug UL23 does activate —
+the three studies agree on 0.8 to 1.0-fold.
 
 This is the cost of the maximum-over-drugs rule declared in Section 2.3, and
 R41H is the case where it bites. The rule is kept because the first aim's
@@ -1165,12 +1184,12 @@ flatters the result is precisely what pre-declaration exists to prevent. The
 consequence is that **average precision must be read against its floor**, and
 the lift over that floor is the number that carries meaning (Table 12).
 
-Table 12: The out-of-fold performance on the primary tier A set (119 variants) of the position-block cross-validation
+Table 12: The out-of-fold performance of the eight single-group baselines on the primary tier A set (119 variants) under position-block cross-validation, ordered by average precision. The staged models are not listed here; the three of them that survive multiplicity correction are named in the paragraphs below.
 
 | Feature set | AP | Lift | P@95% recall | MCC @2× |
 | --- | --- | --- | --- | --- |
-| **Structure only (forest)** | **0.916** [0.853, 0.962] | **+0.185** | 0.790 | 0.15 |
-| Structure only (ridge) | 0.905 [0.834, 0.957] | +0.174 | 0.798 | 0.15 |
+| **Structure only (forest)** | **0.916** [0.855, 0.963] | **+0.185** | 0.790 | 0.15 |
+| Structure only (ridge) | 0.905 [0.836, 0.957] | +0.174 | 0.798 | 0.15 |
 | ESM-2 only (ridge) | 0.848 | +0.116 | 0.728 | degenerate |
 | BLOSUM62 only (forest) | 0.798 | +0.067 | 0.722 | −0.10 |
 | Amino-acid properties only (ridge) | 0.751 | +0.020 | 0.735 | 0.02 |
@@ -1261,9 +1280,22 @@ group the interval spans most of the available range, and the honest reading is
 that UL5 is uninformative rather than that the feature failed there. The
 unresolved-site explanation is established for UL52 alone.
 
-The same pattern appears by drug mechanism class: nucleoside analogues 0.916,
-nucleotide analogue 0.927, pyrophosphate analogue 0.875, but
-**helicase–primase inhibitors 0.592 against a 0.571 floor**.
+The same pattern appears by drug mechanism class, read against each class's own
+floor: nucleoside analogues 0.916 against 0.731, nucleotide analogue 0.927
+against 0.828, pyrophosphate analogue 0.875 against 0.677, but
+**helicase–primase inhibitors 0.592 against a 0.571 floor**. On that subset the
+frequency baseline reaches 0.593, marginally above the structure model, which
+is the only group in the study where it does.
+
+**These classes group the variants by the drugs they were tested against, not
+the labels.** A variant enters a class if any drug of that class appears in its
+tested set, while its label stays the maximum fold change over every drug, as
+Section 2.3 declares. The helicase–primase group of 14 is 7 HSV-1 UL5 and 6
+HSV-1 UL52 variants plus HSV-1 UL23 R163H, which enters as a positive on a
+324-fold ganciclovir value while the two helicase–primase readings recorded for
+it, 1.7-fold for amenamevir and 1.6-fold for pritelivir, are both susceptible.
+The row therefore bounds what the structural feature does on variants tested
+against these drugs; it is not a per-drug-class phenotype.
 
 This is mechanistically coherent rather than a curiosity. The feature is
 distance to a bound ligand, and where no ligand defines the site the feature
@@ -1281,7 +1313,9 @@ baseline, each against that gene's positive-class prevalence, which is the
 no-skill floor. The dagger marks UL52, the one gene with no ligand-resolved
 active site, where the distance feature has nothing to measure; UL5 scores just
 as poorly but does have a resolved site, so its row is not explained by the
-flag. (**B**) Average-precision lift over the test-set floor for each feature
+flag. HSV-2 UL30 is omitted: all 18 of its variants are positive, so average
+precision is 1.0 and carries no information, which leaves 101 of the 119 in the
+panel. (**B**) Average-precision lift over the test-set floor for each feature
 group across the five temporal hold-outs, training on substitutions first
 characterised before the cut-off year and testing on those characterised after.
 Structure is the best feature group at every cut-off.
@@ -1303,22 +1337,24 @@ and a near-constant prediction, having almost no variance, would give a *large*
 slope rather than a small one. The small slopes therefore mean something else:
 that the prediction moves without the observation following it.
 
-**Conservation is the near-constant one; frequency is the opposite.**
-Conservation's slope is 0.17 and its predicted scores have a standard deviation
-of 0.15 against 0.76 in the observed values, so it genuinely barely moves — a
-near-constant prediction dressed as a model. Frequency's slope is 0.06, but its
-predictions are the **most** dispersed of any model here, with a standard
-deviation of 0.82 and a range from −8.0 to +1.0 over just 17 distinct values,
-against observed values that never fall below −0.05. It is not predicting
-nothing; it is swinging violently on a three-feature set that carries one bit
-(Section 3.8.4), and the ridge extrapolates far outside the observed range on
-the handful of variants that are actually seen in circulation. Either failure
-makes the model unusable at a threshold, but only one of them is the failure the
-phrase "predicting almost nothing" describes.
+**Conservation is the near-constant one; frequency is the opposite.** Both
+readings are of the ridge fits of those two feature sets; the forest fits of
+the same two behave differently, at slopes of 0.02 and 0.49. Conservation's
+ridge slope is 0.17 and its predicted scores have a standard deviation of 0.15
+against 0.76 in the observed values, so it genuinely barely moves — a
+near-constant prediction dressed as a model. Frequency's ridge slope is 0.06,
+but its predictions are the **most** dispersed of any model here, with a
+standard deviation of 0.82 and a range from −8.0 to +1.0 over just 17 distinct
+values, against observed values that never fall below −0.05. It is not
+predicting nothing; it is swinging violently on a three-feature set that
+carries one bit (Section 3.8.4), and the ridge extrapolates far outside the
+observed range on the handful of variants that are actually seen in
+circulation. Either failure makes the model unusable at a threshold, but only
+one of them is the failure the phrase "predicting almost nothing" describes.
 
 The sharpest illustration is that models can be in both groups at once. Two of
 the five that beat the frequency baseline on average precision after Holm
-correction — the full model with structure added and the full model with ESM-2
+correction — the full model without ESM-2 and the full model with ESM-2
 added, both under a random forest — are simultaneously among the eight that
 predict a single class at the threshold. They rank significantly better than the
 baseline and decide nothing.
@@ -2057,7 +2093,7 @@ Table 22: Released artefacts
 | Selection alignment sensitivity | `reports/phase2/selection_msa_check.json` | pN/pS re-derived under the codon-aware alignment, per gene and for the Aim 2 contrast, with the pairwise control that reproduces the committed values |
 | Re-query check | `reports/phase4/requery_check.json` | The frozen queries re-run after the freeze, with the counts beside the frozen ones and what relaxing the length bound would admit |
 | Label provenance | `data/release/tier_provenance_table.tsv` | One row per tier A label: the maximum fold change over all contributing records and over engineered records only, which record and drug each came from, and whether the 2× call differs between them |
-| Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates, the 41 common unphenotyped substitutions and Table 9’s three apparent circulating resistance alleles — 168 rows, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
+| Primary-reference trace | `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates, the 41 common unphenotyped substitutions and Table 9's three apparent circulating resistance alleles — 168 rows, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
 | Figure source values | `reports/phase4/figures/figure_data.json` | Every plotted value for all three figures, so each panel can be checked against its source |
 | Pipeline | `scripts/` | 33 files: 30 analysis stages driven in order by `scripts/run_all.py` from a clean checkout under a fixed seed, plus that driver, one unit test and `trace.py`, a reading tool for checking a claim against the records behind it |
 
