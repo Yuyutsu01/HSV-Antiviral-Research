@@ -166,9 +166,9 @@ determinations.**
 | `not_observed` | 515 | Looked for in the 160 to 300 isolates covering that position and not found |
 | `not_assessed` | 1 | No coverage at that position: no evidence of absence, as distinct from evidence of absence |
 | `consistent_rare` | 60 | Rare in circulation, as a resistance determinant should be |
-| `unphenotyped_but_common` | 41 | Common in circulation, no measured fold change. The group most in need of phenotyping |
+| `unphenotyped_but_common` | 41 | Between 1% and 50% in circulation, no measured fold change. The group most in need of phenotyping. Eight further substitutions exceed 1% with no fold change on record, but are above 50% and so flagged `reference_artifact` |
 | `reference_artifact` | 10 | Majority allele with no measured resistance: the reference sequence, not the virus, is the outlier |
-| `reclassify_as_polymorphism` | 7 | Catalogued as resistance-associated, common in circulation, fold change below threshold |
+| `reclassify_as_polymorphism` | 7 | Catalogued as resistance-associated, between 1% and 50% in circulation, fold change at or below threshold. The upper bound matters: HSV-1 UL23 N23S and K36E sit at 91% with a fold change of 1 and are `reference_artifact`, not candidates |
 | `consistent_with_resistance` | 6 | Rare and phenotypically resistant |
 | `circulating_resistance_allele` | 3 | Common **and** phenotypically resistant. **Two fail ascertainment, one fails on phenotype** — see below |
 | `majority_allele_with_measured_resistance` | 1 | Majority allele with a measured fold change above threshold |

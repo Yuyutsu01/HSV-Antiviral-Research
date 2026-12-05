@@ -367,16 +367,52 @@ chk('HSV-2 UL30 runs higher than HSV-1 UL23',
     float(_sel[('HSV2','UL30')]['pN_pS'])>float(_sel[('HSV1','UL23')]['pN_pS']),
     True)
 
-# 3.1: "common" is >10% in the pipeline (freq_common), so the 41 are described
-# by the 1% threshold they actually meet.
-chk('the abstract describes the 41 by the 1% threshold',
-    '41 exceed 1% yet carry no measured fold change in the catalogue' in _abs,
-    True)
+# 3.1: the flag is bounded at both ends (p2_01_reclassification.py:85 admits
+# only the common and uncommon polymorphism bands), so the prose must be too.
+# "common" is >10% here, and "above 1%" alone describes 49 entries, not 41.
+chk('the abstract bounds the 41 at both ends',
+    '41 lie between 1% and 50% yet carry no measured fold change in the '
+    'catalogue' in _abs,True)
+_nofc=[r for r in rec if r['observed']=='1' and not r['max_fold_change'].strip()
+       and float(r['frequency'])>0.01]
+chk('entries above 1% with no numeric fold change',len(_nofc),49)
 _41=[r for r in rec if r['flag']=='unphenotyped_but_common']
+chk('of those, the ones at or below 50% are the 41',
+    sum(1 for r in _nofc if float(r['frequency'])<=0.50),41)
+_key=lambda r:(r['virus'],r['gene'],r['aa_change'])
+chk('and that set is exactly the flagged one',
+    sorted(_key(r) for r in _nofc if float(r['frequency'])<=0.50),
+    sorted(_key(r) for r in _41))
+chk('the other eight are majority alleles, flagged reference_artifact',
+    sorted({r['flag'] for r in _nofc if float(r['frequency'])>0.50}),
+    ['reference_artifact'])
 chk('all 41 exceed 1%',
     all(float(r['frequency'])>0.01 for r in _41) and len(_41)==41,True)
 chk('but only 13 of them exceed the 10% common threshold',
     sum(1 for r in _41 if float(r['frequency'])>0.10),13)
+# The upper bound is load-bearing for the reclassification flag too: these two
+# satisfy "above 1% with a fold change at or below 2x" and are not candidates.
+_loose=[r for r in rec if r['observed']=='1' and float(r['frequency'])>0.01
+        and r['max_fold_change'].strip()
+        and float(r['max_fold_change'])<=2.0
+        and r['flag']!='reclassify_as_polymorphism']
+chk('the 50% bound excludes two majority alleles from reclassification',
+    sorted(r['aa_change'] for r in _loose),['K36E','N23S'])
+chk('and both are above 50%',
+    all(float(r['frequency'])>0.50 for r in _loose),True)
+
+# 3.6.2: the 0.31 ceiling holds on the primary set. The secondary all-tiers set
+# reaches 0.4377, which is why the abstract has to say which set it means.
+chk('the abstract scopes the MCC ceiling to the primary set',
+    'no model exceeded 0.31 on the 119 variants that carry engineered evidence'
+    in _abs,True)
+_sec=J('reports/phase4/metrics_summary.json')['label_sets'][
+    'secondary_all_tiers']['schemes']
+_secmcc=max(v['mcc_at_2x'] for sv in _sec.values()
+            for v in sv['models'].values() if v['mcc_at_2x'] is not None)
+chk('the secondary set exceeds that ceiling, so the scope is needed',
+    _secmcc>0.31,True)
+chk('the secondary ceiling is 0.4377',round(_secmcc,4),0.4377,0.00006)
 
 # ---- prose claims with no table behind them
 import sys as _sys

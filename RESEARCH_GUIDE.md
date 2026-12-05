@@ -424,9 +424,9 @@ Each entry also receives an interpretive flag:
 | Flag | n | What it means |
 | --- | --- | --- |
 | `consistent_rare` | 60 | Rare, as a resistance determinant should be |
-| **`unphenotyped_but_common`** | **41** | Above 1% in circulation, never phenotyped |
+| **`unphenotyped_but_common`** | **41** | Between 1% and 50% in circulation, never phenotyped |
 | `reference_artifact` | 10 | Majority allele, no measured resistance |
-| **`reclassify_as_polymorphism`** | **7** | Catalogued as resistance-associated, above 1%, fold change ≤ 2× |
+| **`reclassify_as_polymorphism`** | **7** | Catalogued as resistance-associated, between 1% and 50%, fold change ≤ 2× |
 | `consistent_with_resistance` | 6 | Rare *and* phenotypically resistant |
 | `circulating_resistance_allele` | 3 | Common and resistant — all three fail on inspection |
 | `majority_allele_with_measured_resistance` | 1 | HSV-2 UL23 G39E, 79% frequency, 2.4× |

@@ -21,8 +21,8 @@ virus and 515 were sought and not found, the remaining one lying outside the
 aligned genes and so unassessed. Eleven are the majority allele, so the
 reference sequence carries the minority residue there, and a further fifteen
 exceed 10%. Seven entries meet our criteria for reclassification as
-polymorphisms, and 41 exceed 1% yet carry no measured fold change in the
-catalogue, which makes them the clearest priority for assay work. Three
+polymorphisms, and 41 lie between 1% and 50% yet carry no measured fold change
+in the catalogue, which makes them the clearest priority for assay work. Three
 substitutions initially resembled circulating resistance alleles; two are
 artefacts of per-submission contribution, and the third is a sound 5%
 polymorphism rejected on drug mechanism. Among the 241 substitutions carrying a
@@ -40,8 +40,8 @@ against a 0.731 no-skill floor), but the signal is concentrated in thymidine
 kinase (0.988) and absent for helicase (0.583) and primase (0.444); only for
 primase is the active site demonstrably unresolved. The best-ranking model
 reached a Matthews correlation of just 0.15 at the pre-declared two-fold
-threshold, and no model exceeded 0.31. Good ranking did not translate into
-usable decisions.
+threshold, and no model exceeded 0.31 on the 119 variants that carry engineered
+evidence. Good ranking did not translate into usable decisions.
 
 **Keywords:** herpes simplex virus; antiviral resistance; allele frequency;
 thymidine kinase; DNA polymerase; helicase–primase; aciclovir; pritelivir;
@@ -731,9 +731,9 @@ Table 6: The interpretive flags for the catalogued substitutions in this study
 | `not_observed` | 515 | Sought in the isolates covering that position and absent |
 | `not_assessed` | 1 | No isolate covers that position, so absence cannot be asserted |
 | `consistent_rare` | 60 | Rare, as a resistance determinant should be |
-| `unphenotyped_but_common` | 41 | Above 1% in circulation, no numeric fold change on record |
+| `unphenotyped_but_common` | 41 | Between 1% and 50% in circulation, no numeric fold change on record |
 | `reference_artifact` | 10 | Majority allele, no measured resistance |
-| `reclassify_as_polymorphism` | 7 | Catalogued as resistance-associated, above 1%, fold change at or below 2× |
+| `reclassify_as_polymorphism` | 7 | Catalogued as resistance-associated, between 1% and 50%, fold change at or below 2× |
 | `consistent_with_resistance` | 6 | Rare and phenotypically resistant |
 | `circulating_resistance_allele` | 3 | Between 1% and 50%, fold change above 2× — all three fail on inspection |
 | `majority_allele_with_measured_resistance` | 1 | Above 50% and above 2×: HSV-2 UL23 G39E, at 79% and 2.4× |

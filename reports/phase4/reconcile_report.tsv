@@ -275,9 +275,18 @@ table	abstract names the highest MCC reached	0.31	0.3075	pass
 table	the abstract scopes the pN/pS contrast to HSV-1	True	True	pass
 table	HSV-2 UL23 is unreliable, so the contrast could not be run there	0	0	pass
 table	HSV-2 UL30 runs higher than HSV-1 UL23	True	True	pass
-table	the abstract describes the 41 by the 1% threshold	True	True	pass
+table	the abstract bounds the 41 at both ends	True	True	pass
+table	entries above 1% with no numeric fold change	49	49	pass
+table	of those, the ones at or below 50% are the 41	41	41	pass
+table	and that set is exactly the flagged one	[('HSV1', 'UL23', 'A192V'), ('HSV1', 'UL23', 'C6G'), ('HSV1', 'UL23', 'D286E'), ('HSV1', 'UL23', 'G240E'), ('HSV1', 'UL23', 'G251C'), ('HSV1', 'UL23', 'L42P'), ('HSV1', 'UL23', 'N376H'), ('HSV1', 'UL23', 'N376P'), ('HSV1', 'UL23', 'P268T'), ('HSV1', 'UL23', 'R281Q'), ('HSV1', 'UL23', 'V267L'), ('HSV1', 'UL30', 'A1099T'), ('HSV1', 'UL30', 'A1203T'), ('HSV1', 'UL30', 'A1204T'), ('HSV1', 'UL30', 'A562T'), ('HSV1', 'UL30', 'A646T'), ('HSV1', 'UL30', 'E1104D'), ('HSV1', 'UL30', 'E70D'), ('HSV1', 'UL30', 'N425T'), ('HSV1', 'UL30', 'P1124H'), ('HSV1', 'UL30', 'P1199Q'), ('HSV1', 'UL30', 'P875S'), ('HSV1', 'UL30', 'R674H'), ('HSV1', 'UL30', 'S1113C'), ('HSV1', 'UL30', 'S1123L'), ('HSV2', 'UL23', 'A215T'), ('HSV2', 'UL23', 'A27T'), ('HSV2', 'UL23', 'L140F'), ('HSV2', 'UL23', 'N78D'), ('HSV2', 'UL23', 'R220K'), ('HSV2', 'UL23', 'R26H'), ('HSV2', 'UL23', 'S29A'), ('HSV2', 'UL30', 'D676G'), ('HSV2', 'UL30', 'D708N'), ('HSV2', 'UL30', 'E139K'), ('HSV2', 'UL30', 'E678G'), ('HSV2', 'UL30', 'G12R'), ('HSV2', 'UL30', 'G324E'), ('HSV2', 'UL30', 'P37L'), ('HSV2', 'UL30', 'T801P'), ('HSV2', 'UL30', 'T903M')]	[('HSV1', 'UL23', 'A192V'), ('HSV1', 'UL23', 'C6G'), ('HSV1', 'UL23', 'D286E'), ('HSV1', 'UL23', 'G240E'), ('HSV1', 'UL23', 'G251C'), ('HSV1', 'UL23', 'L42P'), ('HSV1', 'UL23', 'N376H'), ('HSV1', 'UL23', 'N376P'), ('HSV1', 'UL23', 'P268T'), ('HSV1', 'UL23', 'R281Q'), ('HSV1', 'UL23', 'V267L'), ('HSV1', 'UL30', 'A1099T'), ('HSV1', 'UL30', 'A1203T'), ('HSV1', 'UL30', 'A1204T'), ('HSV1', 'UL30', 'A562T'), ('HSV1', 'UL30', 'A646T'), ('HSV1', 'UL30', 'E1104D'), ('HSV1', 'UL30', 'E70D'), ('HSV1', 'UL30', 'N425T'), ('HSV1', 'UL30', 'P1124H'), ('HSV1', 'UL30', 'P1199Q'), ('HSV1', 'UL30', 'P875S'), ('HSV1', 'UL30', 'R674H'), ('HSV1', 'UL30', 'S1113C'), ('HSV1', 'UL30', 'S1123L'), ('HSV2', 'UL23', 'A215T'), ('HSV2', 'UL23', 'A27T'), ('HSV2', 'UL23', 'L140F'), ('HSV2', 'UL23', 'N78D'), ('HSV2', 'UL23', 'R220K'), ('HSV2', 'UL23', 'R26H'), ('HSV2', 'UL23', 'S29A'), ('HSV2', 'UL30', 'D676G'), ('HSV2', 'UL30', 'D708N'), ('HSV2', 'UL30', 'E139K'), ('HSV2', 'UL30', 'E678G'), ('HSV2', 'UL30', 'G12R'), ('HSV2', 'UL30', 'G324E'), ('HSV2', 'UL30', 'P37L'), ('HSV2', 'UL30', 'T801P'), ('HSV2', 'UL30', 'T903M')]	pass
+table	the other eight are majority alleles, flagged reference_artifact	['reference_artifact']	['reference_artifact']	pass
 table	all 41 exceed 1%	True	True	pass
 table	but only 13 of them exceed the 10% common threshold	13	13	pass
+table	the 50% bound excludes two majority alleles from reclassification	['K36E', 'N23S']	['K36E', 'N23S']	pass
+table	and both are above 50%	True	True	pass
+table	the abstract scopes the MCC ceiling to the primary set	True	True	pass
+table	the secondary set exceeds that ceiling, so the scope is needed	True	True	pass
+table	the secondary ceiling is 0.4377	0.4377	0.4377	pass
 table	prose same-gene pairs within 50 residues	356	356	pass
 table	prose such pairs in different blocks	139	139	pass
 table	prose closest pair across a block boundary	3	3	pass
