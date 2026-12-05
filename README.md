@@ -150,7 +150,7 @@ ones), `primary_refs.json` (the primary-reference audit summarised), and
 
 Two gates run over the write-up itself rather than over the data.
 `scripts/p4_05_verify.py` re-reads every figure quoted in the manuscript,
-README, pre-declaration and data dictionary from its source summary — 274
+README, pre-declaration and data dictionary from its source summary — 276
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
 from — 321 checks. Both exit non-zero on a single disagreement, and both are
