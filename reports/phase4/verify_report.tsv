@@ -668,4 +668,66 @@ PAPER has one Meier entry	1	1	pass
 and it carries a volume and page range	True	True	pass
 MANUSCRIPT cites the same volume and pages	True	True	pass
 MANUSCRIPT no longer cites a bare volume	False	False	pass
-guide states this gate's size	670	670	pass
+guide does not count the retained set as 'analysed isolates'	False	False	pass
+guide does not count the retained set as 'retained isolates'	False	False	pass
+guide does not count the retained set as '599 isolates'	False	False	pass
+guide does not count the retained set as 'isolates with a recorded origin'	False	False	pass
+guide does not count the retained set as 'bootstrap over isolates'	False	False	pass
+guide does not count the retained set as 'number of isolates'	False	False	pass
+guide does not count the retained set as '300 isolates'	False	False	pass
+guide does not count the retained set as '451 isolates'	False	False	pass
+guide does not count the retained set as '33 isolates'	False	False	pass
+guide does not count the retained set as 'ten isolates'	False	False	pass
+guide does not count the retained set as 'HSV-1 isolates'	False	False	pass
+guide does not count the retained set as 'the isolates are closely related'	False	False	pass
+guide does not count the retained set as 'the isolates are nearly identical'	False	False	pass
+guide carries no overclaim 'the cleanest result in the project'	False	False	pass
+guide carries no overclaim 'the most persuasive single result in the project'	False	False	pass
+guide carries no overclaim 'clearest target for future assay work'	False	False	pass
+guide carries no overclaim 'clearest call to action'	False	False	pass
+guide carries no overclaim 'reasonably common'	False	False	pass
+guide carries no overclaim 'markedly weaker purifying selection'	False	False	pass
+guide carries no overclaim 'resistance substitution, establishing a'	False	False	pass
+MANUSCRIPT does not count the retained set as 'analysed isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as 'retained isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as '599 isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as 'isolates with a recorded origin'	False	False	pass
+MANUSCRIPT does not count the retained set as 'bootstrap over isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as 'number of isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as '300 isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as '451 isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as '33 isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as 'ten isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as 'HSV-1 isolates'	False	False	pass
+MANUSCRIPT does not count the retained set as 'the isolates are closely related'	False	False	pass
+MANUSCRIPT does not count the retained set as 'the isolates are nearly identical'	False	False	pass
+MANUSCRIPT carries no overclaim 'the cleanest result in the project'	False	False	pass
+MANUSCRIPT carries no overclaim 'the most persuasive single result in the project'	False	False	pass
+MANUSCRIPT carries no overclaim 'clearest target for future assay work'	False	False	pass
+MANUSCRIPT carries no overclaim 'clearest call to action'	False	False	pass
+MANUSCRIPT carries no overclaim 'reasonably common'	False	False	pass
+MANUSCRIPT carries no overclaim 'markedly weaker purifying selection'	False	False	pass
+MANUSCRIPT carries no overclaim 'resistance substitution, establishing a'	False	False	pass
+guide keeps the serial-isolate sense	True	True	pass
+MANUSCRIPT keeps the serial-isolate sense	True	True	pass
+MANUSCRIPT keeps the clinical-isolate evidence tier	True	True	pass
+guide scopes the structural result to five nested splits	True	True	pass
+MANUSCRIPT scopes the structural result to five nested splits	True	True	pass
+one R222C row in the release table	1	1	pass
+R222C after collapse is 11 of 239	(11, 239)	(11, 239)	pass
+and the guide quotes its post-collapse rate	True	True	pass
+the guide quotes 19 of 253 before collapse as 7.5%	True	True	pass
+and no longer quotes 7.6%	False	False	pass
+both gate reports exist	True	True	pass
+the guide quotes gate 1's size	True	True	pass
+the research guide states a size for this gate	True	True	pass
+the verification guide quotes the same size for this gate	True	True	pass
+and their sum, twice	2	2	pass
+reconcile_report.tsv carries exactly two scope tags	2	2	pass
+the guide names the 'cell' scope and its count	True	True	pass
+the guide names the 'table' scope and its count	True	True	pass
+the guide claims no scope tag '`prose` ('	False	False	pass
+the guide claims no scope tag '`abstract` ('	False	False	pass
+the guide claims no scope tag '`3.6.1` ('	False	False	pass
+the guide no longer quotes a prose split derived nowhere	False	False	pass
+guide states this gate's size	732	732	pass

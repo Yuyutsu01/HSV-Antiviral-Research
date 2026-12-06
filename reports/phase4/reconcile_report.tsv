@@ -422,7 +422,7 @@ table	2.5 no longer claims every frequency carries them	False	False	pass
 table	the selection script reports pN/pS	True	True	pass
 table	2.6 names the statistic pN/pS	True	True	pass
 table	and no longer calls it dN/dS	False	False	pass
-table	the concentration numerator counts isolates, not fractional Nd	True	True	pass
+table	the concentration numerator counts sequences, not fractional Nd	True	True	pass
 table	2.6 says so	True	True	pass
 table	bootstrap_ratio constructs its own generator	True	True	pass
 table	2.8 does not claim one seeding for both bootstraps	False	False	pass
@@ -833,6 +833,51 @@ table	no entry drops the article from that serial	0	0	pass
 table	and the Japanese serial is a different one, still present	1	1	pass
 table	reference 18 is Meier et al.	True	True	pass
 table	and cites the proceedings volume and pages	True	True	pass
+table	2.2 still states the independence limit	True	True	pass
+table	the retained set is not counted as 'analysed isolates'	False	False	pass
+table	the retained set is not counted as 'retained isolates'	False	False	pass
+table	the retained set is not counted as '599 isolates'	False	False	pass
+table	the retained set is not counted as 'these isolates'	False	False	pass
+table	the retained set is not counted as 'isolates with a recorded origin'	False	False	pass
+table	the retained set is not counted as 'bootstrap over isolates'	False	False	pass
+table	the retained set is not counted as 'number of isolates'	False	False	pass
+table	the retained set is not counted as '300 isolates'	False	False	pass
+table	the retained set is not counted as '253 HSV-1 UL23 isolates'	False	False	pass
+table	the retained set is not counted as '239 isolates'	False	False	pass
+table	the retained set is not counted as 'single-isolate variants'	False	False	pass
+table	the retained set is not counted as 'smaller isolate set'	False	False	pass
+table	the retained set is not counted as '465 isolates'	False	False	pass
+table	the retained set is not counted as 'further isolates'	False	False	pass
+table	the retained set is not counted as '11 isolates'	False	False	pass
+table	the retained set is not counted as '33 isolates'	False	False	pass
+table	the retained set is not counted as 'ten isolates'	False	False	pass
+table	the clinical-isolate sense survives: 'recovered from a resistant isolate'	True	True	pass
+table	the clinical-isolate sense survives: 'sequenced from a\nclinical isolate'	True	True	pass
+table	the clinical-isolate sense survives: 'Clinical isolate'	True	True	pass
+table	"the clinical-isolate sense survives: ""the isolate's background"""	True	True	pass
+table	the clinical-isolate sense survives: 'Serial isolate from an already-represented patient'	True	True	pass
+table	the clinical-isolate sense survives: 'interpret a patient isolate'	True	True	pass
+table	no study-wide superlative 'the cleanest result in the study'	False	False	pass
+table	no study-wide superlative 'the most persuasive single result in the study'	False	False	pass
+table	no study-wide superlative 'the most actionable output of the\nstudy'	False	False	pass
+table	no study-wide superlative 'the clearest priority for assay work'	False	False	pass
+table	no study-wide superlative 'its clearest\ncall to action'	False	False	pass
+table	no study-wide superlative 'the cleanest case'	False	False	pass
+table	no study-wide superlative 'reasonably common'	False	False	pass
+table	3.7.1 scopes the structural result to five nested splits	True	True	pass
+table	and names the margin conservation closes at 2015	True	True	pass
+table	table 15 caption describes a lift over the prevalence floor	True	True	pass
+table	and no longer says the lift exceeds the prevalence	False	False	pass
+table	because one table 15 cell is below its floor	True	True	pass
+table	3.5 heading no longer claims the baseline is zero	False	False	pass
+table	3.5 heading names the HSV-1 absence and the HSV-2 UL5 rate	True	True	pass
+table	no epistemic overclaim 'thymidine kinase proved'	False	False	pass
+table	no epistemic overclaim 'markedly weaker'	False	False	pass
+table	no epistemic overclaim 'we can demonstrate it'	False	False	pass
+table	no epistemic overclaim 'substitution, establishing a pre-therapeutic baseline'	False	False	pass
+table	no epistemic overclaim 'from these isolates, establishing a'	False	False	pass
+table	the abstract records the helicase-primase baseline	True	True	pass
+table	"3.3 bounds ""common"" by the 5% the sentence then uses"	True	True	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass

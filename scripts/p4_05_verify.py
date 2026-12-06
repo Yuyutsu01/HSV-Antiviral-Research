@@ -875,7 +875,8 @@ def main():
         per_gene = [n for n, c in caps.items()
                     if c.startswith("Average precision by both virus and gene")]
         temporal = [n for n, c in caps.items()
-                    if c.startswith("Across five temporal holdouts")]
+                    if c.startswith("Average-precision lift over the test-set"
+                                    " prevalence floor")]
         check("the paper has one per-gene table", len(per_gene), 1)
         check("the paper has one temporal table", len(temporal), 1)
         check("spec cites the per-gene table by its paper number",
@@ -1388,6 +1389,106 @@ def main():
               True)
         check("MANUSCRIPT no longer cites a bare volume",
               "Processing Systems* %s. Preprint:" % vol in msflat, False)
+
+    # PAPER.md's overclaim sweep had to reach the other two documents or the
+    # three would disagree about the unit of the retained set and about how
+    # strongly the results are stated.  Gate 1 owns PAPER.md; these are the
+    # same claims in the two documents this gate owns, and none of them had
+    # any coverage here before, so the sweep passed this gate untouched.
+    # Section 2.2 of both says the retained set is accessions rather than
+    # demonstrably independent isolates, so neither may count it in isolates.
+    for name, flat in (("guide", gflat), ("MANUSCRIPT", msflat)):
+        for counted in ("analysed isolates", "retained isolates",
+                        "599 isolates", "isolates with a recorded origin",
+                        "bootstrap over isolates", "number of isolates",
+                        "300 isolates", "451 isolates", "33 isolates",
+                        "ten isolates", "HSV-1 isolates",
+                        "the isolates are closely related",
+                        "the isolates are nearly identical"):
+            check("%s does not count the retained set as %r"
+                  % (name, counted), counted in flat, False)
+        # Superlatives that ranked a result against the rest of the project on
+        # no stated criterion, and the epistemic verbs that asserted proof.
+        for over in ("the cleanest result in the project",
+                     "the most persuasive single result in the project",
+                     "clearest target for future assay work",
+                     "clearest call to action",
+                     "reasonably common",
+                     "markedly weaker purifying selection",
+                     "resistance substitution, establishing a"):
+            check("%s carries no overclaim %r" % (name, over),
+                  over in flat, False)
+    # The clinical-isolate senses are legitimate and must survive the sweep.
+    for name, flat in (("guide", gflat), ("MANUSCRIPT", msflat)):
+        check("%s keeps the serial-isolate sense" % name,
+              "serial isolates" in flat, True)
+    check("MANUSCRIPT keeps the clinical-isolate evidence tier",
+          "clinical isolate" in msflat, True)
+    # Both now state the structural result as a rank over five nested splits.
+    for name, flat in (("guide", gflat), ("MANUSCRIPT", msflat)):
+        check("%s scopes the structural result to five nested splits" % name,
+              "structure-only ranks first at all five" in flat, True)
+    # The guide quoted 7.6% for R222C before patient collapse; the paper and
+    # the release table give 19 of 253, which is 7.5%, falling to 11 of 239.
+    import csv as _csv
+    with (ROOT / "data" / "release" / "master_variant_table.tsv").open(
+            encoding="utf-8") as fh:
+        _r222 = [r for r in _csv.DictReader(fh, delimiter="\t")
+                 if r["gene"] == "UL23" and r["virus"] == "HSV1"
+                 and r["aa_change"] == "R222C"]
+    check("one R222C row in the release table", len(_r222), 1)
+    if _r222:
+        _k, _n = int(_r222[0]["count"]), int(_r222[0]["coverage"])
+        check("R222C after collapse is 11 of 239", (_k, _n), (11, 239))
+        check("and the guide quotes its post-collapse rate",
+              "%.1f%%" % (100.0 * _k / _n) in gflat, True)
+    check("the guide quotes 19 of 253 before collapse as 7.5%",
+          "from 19 carriers to 11, and 7.5%" in gflat, True)
+    check("and no longer quotes 7.6%", "7.6%" in gflat, False)
+
+    # VERIFICATION_GUIDE.md quotes both gate sizes, their sum, and what the
+    # scope column of reconcile_report.tsv contains.  Nothing owned that file,
+    # so it claimed tags (`prose`, `abstract`, `3.6.1`) that the report has
+    # never carried and a prose split that was derived nowhere.  The sizes are
+    # read from the reports the gates actually write.
+    vg = (REP / "phase4" / "VERIFICATION_GUIDE.md").read_text(
+        encoding="utf-8")
+    vgflat = re.sub(r"\s+", " ", vg)
+    rr = REP / "phase4" / "reconcile_report.tsv"
+    vr = REP / "phase4" / "verify_report.tsv"
+    check("both gate reports exist", rr.exists() and vr.exists(), True)
+    if rr.exists() and vr.exists():
+        rows1 = rr.read_text(encoding="utf-8").rstrip("\n").split("\n")[1:]
+        n1 = len(rows1)
+        check("the guide quotes gate 1's size",
+              "`p4_11_reconcile_paper.py` | %d |" % n1 in vgflat, True)
+        # This gate's own size cannot come from its own report, which is a run
+        # behind.  RESEARCH_GUIDE.md's figure is pinned to the live counter at
+        # the end of this function, so the two documents are made to agree.
+        mg = re.search(r"runs \*\*(\d+) checks\*\*", guide)
+        check("the research guide states a size for this gate", bool(mg), True)
+        if mg:
+            n2 = int(mg.group(1))
+            check("the verification guide quotes the same size for this gate",
+                  "`p4_05_verify.py` | %d |" % n2 in vgflat, True)
+            check("and their sum, twice",
+                  vgflat.count("{:,}".format(n1 + n2)), 2)
+        # The scope column is what a reader sorts the report by, so the guide
+        # must name the tags it really holds and their real counts.
+        scopes = {}
+        for line in rows1:
+            s = line.split("\t")[0]
+            scopes[s] = scopes.get(s, 0) + 1
+        check("reconcile_report.tsv carries exactly two scope tags",
+              len(scopes), 2)
+        for tag, n in sorted(scopes.items()):
+            check("the guide names the %r scope and its count" % tag,
+                  "`%s` (%d)" % (tag, n) in vgflat, True)
+        for absent in ("`prose` (", "`abstract` (", "`3.6.1` ("):
+            check("the guide claims no scope tag %r" % absent,
+                  absent in vgflat, False)
+        check("the guide no longer quotes a prose split derived nowhere",
+              "568 checks on prose" in vgflat, False)
 
     # The guide quotes the size of this gate, so the gate checks the quote.
     # The count includes this check, which is the fixed point to write down.

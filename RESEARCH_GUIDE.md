@@ -14,7 +14,7 @@ the project, read this one.
 1. [The short version](#1-the-short-version)
 2. [The problem](#2-the-problem-a-catalogue-with-no-denominator)
 3. [The four questions](#3-the-four-questions)
-4. [The data](#4-the-data-and-how-1143-records-became-599-isolates)
+4. [The data](#4-the-data-and-how-1143-records-became-the-599-retained)
 5. [Methods, and why each one](#5-methods-and-why-each-one)
 6. [How the experiment runs](#6-how-the-experiment-runs)
 7. [The gates](#7-the-gates)
@@ -105,7 +105,7 @@ the project is spent trying to.
 
 ---
 
-## 4. The data, and how 1,143 records became 599 isolates
+## 4. The data, and how 1,143 records became the 599 retained
 
 ### Sources, frozen at a point in time
 
@@ -150,9 +150,9 @@ good practice, but counting them as twelve independent observations inflates
 whatever that patient happened to carry.
 
 > **This single step changed the project's most dramatic finding.** One
-> substitution, UL23 R222C, appeared at 7.6% frequency with 98-fold measured
+> substitution, UL23 R222C, appeared at 7.5% frequency with 98-fold measured
 > resistance — which would have been a genuine surveillance alarm. Collapsing
-> serial isolates to one per patient took it from 19 carriers to 11, and 7.6%
+> serial isolates to one per patient took it from 19 carriers to 11, and 7.5%
 > to 4.6%. It is not a circulating resistance allele. See §8.1.
 
 ---
@@ -173,7 +173,7 @@ catalogue entry naming "position 222" needs no translation — and since the
 labels are indexed against that same reference, this is the property the whole
 analysis rests on. Second, free terminal gaps stop the many partial coding
 sequences from being penalised for starting late or ending early. Within a
-species the isolates are nearly identical to begin with: median identity to the
+species the sequences are nearly identical to begin with: median identity to the
 per-gene consensus runs 99.5% to 99.9%, and the least similar full-length
 isolate in any gene is 97.3%.
 
@@ -434,7 +434,7 @@ Each entry also receives an interpretive flag:
 | `majority_allele_with_measured_resistance` | 1 | HSV-2 UL23 G39E, 79% frequency, 2.4× |
 
 **The 7 reclassifications are the concrete deliverable. The 41 unphenotyped
-common variants are the clearest call to action** — each is carried by more
+common variants are a direct call to action** — each is carried by more
 than 1% of circulating virus, so a clinical laboratory will encounter them, and
 there is no phenotype to interpret them with.
 
@@ -444,10 +444,10 @@ there is no phenotype to interpret them with.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | UL23 R222C | 0.046 | 11 | 3 | 0.73 | 0.013 | 98× | Ascertainment artefact |
 | UL23 R176Q | 0.017 | 4 | 1 | 1.00 | 0.0 | 200× | Ascertainment artefact |
-| UL23 R41H | 0.051 | 12 | 5 | 0.33 | 0.038 | 2.3× | Sound frequency, phenotype does not hold up |
+| UL23 R41H | 0.050 | 12 | 5 | 0.33 | 0.038 | 2.3× | Multi-study frequency; phenotype does not hold up |
 
 **R222C** is the one that would have mattered: 98-fold resistance at an
-apparent 7.6% frequency. Patient-level collapse took it to 11 carriers and
+apparent 7.5% frequency. Patient-level collapse took it to 11 carriers and
 4.6%, and 8 of those 11 come from a single submission — dropping it leaves
 1.4%.
 
@@ -494,7 +494,7 @@ marginally, and **none reaches 5×**. The informative corner of the plot — com
 Difference UL23 − UL30: **+0.1980 [+0.1664, +0.2361]**, with UL23 higher in
 **100% of 1,000 bootstrap resamples**.
 
-Thymidine kinase is under markedly weaker purifying selection than polymerase.
+Thymidine kinase is under substantially weaker purifying selection than polymerase.
 This is the expected direction — TK is dispensable for replication in culture,
 polymerase is not — and it supplies a population-genetic reason why TK
 accumulates the substitutions that then populate resistance catalogues.
@@ -808,9 +808,9 @@ is stable — on the primary set conservation ranges from +0.057 to +0.169,
 ESM-2 from −0.011 to +0.118, and none holds a consistent rank against the
 others. Frequency stays within 0.06 of its floor throughout.
 
-This is the most persuasive single result in the project: five nested
-retrospective splits of one dataset rather than five independent tests, no
-tuning against any of them, same winner each time.
+Subject to the qualifications above, structure-only ranks first at all five
+cut-offs: five nested retrospective splits of one dataset rather than five
+independent tests, with no tuning against any of them.
 
 **The cut-off year was not pre-declared** — the one place in the project where
 an analysis parameter was chosen after seeing data. The mitigation is that it
@@ -905,13 +905,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **670 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **732 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **891 checks**, and a
+processed table or committed summary it came from: **936 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

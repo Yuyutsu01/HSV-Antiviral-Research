@@ -27,7 +27,7 @@ Of 644 catalogued substitutions, **128 occur in circulating virus, 515 were
 sought at a covered position and not found, and 1 could not be assessed**. Eleven are the *majority* allele, meaning the reference sequence carries
 the minority residue; a further 15 exceed 10%. Seven are recommended for
 reclassification as polymorphisms. Forty-one are common in circulation but have
-never been phenotyped, and are the clearest target for future assay work.
+never been phenotyped, and are an immediate target for future assay work.
 Three initially appeared to be circulating resistance alleles; none survives
 scrutiny: one is carried by a single submission, one is dominated by one
 submission among three, and one rests on a 2.3-fold phenotype.
@@ -35,14 +35,14 @@ Among the 241 substitutions with a measured phenotype, none that exceeds 5%
 frequency exceeds 2.4-fold resistance: there is no common strongly resistant
 allele in circulating HSV.
 
-Thymidine kinase is under markedly weaker purifying selection than DNA
+Thymidine kinase is under substantially weaker purifying selection than DNA
 polymerase (pN/pS 0.371 against 0.173; difference +0.1980, 95% CI +0.1664 to
 +0.2361, 100% of bootstrap resamples), consistent with its dispensability for
 replication in vitro and with the greater tolerance of its sequence for
 substitution.
 
-No isolate among 251 HSV-1 UL5 and 299 HSV-1 UL52 sequences carries a
-catalogued helicase–primase resistance substitution, establishing a
+None of the 251 HSV-1 UL5 and 299 HSV-1 UL52 sequences carries a
+catalogued helicase–primase resistance substitution, recording a
 pre-therapeutic baseline of effectively zero before pritelivir and amenamevir
 enter wide use.
 
@@ -93,7 +93,7 @@ for taxa 10298 (HSV-1) and 10310 (HSV-2) restricted to 140–200 kb, queried
 `data/release/accession_list.tsv` **with their fate**, so that an absent
 accession can be distinguished from an excluded one.
 
-### 2.2 From 1,143 accessions to 599 isolates
+### 2.2 From 1,143 retrieved accessions to the 599 retained
 
 | Fate | n |
 | --- | --- |
@@ -130,7 +130,7 @@ level matters more than it sounds — see §3.1.
 Per-gene coverage: HSV-1 239–300 sequences, HSV-2 160–253.
 
 **Geographic and clinical-source composition.** A country of origin is recorded
-for **417 of the 599** retained isolates, and the recorded origins are not a
+for **417 of the 599** retained accessions, and the recorded origins are not a
 sample of circulating HSV in any useful sense:
 
 | Origin | HSV-1 | HSV-2 | Total | % of those recorded |
@@ -142,11 +142,11 @@ sample of circulating HSV in any useful sense:
 | Europe (3 countries) | 4 | 1 | 5 | 1.2% |
 | **Not recorded** | 152 | 30 | **182** | — |
 
-Five sixths of the isolates with a recorded origin are from one country, and
+Five sixths of the accessions with a recorded origin are from one country, and
 the gap in recording is itself asymmetric: origin is absent for 152 of 309
-HSV-1 isolates but only 30 of 290 HSV-2. No continent outside North America
-contributes more than 33 isolates, and 16 of the 19 countries represented
-contribute fewer than ten isolates each. Origins are counted as GenBank
+HSV-1 accessions but only 30 of 290 HSV-2. No continent outside North America
+contributes more than 33 accessions, and 16 of the 19 countries represented
+contribute fewer than ten accessions each. Origins are counted as GenBank
 annotates them, with sub-national detail dropped to the country; one record
 annotated `USSR` is counted under Russia, which is the only such merge. Clinical source is worse: the GenBank
 `isolation_source` qualifier is populated for only **56 of 599**, and 44 of
@@ -210,9 +210,9 @@ Variant calls are then made against reference-anchored pairwise alignment
 and Henikoff 1992) and free terminal gaps, which keeps every residue directly
 comparable to reference coordinates without a column-mapping step and stops
 partial coding sequences being penalised for starting late or ending early.
-Within a species the isolates are closely related: median identity to the
+Within a species the sequences are closely related: median identity to the
 per-gene consensus runs from 99.5% to 99.9%, and the least similar full-length
-isolate in any gene is 97.3%.
+sequence in any gene is 97.3%.
 
 An earlier version of this section stated that no multiple-sequence-alignment
 tool was available and that neither MAFFT nor BLAST could be installed. That
@@ -226,7 +226,7 @@ translated, the reference and all isolate proteins aligned in one pass with
 FAMSA, and the codon alignment induced by expanding each aligned residue back
 to its own codon — and compared against the pairwise calls variant by variant.
 The multiple alignment recovers all 747 variants the pairwise path finds, loses
-none, and adds five, each seen in a single isolate. Of the 747 shared variants
+none, and adds five, each seen in a single accession. Of the 747 shared variants
 21 differ in count or coverage, the largest frequency shift anywhere is 0.0137
 (HSV-2 UL23 T270P, 5/143 to 3/141), and 12 of the 21 lie in one indel-prone
 stretch of HSV-2 UL52 between positions 574 and 600. The induced codon mapping
@@ -253,7 +253,7 @@ carries no claim either way. See `reports/phase2/selection_msa_check.json`.
 
 ### 2.5 Frequencies and ascertainment
 
-A variant's frequency is its carrier count over the number of isolates with
+A variant's frequency is its carrier count over the number of sequences with
 usable coverage at that position, $\hat{p} = k/n$, reported with a 95% Wilson
 score interval (Wilson 1927). For $z = 1.96$ the interval is
 
@@ -330,7 +330,7 @@ $$
 and the reported statistic is the ratio $d_N / d_S$. At the divergences seen
 here ($p \ll 0.1$) the correction is small, and it is applied rather than
 skipped so that genes of different divergence remain comparable. Confidence
-intervals are percentile bootstrap over isolates, 1,000 replicates.
+intervals are percentile bootstrap over accessions, 1,000 replicates.
 
 A gene's estimate is called reliable only when two conditions both hold: at
 least 50 synonymous differences ($S_d \ge 50$), and fewer than 60% of its
@@ -562,8 +562,8 @@ Of 644 catalogued substitutions, 128 occur in circulating virus (Figure 1A).
 
 | Band | n | |
 | --- | --- | --- |
-| Not observed | 515 | Sought at a position covered by 160 to 300 isolates and not found |
-| Not assessed | 1 | HSV-1 UL29 P597L: no isolate covers that position, so the entry has no denominator (§2.3) |
+| Not observed | 515 | Sought at a position covered by 160 to 300 sequences and not found |
+| Not assessed | 1 | HSV-1 UL29 P597L: no retained sequence covers that position, so the entry has no denominator (§2.3) |
 | Singleton | 45 | One carrier |
 | Rare (≤1%) | 21 | Two or more carriers, at or below 1%; four sit at exactly 1% |
 | Uncommon (1–10%) | 36 | |
@@ -583,7 +583,7 @@ Interpretive flags:
 | `majority_allele_with_measured_resistance` | 1 | Above 50% and above 2×: HSV-2 UL23 G39E, at 79% and 2.4× |
 
 **The seven `reclassify_as_polymorphism` entries are the paper's concrete
-deliverable**, and the 41 `unphenotyped_but_common` entries are its clearest
+deliverable**, and the 41 `unphenotyped_but_common` entries are a direct
 call to action: each is carried by more than 1% of circulating virus, so a
 laboratory will meet them and has no phenotype to interpret them with. Both
 sets are named below, cited to the primary studies their phenotype records come
@@ -706,7 +706,7 @@ is released as `data/release/primary_reference_table.tsv`.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | UL23 R222C | 0.046 | 11 | 3 | 0.73 | 0.0134 | 98× | Ascertainment artefact |
 | UL23 R176Q | 0.017 | 4 | 1 | 1.00 | 0.0 | 200× | Ascertainment artefact |
-| UL23 R41H | 0.050 | 12 | 5 | 0.33 | 0.0381 | 2.3× | Sound frequency, phenotype does not hold up |
+| UL23 R41H | 0.050 | 12 | 5 | 0.33 | 0.0381 | 2.3× | Multi-study frequency; phenotype does not hold up |
 
 R222C is the entry that would have mattered most: 98-fold resistance at
 an apparent 7.6% frequency would have been a surveillance finding. It is not.
@@ -789,8 +789,8 @@ The nearest approach to a counterexample is UL23 R222C, at 98-fold and 4.6%,
 just below the cut — and §3.1 is the reason it does not qualify on frequency
 either: 8 of its 11 carriers come from one submission, and dropping that
 submission takes it to 1.4%. Subject to that, there is no substitution in
-circulating HSV that is both reasonably common and strongly resistant by
-measurement. The absence is the reassuring reading of Aim 1, and it is only
+these retained accessions that is both common (>5%) and strongly resistant
+by measurement. The absence is the reassuring reading of Aim 1, and it is only
 visible once the denominator exists.
 
 ## 4. Aims 2 and 3
@@ -818,7 +818,7 @@ reason why TK accumulates substitutions that then appear in resistance
 catalogues. The contrast is also insensitive to the two choices of sequence set
 that move individual allele frequencies most. Collapsing serial isolates to one
 per patient, which moves R222C's frequency by 40%, moves this contrast by
-0.004. Restricting extraction to the 451 isolates whose GenBank records carry
+0.004. Restricting extraction to the 451 accessions whose GenBank records carry
 an explicit `gene` qualifier, discarding a quarter of the sequence and the
 HSV-2 records disproportionately, moves it by 0.0025. Both lie well inside the
 interval of ±0.03. Gene-wide rates are insensitive to sampling in a way
@@ -854,8 +854,8 @@ be read as a cross-type claim about purifying selection.
 | HSV-2 UL52 | 225 | **0** | **0**, vacuously |
 
 Pritelivir and amenamevir are new enough that this is a genuine pre-therapeutic
-baseline, and it is the cleanest result in the project: there is essentially no
-pre-existing helicase–primase resistance in circulating HSV. Any future rise is
+baseline: these retained accessions carry essentially no
+pre-existing helicase–primase resistance. Any future rise is
 measurable against this.
 
 The HSV-2 UL52 zero carries no information: the catalogue holds no HSV-2 UL52
@@ -1068,11 +1068,10 @@ full model from +0.075 to +0.162 — all positive on balance, none holding a
 consistent rank against each other. Frequency stays within 0.06 of its floor
 throughout, dipping marginally below it only at 2005.
 
-This is the most persuasive single result in the project, with the
-qualifications above attached: five nested retrospective splits of one dataset
-rather than five independent tests, no tuning against any of them, and the same
-feature group winning each time by a margin only conservation at 2015
-approaches.
+Subject to the qualifications above — no tuning against any split, and a
+margin that conservation essentially closes at 2015 — structure-only ranks
+first at all five cut-offs. Those are five nested retrospective splits of
+one dataset rather than five independent tests.
 
 **One confound the split exposes, which is a finding about the literature
 rather than about the models.** Resistance prevalence falls sharply from train
@@ -1302,7 +1301,7 @@ ones enriched for treatment failure.
 **The retained set is predominantly North American and of largely unrecorded
 clinical origin.** The breakdown is in §2.2. Of the 599, 417 carry a country
 and **350 of those 417 are from the United States**; no other country
-contributes more than 12. Origin is missing for 152 of 309 HSV-1 isolates
+contributes more than 12. Origin is missing for 152 of 309 HSV-1 accessions
 against 30 of 290 HSV-2, so the two viruses are not characterised to the same
 depth. Clinical source is populated for 56 records, 44 of them ocular. These
 frequencies therefore carry no claim to describe HSV circulating outside North
@@ -1377,19 +1376,19 @@ Each figure is shown below at 300 dpi; the vector PDF beside it is the version
 to use in print. Both are generated by the same script from the same committed
 summaries, and every plotted value is in `figures/figure_data.json`.
 
-![Catalogued substitution frequencies across 599 isolates, and measured fold change against population frequency, showing the common-and-resistant region to be empty](figures/figure1_catalogue_vs_population.png)
+![Catalogued substitution frequencies across 599 retained accessions, and measured fold change against population frequency, showing the common-and-resistant region to be empty](figures/figure1_catalogue_vs_population.png)
 
 *[Figure 1 as vector PDF](figures/figure1_catalogue_vs_population.pdf)*
 
 **Figure 1. The catalogue against the population it is applied to.**
 (**A**) Frequency distribution of all 644 catalogued substitutions — 643 in
-UL23, UL30, UL5 and UL52 and one in UL29 — across 599 isolates, binned as in
+UL23, UL30, UL5 and UL52 and one in UL29 — across 599 retained accessions, binned as in
 §3. 515 were sought and not found; 1 could not be assessed; 11 are the majority
 allele, meaning the reference sequence carries the minority residue at that
 position. (**B**) Maximum measured fold change against population frequency,
 both on log axes, for the 241 substitutions carrying a numeric phenotype. The
 211 with no frequency to plot — 210 sought and not found, and HSV-1 UL29 P597L,
-which no isolate covers — are placed in the jittered strip at the left, outside
+which no retained sequence covers — are placed in the jittered strip at the left, outside
 the frequency axis, because zero has no position on a log scale. The dashed
 horizontal line is the pre-declared 2-fold threshold; the dotted vertical line
 is 5% frequency. The shaded region is common (>5%) and resistant above 5×, and

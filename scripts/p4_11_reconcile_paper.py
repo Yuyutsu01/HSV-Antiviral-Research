@@ -387,7 +387,8 @@ if _m:
 # 3.4: the pN/pS contrast is HSV-1 only. The HSV-2 contrast was skipped, and
 # HSV-2 UL30 runs higher than HSV-1 UL23, so the unscoped reading is false.
 chk('the abstract scopes the pN/pS contrast to HSV-1',
-    bool(re.search(r'In HSV-1, thymidine kinase proved',_abs)),True)
+    bool(re.search(r'In HSV-1, thymidine kinase was under substantially'
+                   r' weaker',_abs)),True)
 _sel={(r['virus'],r['gene']):r for r in R(
     'data/processed/selection_by_gene.tsv')}
 chk('HSV-2 UL23 is unreliable, so the contrast could not be run there',
@@ -843,10 +844,10 @@ chk('2.6 names the statistic pN/pS',
     'the reported statistic is the ratio $p_N/p_S$' in _s26,True)
 chk('and no longer calls it dN/dS',
     'the reported statistic is the ratio $d_N/d_S$' in _s26,False)
-chk('the concentration numerator counts isolates, not fractional Nd',
+chk('the concentration numerator counts sequences, not fractional Nd',
     'site_nonsyn[ri + 1] += 1' in _sel,True)
 chk('2.6 says so',
-    'counted as the number of isolates differing non-synonymously at each'
+    'counted as the number of sequences differing non-synonymously at each'
     ' site' in _s26,True)
 
 # 2.6/2.8: the selection bootstrap re-seeds inside the per-gene function.
@@ -1064,7 +1065,7 @@ chk('of which not observed',_fig['figure1B']['n_not_observed'],210)
 chk('and not assessed',_fig['figure1B']['n_not_assessed'],1)
 chk('the caption splits them',
     'The 211 with no frequency to plot \u2014 210 sought and not found, and'
-    ' HSV-1 UL29 P597L, which no isolate covers' in PAPERTEXT,True)
+    ' HSV-1 UL29 P597L, which no retained sequence covers' in PAPERTEXT,True)
 chk('and no longer calls the whole strip not observed',
     'Substitutions never observed in circulating virus are placed in the'
     ' jittered strip' in PAPERTEXT,False)
@@ -1182,7 +1183,7 @@ chk('carriers that exist only when it runs',len(_set_on-_set_off),1)
 chk('which nets to the eight the paper quotes',
     len(_set_off-_set_on)-len(_set_on-_set_off),_c_off-_c_on)
 chk('3.2 quotes 7.5% rather than 7.6%',
-    '19 carriers among 253 HSV-1 UL23 isolates, or 7.5%, against 11 among'
+    '19 carriers among 253 HSV-1 UL23 sequences, or 7.5%, against 11 among'
     ' 239, or 4.6%' in PAPERTEXT,True)
 chk('and no longer says 7.6%','7.6%' in PAPERTEXT,False)
 chk('3.2 separates the nine from the net eight',
@@ -2060,6 +2061,78 @@ chk('reference 18 is Meier et al.',bool(_r18) and 'Meier J' in _r18[0],True)
 chk('and cites the proceedings volume and pages',
     'Advances in Neural Information Processing Systems. 2021;34:29287\u2013'
     '29303' in _r18[0],True)
+
+# Section 2.2 states that the retained set is accessions rather than
+# demonstrably independent isolates, so the rest of the paper must not count
+# the retained set in isolates.  "isolate" is legitimate for an evidence tier,
+# a GenBank isolation source, a laboratory's patient sample and a reference
+# title, so the guard is on the counting phrasings that contradicted 2.2.
+chk('2.2 still states the independence limit',
+    'these are retained accessions rather than demonstrably independent'
+    ' isolates' in PAPERTEXT,True)
+for _bad in ['analysed isolates','retained isolates','599 isolates',
+             'these isolates','isolates with a recorded origin',
+             'bootstrap over isolates','number of isolates',
+             '300 isolates','253 HSV-1 UL23 isolates','239 isolates',
+             'single-isolate variants','smaller isolate set',
+             '465 isolates','further isolates','11 isolates',
+             '33 isolates','ten isolates']:
+    chk('the retained set is not counted as %r'%_bad,_bad in PAPERTEXT,False)
+# The clinical-isolate senses must survive the sweep rather than be erased.
+for _good in ['recovered from a resistant isolate',
+              'sequenced from a\nclinical isolate',
+              'Clinical isolate',
+              "the isolate's background",
+              'Serial isolate from an already-represented patient',
+              'interpret a patient isolate']:
+    chk('the clinical-isolate sense survives: %r'%_good,
+        _good in PAPERRAW.replace('\r\n','\n'),True)
+
+# Study-wide superlatives ranked results against each other on no stated
+# criterion; each named one is gone and its scoped replacement is present.
+for _sup in ['the cleanest result in the study',
+             'the most persuasive single result in the study',
+             'the most actionable output of the\nstudy',
+             'the clearest priority for assay work',
+             'its clearest\ncall to action',
+             'the cleanest case',
+             'reasonably common']:
+    chk('no study-wide superlative %r'%_sup,
+        _sup in PAPERRAW.replace('\r\n','\n'),False)
+chk('3.7.1 scopes the structural result to five nested splits',
+    'structure-only ranks first at all five cut-offs. Those are five'
+    in PAPERTEXT,True)
+chk('and names the margin conservation closes at 2015',
+    'conservation essentially closes at 2015 (+0.169 against' in PAPERTEXT,True)
+# Table 15's caption said the lift "exceeds the prevalence of the test set",
+# which is a category error and false for frequency at 2005 (-0.006).
+chk('table 15 caption describes a lift over the prevalence floor',
+    'Table 15: Average-precision lift over the test-set prevalence floor'
+    in PAPERTEXT,True)
+chk('and no longer says the lift exceeds the prevalence',
+    'the average-precision lift exceeds the prevalence' in PAPERTEXT,False)
+_t15=[l for l in PAPERRAW.replace('\r\n','\n').split('\n')
+      if l.startswith('| 2005 | 41')]
+chk('because one table 15 cell is below its floor',
+    bool(_t15) and '\u22120.006' in _t15[0],True)
+# 3.5's heading claimed zero; HSV-2 UL5 carries H334R at 2/247.
+chk('3.5 heading no longer claims the baseline is zero',
+    '### 3.5 The helicase\u2013primase baseline is effectively zero'
+    in PAPERTEXT,False)
+chk('3.5 heading names the HSV-1 absence and the HSV-2 UL5 rate',
+    '### 3.5 Catalogued helicase\u2013primase carriage is absent in HSV-1'
+    ' and 0.8% in HSV-2 UL5' in PAPERTEXT,True)
+# Epistemic verbs that asserted proof where the study measures.
+for _v in ['thymidine kinase proved','markedly weaker',
+           'we can demonstrate it',
+           'substitution, establishing a pre-therapeutic baseline',
+           'from these isolates, establishing a']:
+    chk('no epistemic overclaim %r'%_v,_v in PAPERTEXT,False)
+chk('the abstract records the helicase-primase baseline',
+    'substitution, recording a pre-therapeutic baseline' in PAPERTEXT,True)
+chk('3.3 bounds "common" by the 5% the sentence then uses',
+    'is both common (>5%) and strongly resistant by measurement' in PAPERTEXT,
+    True)
 
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
