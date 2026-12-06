@@ -36,15 +36,18 @@
   "files": {
     "data/release/accession_list.tsv": {
       "sha256": "db7e78cd680af262613f5e86eb9322a4942449759100c2d7c2a1993b88dde4e6",
-      "bytes": 184622
+      "bytes": 184622,
+      "rows": 1143
     },
     "data/release/master_variant_table.tsv": {
       "sha256": "11b500f872825a892c19641caa6a98b160a75f28ca89be33867e1a99806a270f",
-      "bytes": 194271
+      "bytes": 194271,
+      "rows": 1263
     },
     "data/release/reclassification_table.tsv": {
       "sha256": "257dc4d657ee00496681edaebde9256dc15fb591697b139543234026de0d91e6",
-      "bytes": 90953
+      "bytes": 90953,
+      "rows": 644
     }
   }
 }

@@ -274,10 +274,16 @@ def main():
         "master_table": stats,
         "files": {},
     }
+    # The row count is recorded beside the digest: a reader comparing their
+    # copy against this summary should not have to take the byte count on
+    # trust to know how many rows they should be holding.
     for p in (acc_path, master_path, dep):
         rel = os.path.relpath(p, ROOT).replace("\\", "/")
+        with open(p, encoding="utf-8") as fh:
+            nrows = sum(1 for _ in fh) - 1
         out["files"][rel] = {"sha256": sha256(p),
-                             "bytes": os.path.getsize(p)}
+                             "bytes": os.path.getsize(p),
+                             "rows": nrows}
         print(f"   {rel}  sha256={out['files'][rel]['sha256'][:16]}...",
               flush=True)
 

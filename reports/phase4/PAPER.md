@@ -2117,8 +2117,8 @@ the majority allele in circulating virus, meaning the reference sequence carries
 the minority residue at that position. Seven meet our criteria for
 reclassification as polymorphisms. Forty-one are common enough to be encountered
 in routine genotyping yet have never been assigned a measured fold change; what
-the literature records for them is a qualitative call, in almost every case a
-polymorphism call. Of the catalogued substitutions that
+the literature records for them is a qualitative call, and in every one of the
+118 records behind them that call is a polymorphism. Of the catalogued substitutions that
 are reasonably common across these 599 isolates, none is strongly resistant by
 measurement: above 5% frequency the strongest phenotype in the catalogue is
 2.4-fold, nothing reaches five-fold, and the three alleles that appear to combine
@@ -2150,10 +2150,14 @@ phenotyping-priority list derived from it, not a variant score.
 ### Data and code availability
 
 All analysis artefacts are released with the manuscript. Checksums are deposited
-alongside them: `reports/phase4/release_summary.json` records the SHA-256 digest,
-byte count and row count of each of the three release tables, together with the
-frozen query strings and their retrieval date, so that a reader can confirm the
-tables they hold are the tables these results were computed from.
+alongside them: `reports/phase4/release_summary.json` records the SHA-256
+digest, byte count and row count of each of the three tables the release stage
+deposits — the accession list, the master variant table and the reclassification
+table — together with the frozen query strings and their retrieval date, so that
+a reader can confirm the tables they hold are the tables these results were
+computed from. The two provenance tables of Table 22 are written by later stages
+and carry no digest; their row counts are given in Table 22 and in the data
+dictionary.
 
 Table 22 has the released artefacts. The reclassification table is intended as a
 standalone deposited resource and is the study's primary deliverable.
@@ -2194,7 +2198,7 @@ This research has been funded by MPCST (Madhya Pradesh Council of Science and
 Technology), Bhopal, Madhya Pradesh, India, under the project title
 "Computational Approaches to Herpes Simplex Virus (HSV) Protein Sequence Analysis
 and Lesion Imaging: Insights and Innovations Engineering – Bioinformatics" and
-Project No." 3036/CST/R&D/Phy.&Engg. And Pharmacy/2024-25".
+Project No. 3036/CST/R&D/Phy.&Engg. And Pharmacy/2024-25.
 
 ### Competing interests
 
@@ -2321,4 +2325,4 @@ work.
 
 52. Brunnemann AK, Liermann K, Deinhardt-Emmer S, Maschkowitz G, Pohlmann A, Sodeik B, et al. Recombinant herpes simplex virus type 1 strains with targeted mutations relevant for aciclovir susceptibility. Scientific Reports. 2016;6:29903. doi:10.1038/srep29903. PMID: 27426251.
 
-53. Inagaki T, Satoh M, Fujii H, Yamada S, Shibamura M, Yoshikawa T, et al. Acyclovir sensitivity and neurovirulence of herpes simplex virus type 1 with amino acid substitutions in the viral thymidine kinase gene. Japanese Journal of Infectious Diseases. 2018;71(5):343–349. doi:10.7883/yoken.JJID.2018.176. PMID: 29848849.
+53. Inagaki T, Satoh M, Fujii H, Yamada S, Shibamura M, Yoshikawa T, et al. Acyclovir sensitivity and neurovirulence of herpes simplex virus type 1 with amino acid substitutions in the viral thymidine kinase gene, which were detected in the patients with intractable herpes simplex encephalitis previously reported. Japanese Journal of Infectious Diseases. 2018;71(5):343–349. doi:10.7883/yoken.JJID.2018.176. PMID: 29848849.

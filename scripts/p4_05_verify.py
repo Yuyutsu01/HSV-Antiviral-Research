@@ -1338,6 +1338,40 @@ def main():
     check("MANUSCRIPT fixed both of its copies",
           msflat.count("no ligand binds the chain's own"), 2)
 
+    # The data dictionary said "Three files" and pointed at row counts that
+    # the summary did not record, while data/release/ held five tables.
+    relfiles = sorted(p.name for p in REL.glob("*.tsv"))
+    check("tab-separated tables in data/release", len(relfiles), 5)
+    rsf = load(REP / "phase4" / "release_summary.json")["files"]
+    check("tables the release stage digests", len(rsf), 3)
+    ddflat = re.sub(r"\s+", " ", dd)
+    check("the dictionary no longer counts three files",
+          "Three files, all tab-separated" in ddflat, False)
+    check("the dictionary counts five", "Five files, all tab-separated"
+          in ddflat, True)
+    check("and says which three carry a checksum",
+          "The SHA-256 checksum, byte count and row count of the first three "
+          "are in `reports/phase4/release_summary.json`; the last two are "
+          "written by later stages of the pipeline and carry no checksum."
+          in ddflat, True)
+    ddrows = {}
+    for line in dd.split("\n"):
+        cs = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cs) == 3 and cs[0].startswith("`") and cs[0].endswith(".tsv`"):
+            ddrows[cs[0].strip("`")] = cs[1]
+    check("the dictionary tabulates every released table",
+          sorted(ddrows), relfiles)
+    for name, stated in ddrows.items():
+        actual = sum(1 for _ in open(REL / name, encoding="utf-8")) - 1
+        check(f"dictionary row count, {name}",
+              int(stated.replace(",", "")), actual)
+    for name, node in rsf.items():
+        actual = sum(1 for _ in open(ROOT / name, encoding="utf-8")) - 1
+        check(f"release summary row count, {name}",
+              node.get("rows", "no rows key"), actual)
+        check(f"release summary byte count, {name}", node["bytes"],
+              (ROOT / name).stat().st_size)
+
     # The guide quotes the size of this gate, so the gate checks the quote.
     # The count includes this check, which is the fixed point to write down.
     m = re.search(r"runs \*\*(\d+) checks\*\*", guide)

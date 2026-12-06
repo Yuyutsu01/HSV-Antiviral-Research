@@ -790,6 +790,36 @@ table	5 links the six unflagged rows to the imputation and to Table 19	True	True
 table	3.6.1 no longer says the feature measures nothing there either	False	False	pass
 table	3.6.1 says what the distance is to instead	True	True	pass
 table	and no document-wide copy of the old phrase survives in the paper	False	False	pass
+table	records behind the 41 common unphenotyped substitutions	118	118	pass
+table	and the substitutions they cover	41	41	pass
+table	every one of those records is a qualitative call	['qualitative']	['qualitative']	pass
+table	and every call is a polymorphism	['Polymorphism']	['Polymorphism']	pass
+table	6 no longer hedges that call	False	False	pass
+table	6 states it over all 118 records	True	True	pass
+table	tables the release stage digests	['data/release/accession_list.tsv', 'data/release/master_variant_table.tsv', 'data/release/reclassification_table.tsv']	['data/release/accession_list.tsv', 'data/release/master_variant_table.tsv', 'data/release/reclassification_table.tsv']	pass
+table	accession_list digest recorded	64	64	pass
+table	accession_list byte count recorded	184622	184622	pass
+table	accession_list row count recorded	1143	1143	pass
+table	accession_list rows agree with the file	1143	1143	pass
+table	master_variant_table digest recorded	64	64	pass
+table	master_variant_table byte count recorded	194271	194271	pass
+table	master_variant_table row count recorded	1263	1263	pass
+table	master_variant_table rows agree with the file	1263	1263	pass
+table	reclassification_table digest recorded	64	64	pass
+table	reclassification_table byte count recorded	90953	90953	pass
+table	reclassification_table row count recorded	644	644	pass
+table	reclassification_table rows agree with the file	644	644	pass
+table	tab-separated tables in data/release	5	5	pass
+table	and the two that carry no digest	['primary_reference_table.tsv', 'tier_provenance_table.tsv']	['primary_reference_table.tsv', 'tier_provenance_table.tsv']	pass
+table	the Declarations no longer claim all five are digested	False	False	pass
+table	they name the three that are	True	True	pass
+table	and disclose the two that are not	True	True	pass
+table	funding no longer opens a quote at the project number	False	False	pass
+table	the project title is quoted once and closed once	2	2	pass
+table	reference 53 has one recorded title	1	1	pass
+table	and it does not end at the kinase gene	True	True	pass
+table	the paper carries its second clause	True	True	pass
+table	reference 53 no longer stops at the first clause	False	False	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass

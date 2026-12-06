@@ -647,4 +647,21 @@ MANUSCRIPT says what the distance is to instead	True	True	pass
 guide free of the old primase phrase	False	False	pass
 guide says what the distance is to instead	True	True	pass
 MANUSCRIPT fixed both of its copies	2	2	pass
-guide states this gate's size	649	649	pass
+tab-separated tables in data/release	5	5	pass
+tables the release stage digests	3	3	pass
+the dictionary no longer counts three files	False	False	pass
+the dictionary counts five	True	True	pass
+and says which three carry a checksum	True	True	pass
+the dictionary tabulates every released table	['accession_list.tsv', 'master_variant_table.tsv', 'primary_reference_table.tsv', 'reclassification_table.tsv', 'tier_provenance_table.tsv']	['accession_list.tsv', 'master_variant_table.tsv', 'primary_reference_table.tsv', 'reclassification_table.tsv', 'tier_provenance_table.tsv']	pass
+dictionary row count, accession_list.tsv	1143	1143	pass
+dictionary row count, master_variant_table.tsv	1263	1263	pass
+dictionary row count, reclassification_table.tsv	644	644	pass
+dictionary row count, tier_provenance_table.tsv	119	119	pass
+dictionary row count, primary_reference_table.tsv	168	168	pass
+release summary row count, data/release/accession_list.tsv	1143	1143	pass
+release summary byte count, data/release/accession_list.tsv	184622	184622	pass
+release summary row count, data/release/master_variant_table.tsv	1263	1263	pass
+release summary byte count, data/release/master_variant_table.tsv	194271	194271	pass
+release summary row count, data/release/reclassification_table.tsv	644	644	pass
+release summary byte count, data/release/reclassification_table.tsv	90953	90953	pass
+guide states this gate's size	666	666	pass

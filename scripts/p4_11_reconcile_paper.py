@@ -1958,6 +1958,80 @@ chk('3.6.1 says what the distance is to instead',
 chk('and no document-wide copy of the old phrase survives in the paper',
     'the feature measures nothing' in PAPERTEXT,False)
 
+# Section 6 and the Declarations. Neither had a check on any of this.
+
+# 6: the 41 carry one kind of call and only one, so the hedge was unearned.
+_pr=list(csv.DictReader(open('data/release/primary_reference_table.tsv',
+                             encoding='utf-8'),delimiter='\t'))
+_u41=[r for r in _pr if r['flag']=='unphenotyped_but_common']
+chk('records behind the 41 common unphenotyped substitutions',len(_u41),118)
+chk('and the substitutions they cover',
+    len({(r['virus'],r['gene'],r['aa_change']) for r in _u41}),41)
+chk('every one of those records is a qualitative call',
+    sorted({r['value_kind'] for r in _u41}),['qualitative'])
+chk('and every call is a polymorphism',
+    sorted({r['value'] for r in _u41}),['Polymorphism'])
+chk('6 no longer hedges that call',
+    'a qualitative call, in almost every case a' in PAPERTEXT,False)
+chk('6 states it over all 118 records',
+    bool(re.search(r'a qualitative call, and in every one of the\s*118 records '
+                   r'behind them that call is a polymorphism',PAPERTEXT)),True)
+
+# Declarations: the release summary now carries the row count the paper
+# claims, for the three tables the release stage writes. The other two
+# released tables are written later and carry no digest, which is disclosed
+# rather than glossed.
+_rs=J('reports/phase4/release_summary.json')['files']
+chk('tables the release stage digests',sorted(_rs),
+    ['data/release/accession_list.tsv',
+     'data/release/master_variant_table.tsv',
+     'data/release/reclassification_table.tsv'])
+for _f,_n in (('accession_list',1143),('master_variant_table',1263),
+              ('reclassification_table',644)):
+    _k='data/release/%s.tsv'%_f
+    chk('%s digest recorded'%_f,len(_rs[_k]['sha256']),64)
+    chk('%s byte count recorded'%_f,_rs[_k]['bytes'],
+        os.path.getsize(os.path.join('data','release',_f+'.tsv')))
+    chk('%s row count recorded'%_f,_rs[_k].get('rows','no rows key'),_n)
+    chk('%s rows agree with the file'%_f,_rs[_k].get('rows'),
+        sum(1 for _ in open('data/release/%s.tsv'%_f,encoding='utf-8'))-1)
+_reldir=sorted(f for f in os.listdir(os.path.join('data','release'))
+               if f.endswith('.tsv'))
+chk('tab-separated tables in data/release',len(_reldir),5)
+chk('and the two that carry no digest',
+    [f for f in _reldir if 'data/release/'+f not in _rs],
+    ['primary_reference_table.tsv','tier_provenance_table.tsv'])
+chk('the Declarations no longer claim all five are digested',
+    'row count of each of the three release tables' in PAPERTEXT,False)
+chk('they name the three that are',
+    bool(re.search(r'row count of each of the three tables the release stage\s*'
+                   r'deposits — the accession list, the master variant table '
+                   r'and the reclassification\s*table',PAPERTEXT)),True)
+chk('and disclose the two that are not',
+    bool(re.search(r'The two provenance tables of Table 22 are written by '
+                   r'later stages\s*and carry no digest',PAPERTEXT)),True)
+
+# The funding statement had a quotation mark on the wrong side of the project
+# number, which closed the project title twice.
+chk('funding no longer opens a quote at the project number',
+    'Project No." 3036' in PAPERRAW,False)
+chk('the project title is quoted once and closed once',
+    PAPERRAW.count('"Computational Approaches to Herpes Simplex Virus')
+    +PAPERRAW.count('Innovations Engineering – Bioinformatics"'),2)
+
+# Reference 53 was cut off at its first clause.
+_t53=sorted({r['ref_title'] for r in _pr
+             if r['ref_doi']=='10.7883/yoken.JJID.2018.176'})
+chk('reference 53 has one recorded title',len(_t53),1)
+chk('and it does not end at the kinase gene',
+    _t53[0].endswith('Previously Reported'),True)
+chk('the paper carries its second clause',
+    'which were detected in the patients with intractable herpes simplex '
+    'encephalitis previously reported' in PAPERTEXT,True)
+chk('reference 53 no longer stops at the first clause',
+    'in the viral thymidine kinase gene. Japanese Journal of' in PAPERTEXT,
+    False)
+
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
 for tag,got,exp in FAIL: print('  FAIL  %-34s paper=%-12s source=%s'%(tag,got,exp))

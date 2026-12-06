@@ -1,13 +1,17 @@
 # Data dictionary — release tables
 
-Three files, all tab-separated, UTF-8, with a header row. SHA-256 checksums and
-row counts are in `reports/phase4/release_summary.json`.
+Five files, all tab-separated, UTF-8, with a header row. The SHA-256 checksum,
+byte count and row count of the first three are in
+`reports/phase4/release_summary.json`; the last two are written by later stages
+of the pipeline and carry no checksum.
 
 | File | Rows | What it is |
 | --- | --- | --- |
 | `accession_list.tsv` | 1,143 | Every GenBank accession the frozen query returned, with its fate |
 | `master_variant_table.tsv` | 1,263 | One row per unique variant, catalogued or observed |
 | `reclassification_table.tsv` | 644 | The deposited resource: every catalogued HSV mutation with its population frequency |
+| `tier_provenance_table.tsv` | 119 | One row per tier A label: the maximum fold change over all contributing records and over engineered records only, which record and drug each came from, and whether the 2× call differs between them |
+| `primary_reference_table.tsv` | 168 | Every phenotype record behind the 7 reclassification candidates, the 41 common unphenotyped substitutions and the three apparent circulating resistance alleles, with drug, value, assay, strain generation, record-level tier and the DOI of the primary study |
 
 Reference coordinates are **NC_001806** (HSV-1) and **NC_001798** (HSV-2)
 throughout. Positions are 1-based amino-acid positions in the reference protein.
