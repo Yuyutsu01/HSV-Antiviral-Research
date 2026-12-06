@@ -286,4 +286,116 @@ the null's metric is named in 6.1	True	True	pass
 Phase 4 bootstrap size is stated	True	True	pass
 and the metrics without an interval are named	True	True	pass
 permutation replicate count is stated	True	True	pass
-guide states this gate's size	288	288	pass
+MANUSCRIPT temporal table has five cut-offs	5	5	pass
+MANUSCRIPT 2005 train n	41	41.0	pass
+MANUSCRIPT 2005 test n	78	78.0	pass
+MANUSCRIPT 2005 structure lift	0.191	0.191	pass
+MANUSCRIPT 2005 frequency lift	-0.006	-0.006	pass
+MANUSCRIPT 2005 conservation lift	0.064	0.064	pass
+MANUSCRIPT 2005 esm lift	0.118	0.118	pass
+MANUSCRIPT 2005 full lift	0.149	0.149	pass
+MANUSCRIPT 2008 train n	47	47.0	pass
+MANUSCRIPT 2008 test n	72	72.0	pass
+MANUSCRIPT 2008 structure lift	0.214	0.214	pass
+MANUSCRIPT 2008 frequency lift	0.042	0.042	pass
+MANUSCRIPT 2008 conservation lift	0.08	0.08	pass
+MANUSCRIPT 2008 esm lift	0.052	0.052	pass
+MANUSCRIPT 2008 full lift	0.162	0.162	pass
+MANUSCRIPT 2010 train n	52	52.0	pass
+MANUSCRIPT 2010 test n	67	67.0	pass
+MANUSCRIPT 2010 structure lift	0.216	0.217	pass
+MANUSCRIPT 2010 frequency lift	0.042	0.042	pass
+MANUSCRIPT 2010 conservation lift	0.057	0.057	pass
+MANUSCRIPT 2010 esm lift	-0.011	-0.011	pass
+MANUSCRIPT 2010 full lift	0.123	0.123	pass
+MANUSCRIPT 2012 train n	59	59.0	pass
+MANUSCRIPT 2012 test n	60	60.0	pass
+MANUSCRIPT 2012 structure lift	0.23	0.23	pass
+MANUSCRIPT 2012 frequency lift	0.053	0.053	pass
+MANUSCRIPT 2012 conservation lift	0.057	0.057	pass
+MANUSCRIPT 2012 esm lift	0.05	0.05	pass
+MANUSCRIPT 2012 full lift	0.09	0.09	pass
+MANUSCRIPT 2015 train n	70	70.0	pass
+MANUSCRIPT 2015 test n	49	49.0	pass
+MANUSCRIPT 2015 structure lift	0.171	0.171	pass
+MANUSCRIPT 2015 frequency lift	0.021	0.021	pass
+MANUSCRIPT 2015 conservation lift	0.169	0.169	pass
+MANUSCRIPT 2015 esm lift	0.101	0.101	pass
+MANUSCRIPT 2015 full lift	0.075	0.075	pass
+guide temporal table has five cut-offs	5	5	pass
+guide 2005 train n	41	41.0	pass
+guide 2005 test n	78	78.0	pass
+guide 2005 structure lift	0.191	0.191	pass
+guide 2005 frequency lift	-0.006	-0.006	pass
+guide 2005 conservation lift	0.064	0.064	pass
+guide 2005 esm lift	0.118	0.118	pass
+guide 2005 full lift	0.149	0.149	pass
+guide 2008 train n	47	47.0	pass
+guide 2008 test n	72	72.0	pass
+guide 2008 structure lift	0.214	0.214	pass
+guide 2008 frequency lift	0.042	0.042	pass
+guide 2008 conservation lift	0.08	0.08	pass
+guide 2008 esm lift	0.052	0.052	pass
+guide 2008 full lift	0.162	0.162	pass
+guide 2010 train n	52	52.0	pass
+guide 2010 test n	67	67.0	pass
+guide 2010 structure lift	0.216	0.217	pass
+guide 2010 frequency lift	0.042	0.042	pass
+guide 2010 conservation lift	0.057	0.057	pass
+guide 2010 esm lift	-0.011	-0.011	pass
+guide 2010 full lift	0.123	0.123	pass
+guide 2012 train n	59	59.0	pass
+guide 2012 test n	60	60.0	pass
+guide 2012 structure lift	0.23	0.23	pass
+guide 2012 frequency lift	0.053	0.053	pass
+guide 2012 conservation lift	0.057	0.057	pass
+guide 2012 esm lift	0.05	0.05	pass
+guide 2012 full lift	0.09	0.09	pass
+guide 2015 train n	70	70.0	pass
+guide 2015 test n	49	49.0	pass
+guide 2015 structure lift	0.171	0.171	pass
+guide 2015 frequency lift	0.021	0.021	pass
+guide 2015 conservation lift	0.169	0.169	pass
+guide 2015 esm lift	0.101	0.101	pass
+guide 2015 full lift	0.075	0.075	pass
+MANUSCRIPT quotes the secondary structure range	True	True	pass
+MANUSCRIPT quotes the secondary frequency range	True	True	pass
+primary alternatives stay under 0.169	True	True	pass
+secondary alternatives do not	0.23	0.23	pass
+MANUSCRIPT quotes the secondary set's best alternative	True	True	pass
+MANUSCRIPT no longer claims that ceiling for every split	False	False	pass
+MANUSCRIPT calls the splits nested, not independent	True	True	pass
+MANUSCRIPT no longer calls them independent prospective splits	False	False	pass
+MANUSCRIPT says in or before the cut-off	True	True	pass
+guide quotes the secondary set's best alternative	True	True	pass
+guide no longer claims that ceiling for every split	False	False	pass
+guide calls the splits nested, not independent	True	True	pass
+guide no longer calls them independent prospective splits	False	False	pass
+guide says in or before the cut-off	True	True	pass
+MANUSCRIPT HSV2_to_HSV1 structure ridge AP	0.9017	0.902	pass
+MANUSCRIPT HSV2_to_HSV1 structure forest AP	0.8248	0.825	pass
+MANUSCRIPT HSV2_to_HSV1 full ridge AP	0.6324	0.632	pass
+MANUSCRIPT HSV2_to_HSV1 full forest AP	0.8743	0.874	pass
+MANUSCRIPT HSV1_to_HSV2 structure ridge AP	0.9958	0.996	pass
+MANUSCRIPT HSV1_to_HSV2 structure forest AP	1.0	1.0	pass
+MANUSCRIPT HSV1_to_HSV2 full ridge AP	0.9161	0.916	pass
+MANUSCRIPT HSV1_to_HSV2 full forest AP	0.9821	0.982	pass
+MANUSCRIPT cross-virus table has both directions	2	2	pass
+guide HSV2_to_HSV1 structure ridge AP	0.9017	0.902	pass
+guide HSV2_to_HSV1 structure forest AP	0.8248	0.825	pass
+guide HSV2_to_HSV1 full ridge AP	0.6324	0.632	pass
+guide HSV2_to_HSV1 full forest AP	0.8743	0.874	pass
+guide HSV1_to_HSV2 structure ridge AP	0.9958	0.996	pass
+guide HSV1_to_HSV2 structure forest AP	1.0	1.0	pass
+guide HSV1_to_HSV2 full ridge AP	0.9161	0.916	pass
+guide HSV1_to_HSV2 full forest AP	0.9821	0.982	pass
+guide cross-virus table has both directions	2	2	pass
+MANUSCRIPT scopes the full model's collapse to ridge	True	True	pass
+guide scopes the full model's collapse to ridge	True	True	pass
+resolved DOIs in the catalogue	89	89	pass
+publishers behind them	10	10	pass
+MANUSCRIPT attributes the 89 to the catalogue	True	True	pass
+MANUSCRIPT gives the modelled variants their own counts	True	True	pass
+guide attributes the 89 to the catalogue	True	True	pass
+guide gives the modelled variants their own counts	True	True	pass
+guide states this gate's size	400	400	pass

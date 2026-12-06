@@ -56,8 +56,8 @@ signal is strongest in thymidine kinase, whose substrate pocket is resolved with
 primase the active site is demonstrably unresolved. It survives a retrospective
 temporal test with contemporary features: across five nested hold-outs
 splitting the literature from 2005 to 2015, structure is the best feature group
-at every cut-off, at a lift of +0.171 to +0.230 against a best-of-the-rest that
-never exceeds +0.169. It also survives an explicit 50-residue training buffer
+at every cut-off, at a lift of +0.171 to +0.230 on the primary set against a
+best-of-the-rest that never exceeds +0.169 there. It also survives an explicit 50-residue training buffer
 around every test fold, and labels recomputed from engineered records alone. At
 the pre-declared 2-fold operating point the best-ranking model's Matthews
 correlation is 0.15, and 8 of 22 models classify every variant identically. A model that ranks well and decides uselessly is the honest
@@ -999,34 +999,41 @@ because HSV-2 structural features are inherited from HSV-1 geometry by
 alignment — so the HSV-1 → HSV-2 direction tests a model against features
 derived from its own training virus.
 
-| Direction | Train n | Test n | Floor | Structure AP (ridge) | Structure AP (forest) | Full model AP (ridge) |
-| --- | --- | --- | --- | --- | --- | --- |
-| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.902** (+0.216) | 0.825 (+0.139) | 0.632 (−0.053) |
-| HSV-1 → HSV-2 | 89 | 30 | 0.867 | 0.996 (+0.129) | 1.000 (+0.133) | 0.916 (+0.049) |
+| Direction | Train n | Test n | Floor | Structure AP (ridge) | Structure AP (forest) | Full model AP (ridge) | Full model AP (forest) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.902** (+0.216) | 0.825 (+0.139) | 0.632 (−0.053) | 0.874 (+0.189) |
+| HSV-1 → HSV-2 | 89 | 30 | 0.867 | 0.996 (+0.129) | 1.000 (+0.133) | 0.916 (+0.049) | 0.982 (+0.115) |
 
 The honest direction holds up: trained on 30 labels from the other virus,
-structure alone transfers at a lift of +0.218, larger than the +0.185 it
-achieves in cross-validation on the full set. The full model does not — with
-ridge it collapses to 0.632, below the floor of 0.685, which is what
-overfitting 30 training rows across five feature groups looks like.
+structure alone transfers at a lift of +0.216, larger than the +0.185 it
+achieves in cross-validation on the full set. The full model transfers only as
+a forest: with ridge it collapses to 0.632, below the floor of 0.685, which is
+what overfitting 30 training rows across five feature groups looks like, while
+the forest recovers to 0.874 (+0.189). Three of the eight entries are
+non-degenerate at the 2-fold threshold — structure-only ridge in the honest
+direction and the ridge full model in both.
 
-Both estimators are reported for each direction. An earlier version of this
-table gave ridge for one direction and forest for the other, which is the
+Both estimators are reported for both models in each direction. An earlier
+version of this table gave ridge for one direction and forest for the other, which is the
 higher of the two in each row: the estimators disagree by more than the
 difference between the directions, so choosing per row that way overstated the
 result.
 
 ### 5.6 External validation: the temporal hold-out
 
-The protocol's strongest declared test: train on mutations characterised before
-a cut-off year, test on those characterised after. It approximates prospective
-validation — knowing only what was published by a given date, can the model
-identify what was subsequently discovered?
+The protocol's strongest declared test: train on mutations characterised in or
+before a cut-off year, test on those characterised after. It is a retrospective
+split with contemporary features and not prospective validation: only the
+assignment of a variant to one side uses the cut-off, while every feature and
+every label is of today. The five splits are also nested rather than
+independent, each training set containing the one before it.
 
 A mutation's year is the earliest among its references. All 89 distinct study
-DOIs resolved to a publication year through Crossref, spanning 1987–2025 across
-10 publishers, so **every one of the 235 labelled variants carries a year**
-and the split is not confounded with journal. The secondary set of 235 is all
+DOIs in the active catalogue resolved to a publication year through Crossref,
+spanning 1987–2025 across 10 publishers, so **every one of the 235 labelled
+variants carries a year** and the split cannot be confounded with journal. The
+235 themselves draw on 67 of those DOIs across 9 publishers, and the 119
+primary variants on 52. The secondary set of 235 is all
 tiers together and contains the 119 Tier A primary set, rather than standing
 beside it.
 
@@ -1040,24 +1047,29 @@ Average-precision **lift over the test-set prevalence floor**, primary Tier A
 | Cut-off | Train → test | Structure | Frequency | Conservation | ESM-2 | Full |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2005 | 41 → 78 | **+0.191** | −0.006 | +0.064 | +0.118 | +0.149 |
-| 2008 | 47 → 72 | **+0.215** | +0.019 | +0.100 | +0.052 | +0.162 |
-| 2010 | 52 → 67 | **+0.218** | +0.020 | +0.062 | −0.011 | +0.123 |
-| **2012** | **59 → 60** | **+0.229** | +0.030 | +0.042 | +0.050 | +0.090 |
-| 2015 | 70 → 49 | **+0.170** | −0.006 | +0.162 | +0.101 | +0.075 |
+| 2008 | 47 → 72 | **+0.214** | +0.042 | +0.080 | +0.052 | +0.162 |
+| 2010 | 52 → 67 | **+0.217** | +0.042 | +0.057 | −0.011 | +0.123 |
+| **2012** | **59 → 60** | **+0.230** | +0.053 | +0.057 | +0.050 | +0.090 |
+| 2015 | 70 → 49 | **+0.171** | +0.021 | +0.169 | +0.101 | +0.075 |
 
-Secondary set, 235 variants: structure lift **+0.254 to +0.349**, frequency
-**+0.001 to +0.025**.
+Secondary set, 235 variants: structure lift **+0.253 to +0.349**, frequency
+**+0.036 to +0.049**.
 
-**Structure-only is the best model at every cut-off on both sets**, with a lift
-that never falls below +0.171 and no alternative reaching +0.169 at any split.
-Nothing else is stable: conservation ranges from +0.042 to +0.162 across the
-five splits, ESM-2 from −0.011 to +0.118, and the full model from +0.075 to
-+0.162 — all positive, none within reach of structure, and none holding a
-consistent rank against each other. Frequency straddles zero throughout.
+**Structure-only is the best feature group at every cut-off on both sets**, with
+a lift that never falls below +0.171 on the primary set and +0.253 on the
+secondary. The ceiling on the alternatives is a primary-set statement: there
+none reaches +0.169, whereas on the secondary set the best alternative reaches
++0.230. Nothing else is stable: on the primary set conservation ranges from
++0.057 to +0.169 across the five splits, ESM-2 from −0.011 to +0.118, and the
+full model from +0.075 to +0.162 — all positive on balance, none holding a
+consistent rank against each other. Frequency stays within 0.06 of its floor
+throughout, dipping marginally below it only at 2005.
 
-This is the most persuasive single result in the project. Five independent
-prospective splits, no tuning against any of them, and the same feature group
-wins each time by a margin no alternative approaches.
+This is the most persuasive single result in the project, with the
+qualifications above attached: five nested retrospective splits of one dataset
+rather than five independent tests, no tuning against any of them, and the same
+feature group winning each time by a margin only conservation at 2015
+approaches.
 
 **One confound the split exposes, which is a finding about the literature
 rather than about the models.** Resistance prevalence falls sharply from train
@@ -1385,9 +1397,10 @@ active site, where the distance feature has nothing to measure; UL5 scores just
 as poorly but does have a resolved site, so its row is not explained by the
 flag. (**B**) Average-precision
 lift over the test-set floor for each feature group across the five temporal
-hold-outs, training on substitutions first characterised before the cut-off year
-and testing on those characterised after. Structure is the best feature group at
-every cut-off; no alternative exceeds +0.169 at any split.
+hold-outs, training on substitutions first characterised in or before the
+cut-off year and testing on those characterised after. Structure is the best
+feature group at every cut-off; on this primary set no alternative exceeds
++0.169 at any split.
 
 Figures are generated by `scripts/p4_08_figures.py` from the committed summary
 files alone. The gate checks every plotted value against its source summary, so

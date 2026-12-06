@@ -1321,8 +1321,8 @@ flag. HSV-2 UL30 is omitted: all 18 of its variants are positive, so average
 precision is 1.0 and carries no information, which leaves 101 of the 119 in the
 panel. (**B**) Average-precision lift over the test-set floor for each feature
 group across the five temporal hold-outs, training on substitutions first
-characterised before the cut-off year and testing on those characterised after.
-Structure is the best feature group at every cut-off.
+characterised in or before the cut-off year and testing on those characterised
+after. Structure is the best feature group at every cut-off.
 
 #### 3.6.2 Good ranking, unusable decisions
 
@@ -1381,26 +1381,32 @@ features are inherited from HSV-1 geometry by alignment (Section 2.7), so the
 HSV-1 → HSV-2 direction tests a model against features derived from its own
 training virus (Table 14).
 
-Table 14: Cross-virus transfer ability for the structure-only model
+Table 14: Cross-virus transfer, both estimators of the structure-only and the full model
 
-| Direction | Train n | Test n | Floor | Structure AP (ridge) | Structure AP (forest) | Full model AP (ridge) |
-| --- | --- | --- | --- | --- | --- | --- |
-| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.902** (+0.216) | 0.825 (+0.139) | 0.632 (−0.053) |
-| HSV-1 → HSV-2 | 89 | 30 | 0.867 | 0.996 (+0.129) | 1.000 (+0.133) | 0.916 (+0.049) |
+| Direction | Train n | Test n | Floor | Structure AP (ridge) | Structure AP (forest) | Full model AP (ridge) | Full model AP (forest) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **HSV-2 → HSV-1** | 30 | 89 | 0.685 | **0.902** (+0.216) | 0.825 (+0.139) | 0.632 (−0.053) | 0.874 (+0.189) |
+| HSV-1 → HSV-2 | 89 | 30 | 0.867 | 0.996 (+0.129) | 1.000 (+0.133) | 0.916 (+0.049) | 0.982 (+0.115) |
 
 The honest direction holds up. Trained on just 30 labels from the other virus,
 structure alone transfers at a lift of +0.216, larger than the +0.185 it
-achieves in cross-validation on the full set. The full model does not transfer:
-with ridge it collapses to 0.632, below the floor of 0.685, which is what
-overfitting 30 training rows across five feature groups looks like. Both
-estimators are reported for each direction because they disagree by more than
-the difference between the directions, and quoting whichever is higher in each
-row would overstate the result.
+achieves in cross-validation on the full set. The full model transfers only as a
+forest. With ridge it collapses to 0.632 in the honest direction, below the
+floor of 0.685, which is what overfitting 30 training rows across five feature
+groups looks like; the forest recovers to 0.874 (+0.189), within 0.03 of the
+best structure-only figure, so the collapse belongs to the penalised linear fit
+rather than to the feature union. Both estimators are therefore reported for
+both models in each direction, because they disagree by more than the
+difference between the directions and quoting whichever is higher in each row
+would overstate the result. Three of the eight entries are non-degenerate at
+the 2-fold threshold — structure-only ridge in the honest direction and the
+ridge full model in both — so these average precisions describe ranking ability
+and not a usable classifier.
 
 #### 3.7.2 Retrospective temporal hold-out
 
-The protocol's strongest declared test: train on mutations characterised before
-a cut-off year and test on those characterised after.
+The protocol's strongest declared test: train on mutations characterised in or
+before a cut-off year and test on those characterised after.
 
 **It is a retrospective split with contemporary features, and it is not
 prospective validation.** The distinction is worth stating plainly because an
@@ -1423,9 +1429,12 @@ across the five is therefore agreement among overlapping samples and must not be
 read as five replications.
 
 A mutation's year is the earliest among its references. All 89 distinct study
-DOIs resolved to a publication year through Crossref, spanning 1987 to 2025
-across 10 publishers, so **every one of the 235 labelled variants carries a
-year** and the split is not confounded with journal. The secondary set of 235 is
+DOIs in the active catalogue resolved to a publication year through Crossref,
+spanning 1987 to 2025 across 10 publishers, so **every one of the 235 labelled
+variants carries a year**: no variant is dropped for want of a date, and
+because the resolution is complete rather than partial the split cannot be
+confounded with journal. The 235 themselves draw on 67 of those DOIs across 9
+publishers, and the 119 primary variants on 52. The secondary set of 235 is
 all tiers together and contains the 119 tier A primary set rather than standing
 beside it.
 
@@ -1448,19 +1457,23 @@ Table 15: Across five temporal holdouts, the average-precision lift exceeds the 
 On the secondary set of 235 variants the structure lift runs from **+0.253 to
 +0.349** and frequency from +0.036 to +0.049.
 
-**Structure-only is the best feature group at every cut-off on both sets**, with
-a lift that never falls below +0.171, while no alternative exceeds +0.169 at any
-split. That margin is not uniform: at 2015 conservation reaches +0.169 against
-structure's +0.171, so on that split the two are indistinguishable and the
-ranking rests on the third decimal. Nothing else is stable: conservation ranges
-from +0.057 to +0.169 across the five splits, ESM-2 from −0.011 to +0.118, and
-the full model from +0.075 to +0.162 — all positive on balance, none holding a
-consistent rank against the others. Frequency stays within 0.06 of its floor
+**Structure-only is the best feature group at every cut-off on both sets**,
+with a lift that never falls below +0.171 on the primary set and +0.253 on the
+secondary. The ceiling on the alternatives is a primary-set statement: there no
+alternative exceeds +0.169, whereas on the secondary set the best alternative
+reaches +0.230 at 2005 and +0.204 at 2015, narrowing structure's margin to
++0.023 at 2005. The margin is not uniform on the primary set either: at 2015
+conservation reaches +0.169 against structure's +0.171, so on that split the
+two are indistinguishable and the ranking rests on the third decimal. Nothing
+else is stable: conservation ranges from +0.057 to +0.169 across the five
+splits, ESM-2 from −0.011 to +0.118, and the full model from +0.075 to +0.162 —
+all positive on balance, none holding a consistent rank against the others. Frequency stays within 0.06 of its floor
 throughout, dipping marginally below it only at 2005.
 
 This is the most persuasive single result in the study, with the two
 qualifications above attached: no tuning against any split, and the same feature
-group winning at every cut-off by a margin no alternative approaches — across
+group winning at every cut-off by a margin only conservation at 2015
+approaches — across
 five nested retrospective splits of one dataset rather than five independent
 tests.
 
@@ -1479,7 +1492,7 @@ untouched — necessarily also drops the variants with no such record, so the tw
 causes were separated by a third arm that drops the same rows but keeps the
 committed labels (Table 16).
 
-Table 16: The structure-only random forest lift under committed labels, the same training rows with committed labels, and pre-cut-off labels. Table 15 takes the better of the two estimators at each cut-off, so its structure column is not directly comparable with the first column here.
+Table 16: The structure-only random forest lift under three arms — the committed labels on all training rows, those same labels on the rows that survive the pre-cut-off filter, and pre-cut-off labels on those same rows. Table 15 takes the better of the two estimators at each cut-off, so its structure column is not directly comparable with the first column here.
 
 | Cut-off | Train n | Committed | Same rows, committed labels | Pre-cut-off labels |
 | --- | --- | --- | --- | --- |
@@ -1493,10 +1506,14 @@ Table 16: The structure-only random forest lift under committed labels, the same
 sensitivity is to training-set size.** At 2012 the lift falls from +0.230 to
 +0.190 on dropping 10 training rows and only from +0.190 to +0.169 on relabelling
 the rest; at 2015 it falls from +0.171 to +0.102 on dropping 19 rows, and
-relabelling then moves it marginally back up. Frequency is unchanged at four of
-the five cut-offs, because its label-bearing records are nearly all
-pre-cut-off. Structure remains the leading feature group in every arm at every
-cut-off. The honest summary is that the temporal result is robust to the label
+relabelling then moves it marginally back up. Frequency's lift is identical in
+all three arms at 2010, 2012 and 2015, and identical between the committed and
+the pre-cut-off arms at 2008; it moves only at 2005, where dropping the two
+training rows without a pre-cut-off number takes it from −0.006 to −0.014 and
+relabelling the rest then lifts it to +0.038. Structure remains the leading
+feature group in every arm at four of the five cut-offs, but not at 2015, where
+conservation leads both corrected arms at +0.158 against structure's +0.136 and
++0.135. The honest summary is that the temporal result is robust to the label
 leak and fragile to sample size, which at 41 to 70 training variants is what
 should be expected.
 

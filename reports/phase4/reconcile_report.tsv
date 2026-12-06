@@ -598,6 +598,65 @@ table	prose observed never below -0.05	True	True	pass
 table	prose buffer drops at least	10	10	pass
 table	prose buffer drops at most	36	36	pass
 table	prose buffer median drop	19	19	pass
+table	3.7.1 full ridge is below the floor in the honest direction	True	True	pass
+table	3.7.1 full forest is above it	True	True	pass
+table	3.7.1 full forest honest lift	0.189	0.189	pass
+table	3.7.1 gap to the best structure-only AP	True	True	pass
+table	3.7.1 paragraph scopes the collapse to the forest	True	True	pass
+table	3.7.1 paragraph does not say the full model fails outright	False	False	pass
+table	3.7.1 non-degenerate entries among the eight reported	3	3	pass
+table	3.7.1 paragraph states that count	True	True	pass
+table	T14 caption no longer claims one model	False	False	pass
+table	T14 caption names both models	True	True	pass
+table	3.7.2 primary_tier_A 2005 structure leads	True	True	pass
+table	3.7.2 primary_tier_A 2008 structure leads	True	True	pass
+table	3.7.2 primary_tier_A 2010 structure leads	True	True	pass
+table	3.7.2 primary_tier_A 2012 structure leads	True	True	pass
+table	3.7.2 primary_tier_A 2015 structure leads	True	True	pass
+table	3.7.2 secondary_all_tiers 2005 structure leads	True	True	pass
+table	3.7.2 secondary_all_tiers 2008 structure leads	True	True	pass
+table	3.7.2 secondary_all_tiers 2010 structure leads	True	True	pass
+table	3.7.2 secondary_all_tiers 2012 structure leads	True	True	pass
+table	3.7.2 secondary_all_tiers 2015 structure leads	True	True	pass
+table	3.7.2 primary structure floor	0.171	0.171	pass
+table	3.7.2 secondary structure floor	0.253	0.253	pass
+table	3.7.2 primary alternative ceiling under 0.169	True	True	pass
+table	3.7.2 secondary cut-offs whose best alternative exceeds 0.169	4	4	pass
+table	3.7.2 secondary best alternative at 2005	0.23	0.23	pass
+table	3.7.2 secondary best alternative at 2015	0.204	0.204	pass
+table	3.7.2 secondary narrowest margin	0.023	0.023	pass
+table	3.7.2 paragraph scopes the 0.169 ceiling to the primary set	True	True	pass
+table	3.7.2 paragraph no longer claims it for every split	False	False	pass
+table	3.7.2 corrected arms where structure leads	8	8	pass
+table	3.7.2 cut-offs where it leads both corrected arms	['2005', '2008', '2010', '2012']	['2005', '2008', '2010', '2012']	pass
+table	3.7.2 2015 same_rows_committed_labels leader	conservation_only	conservation_only	pass
+table	3.7.2 2015 same_rows_committed_labels leading lift	0.158	0.158	pass
+table	3.7.2 2015 same_rows_committed_labels structure best	0.136	0.136	pass
+table	3.7.2 2015 models leader	conservation_only	conservation_only	pass
+table	3.7.2 2015 models leading lift	0.158	0.158	pass
+table	3.7.2 2015 models structure best	0.135	0.135	pass
+table	3.7.2 paragraph names the 2015 exception	True	True	pass
+table	3.7.2 paragraph no longer claims every arm at every cut-off	False	False	pass
+table	3.7.2 cut-offs where frequency is identical in all three arms	['2010', '2012', '2015']	['2010', '2012', '2015']	pass
+table	3.7.2 2008 committed equals pre-cut-off	True	True	pass
+table	3.7.2 2008 middle arm differs	True	True	pass
+table	3.7.2 2005 frequency committed	-0.006	-0.006	pass
+table	3.7.2 2005 frequency same rows	-0.014	-0.014	pass
+table	3.7.2 2005 frequency pre-cut-off	0.038	0.038	pass
+table	3.7.2 2005 rows without a pre-cut-off number	2	2	pass
+table	3.7.2 paragraph no longer claims four unchanged cut-offs	False	False	pass
+table	3.7.2 paragraph lists the three identical arms	True	True	pass
+table	3.7.2 resolved DOIs in the catalogue	89	89	pass
+table	3.7.2 publishers behind them	10	10	pass
+table	3.7.2 modelled variants in the 235 set	235	235	pass
+table	3.7.2 DOIs behind the 235 set	67	67	pass
+table	3.7.2 publishers behind the 235 set	9	9	pass
+table	3.7.2 modelled variants in the 119 set	119	119	pass
+table	3.7.2 DOIs behind the 119 set	52	52	pass
+table	3.7.2 publishers behind the 119 set	9	9	pass
+table	3.7.2 paragraph attributes the 89 to the catalogue	True	True	pass
+table	3.7.2 paragraph gives the 235 their own counts	True	True	pass
+table	3.7.2 opening says in or before the cut-off	True	True	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass
@@ -647,9 +706,11 @@ cell	T14 HSV2_to_HSV1 floor	0.685	0.6854	pass
 cell	T14 HSV2_to_HSV1 struct ridge	0.902	0.9017	pass
 cell	T14 HSV2_to_HSV1 struct forest	0.825	0.8248	pass
 cell	T14 HSV2_to_HSV1 full ridge	0.632	0.6324	pass
+cell	T14 HSV2_to_HSV1 full forest	0.874	0.8743	pass
 cell	T14 HSV1_to_HSV2 train	89.0	89	pass
 cell	T14 HSV1_to_HSV2 test	30.0	30	pass
 cell	T14 HSV1_to_HSV2 floor	0.867	0.8667	pass
 cell	T14 HSV1_to_HSV2 struct ridge	0.996	0.9958	pass
 cell	T14 HSV1_to_HSV2 struct forest	1.0	1.0	pass
 cell	T14 HSV1_to_HSV2 full ridge	0.916	0.9161	pass
+cell	T14 HSV1_to_HSV2 full forest	0.982	0.9821	pass

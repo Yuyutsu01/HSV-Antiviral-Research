@@ -776,6 +776,126 @@ def main():
           "point estimates without intervals" in ms, True)
     check("permutation replicate count is stated", "$R = 100$ replicates" in ms, True)
 
+    # Both companion documents restate the temporal and cross-virus tables.
+    # Each carried figures from a superseded run while this gate passed, so
+    # every cell is now read back out of the committed summaries, and the
+    # claims that are label-set-specific are required to say so.
+    tmp = load(REP / "phase4" / "temporal_holdout.json")["label_sets"]
+    flat_ms = re.sub(r"\s+", " ", ms)
+    flat_guide = re.sub(r"\s+", " ", guide)
+    cand = [("structure", ("structure_only", "structure_only_forest")),
+            ("frequency", ("frequency_only",)),
+            ("conservation", ("conservation_only",)),
+            ("esm", ("esm_only",)),
+            ("full", ("full_model", "full_model_forest"))]
+
+    def cellnum(s):
+        s = s.replace("**", "").replace("−", "-").replace("+", "").strip()
+        m = re.search(r"-?\d+(?:\.\d+)?", s)
+        return float(m.group(0)) if m else None
+
+    def temporal_rows(doc):
+        out = {}
+        for line in doc.split("\n"):
+            m = re.match(r"^\| \*{0,2}(20\d\d)\*{0,2} \|", line)
+            if m:
+                out[m.group(1)] = [c.strip() for c in
+                                   line.strip().strip("|").split("|")]
+        return out
+
+    for name, doc in (("MANUSCRIPT", ms), ("guide", guide)):
+        tr = temporal_rows(doc)
+        check(f"{name} temporal table has five cut-offs", len(tr), 5)
+        for yr, row in sorted(tr.items()):
+            node = tmp["primary_tier_A"]["cutoffs"][yr]
+            M = node["models"]
+            check(f"{name} {yr} train n",
+                  cellnum(row[1].split("→")[0]), node["n_train"])
+            check(f"{name} {yr} test n",
+                  cellnum(row[1].split("→")[1]), node["n_test"])
+            for i, (grp, keys) in enumerate(cand, start=2):
+                want = max(M[k]["ap_lift_over_prevalence"] for k in keys
+                           if k in M)
+                check(f"{name} {yr} {grp} lift", cellnum(row[i]),
+                      round(want, 3), 0.0011)
+
+    sec = tmp["secondary_all_tiers"]["cutoffs"]
+
+    def secrange(keys):
+        v = [max(n["models"][k]["ap_lift_over_prevalence"] for k in keys
+                 if k in n["models"]) for n in sec.values()]
+        return round(min(v), 3), round(max(v), 3)
+
+    s_lo, s_hi = secrange(("structure_only", "structure_only_forest"))
+    f_lo, f_hi = secrange(("frequency_only",))
+    check("MANUSCRIPT quotes the secondary structure range",
+          f"structure lift **+{s_lo:.3f} to +{s_hi:.3f}**" in flat_ms, True)
+    check("MANUSCRIPT quotes the secondary frequency range",
+          f"frequency **+{f_lo:.3f} to +{f_hi:.3f}**" in flat_ms, True)
+
+    # The 0.169 ceiling on the alternatives holds on the primary set only.
+    def bestalt(cutoffs):
+        return max(max(v["ap_lift_over_prevalence"] for k, v in
+                       n["models"].items()
+                       if not k.startswith("structure_only"))
+                   for n in cutoffs.values())
+
+    check("primary alternatives stay under 0.169",
+          bestalt(tmp["primary_tier_A"]["cutoffs"]) < 0.169, True)
+    check("secondary alternatives do not",
+          round(bestalt(sec), 3), 0.230, 0.0006)
+    for name, doc in (("MANUSCRIPT", flat_ms), ("guide", flat_guide)):
+        check(f"{name} quotes the secondary set's best alternative",
+              f"best alternative reaches +{bestalt(sec):.3f}" in doc, True)
+        check(f"{name} no longer claims that ceiling for every split",
+              "no alternative reaching +0.169 at any split" in doc, False)
+        check(f"{name} calls the splits nested, not independent",
+              "nested retrospective splits" in doc, True)
+        check(f"{name} no longer calls them independent prospective splits",
+              "independent prospective splits" in doc, False)
+        check(f"{name} says in or before the cut-off",
+              "characterised in or before a" in doc, True)
+
+    # Cross-virus: both estimators of both models, in both documents.
+    cvd = cross["label_sets"]["primary_tier_A"]["directions"]
+    cvcols = [("structure ridge", "structure_only"),
+              ("structure forest", "structure_only_forest"),
+              ("full ridge", "full_model"),
+              ("full forest", "full_model_forest")]
+    for name, doc in (("MANUSCRIPT", ms), ("guide", guide)):
+        found = 0
+        for line in doc.split("\n"):
+            m = re.match(r"^\| \*{0,2}(HSV-[12] → HSV-[12])\*{0,2} \|",
+                         line)
+            if not m:
+                continue
+            found += 1
+            key = (m.group(1).replace("HSV-1", "HSV1")
+                   .replace("HSV-2", "HSV2").replace(" → ", "_to_"))
+            node = cvd[key]
+            row = [c.strip() for c in line.strip().strip("|").split("|")]
+            off = len(row) - 4
+            for i, (lab, mk) in enumerate(cvcols):
+                check(f"{name} {key} {lab} AP", cellnum(row[off + i]),
+                      node["models"][mk]["average_precision"], 0.0006)
+        check(f"{name} cross-virus table has both directions", found, 2)
+    for name, doc in (("MANUSCRIPT", flat_ms), ("guide", flat_guide)):
+        check(f"{name} scopes the full model's collapse to ridge",
+              "full model transfers only as a forest" in doc, True)
+
+    # The DOI count belongs to the catalogue; the modelled variants use fewer.
+    dy = {d: v for d, v in
+          load(ROOT / "data" / "raw" / "doi_years.json")["years"].items()
+          if v.get("year")}
+    check("resolved DOIs in the catalogue", len(dy), 89)
+    check("publishers behind them",
+          len({v["publisher"] for v in dy.values()}), 10)
+    for name, doc in (("MANUSCRIPT", flat_ms), ("guide", flat_guide)):
+        check(f"{name} attributes the 89 to the catalogue",
+              "89 distinct study DOIs in the active catalogue" in doc, True)
+        check(f"{name} gives the modelled variants their own counts",
+              "67 of those DOIs across 9 publishers" in doc, True)
+
     # The guide quotes the size of this gate, so the gate checks the quote.
     # The count includes this check, which is the fixed point to write down.
     m = re.search(r"runs \*\*(\d+) checks\*\*", guide)

@@ -744,45 +744,54 @@ Two tests the models were never tuned against.
 
 ### Cross-virus transfer
 
-| Direction | Test n | Floor | Structure AP | Lift |
-| --- | --- | --- | --- | --- |
-| **HSV-2 → HSV-1** | 89 | 0.685 | **0.904** | **+0.218** |
-| HSV-1 → HSV-2 | 30 | 0.867 | 1.000 | +0.133 |
+| Direction | Test n | Floor | Structure AP (ridge) | Structure AP (forest) | Full model AP (ridge) | Full model AP (forest) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **HSV-2 → HSV-1** | 89 | 0.685 | **0.902** (+0.216) | 0.825 (+0.139) | 0.632 (−0.053) | 0.874 (+0.189) |
+| HSV-1 → HSV-2 | 30 | 0.867 | 0.996 (+0.129) | 1.000 (+0.133) | 0.916 (+0.049) | 0.982 (+0.115) |
 
 HSV-2 → HSV-1 is the honest direction, because HSV-2 structural features are
 inherited from HSV-1 geometry by alignment — so the reverse direction would
 test a model against features derived from its own training virus.
 
 Trained on just 30 labels from the other virus, structure alone transfers at a
-*larger* lift than it achieves in cross-validation. The full model does not —
-it collapses to AP 0.632, below the floor, which is what overfitting 30
-training rows across five feature groups looks like.
+*larger* lift than it achieves in cross-validation. The full model transfers
+only as a forest — with ridge it collapses to AP 0.632, below the floor, which
+is what overfitting 30 training rows across five feature groups looks like,
+while the forest recovers to 0.874 (+0.189). Both estimators are given for both
+models, because taking the higher of the two in each row would overstate the
+result.
 
 ### The temporal hold-out
 
-The strongest declared test: train on mutations characterised before a cut-off
-year, test on those characterised after. It approximates genuine prospective
-validation — *knowing only what was published by a given date, can the model
-identify what was discovered next?*
+The strongest declared test: train on mutations characterised in or before a
+cut-off year, test on those characterised after. It is a retrospective split
+with contemporary features and not prospective validation — only the assignment
+of a variant to one side uses the cut-off, while every feature and every label
+is of today — and the five splits are nested rather than independent.
 
-All 89 distinct study DOIs resolved to publication years via Crossref, spanning
-1987–2025 across 10 publishers, so the split is not confounded with journal.
+All 89 distinct study DOIs in the active catalogue resolved to publication
+years via Crossref, spanning 1987–2025 across 10 publishers, so the split
+cannot be confounded with journal. The 235 modelled variants themselves draw on
+67 of those DOIs across 9 publishers, and the 119 primary variants on 52.
 
 | Cut-off | Train → test | Structure | Frequency | Conservation | ESM-2 | Full |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2005 | 41 → 78 | **+0.195** | −0.077 | +0.085 | +0.118 | +0.110 |
-| 2008 | 47 → 72 | **+0.215** | +0.019 | +0.100 | +0.052 | +0.126 |
-| 2010 | 52 → 67 | **+0.218** | +0.020 | +0.062 | −0.011 | +0.123 |
-| **2012** | **59 → 60** | **+0.229** | +0.030 | +0.042 | +0.050 | +0.090 |
-| 2015 | 70 → 49 | **+0.170** | −0.006 | +0.162 | +0.101 | +0.066 |
+| 2005 | 41 → 78 | **+0.191** | −0.006 | +0.064 | +0.118 | +0.149 |
+| 2008 | 47 → 72 | **+0.214** | +0.042 | +0.080 | +0.052 | +0.162 |
+| 2010 | 52 → 67 | **+0.217** | +0.042 | +0.057 | −0.011 | +0.123 |
+| **2012** | **59 → 60** | **+0.230** | +0.053 | +0.057 | +0.050 | +0.090 |
+| 2015 | 70 → 49 | **+0.171** | +0.021 | +0.169 | +0.101 | +0.075 |
 
-**Structure wins at every cut-off, on both label sets, with no alternative
-reaching +0.163 at any split.** Nothing else is stable — conservation ranges
-from +0.042 to +0.162, ESM-2 from −0.011 to +0.118, and none holds a consistent
-rank against the others. Frequency straddles zero throughout.
+**Structure wins at every cut-off on both label sets**, and on the primary set
+no alternative reaches +0.169 at any split; on the secondary set the best
+alternative reaches +0.230 against structure's +0.253 to +0.349. Nothing else
+is stable — on the primary set conservation ranges from +0.057 to +0.169,
+ESM-2 from −0.011 to +0.118, and none holds a consistent rank against the
+others. Frequency stays within 0.06 of its floor throughout.
 
-This is the most persuasive single result in the project: five independent
-prospective splits, no tuning against any of them, same winner each time.
+This is the most persuasive single result in the project: five nested
+retrospective splits of one dataset rather than five independent tests, no
+tuning against any of them, same winner each time.
 
 **The cut-off year was not pre-declared** — the one place in the project where
 an analysis parameter was chosen after seeing data. The mitigation is that it
@@ -877,13 +886,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **288 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **400 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **654 checks**, and a
+processed table or committed summary it came from: **715 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

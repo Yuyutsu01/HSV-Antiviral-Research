@@ -1446,6 +1446,166 @@ chk('prose buffer drops at least',min(_d),10)
 chk('prose buffer drops at most',max(_d),36)
 chk('prose buffer median drop',buf['median_training_rows_dropped_per_fold'],19)
 
+
+# 3.7.1: the full model's transfer is estimator-dependent, so the paragraph
+# may not say it fails outright, and the table must carry both estimators.
+_cvd=cv['label_sets']['primary_tier_A']['directions']
+_hon=_cvd['HSV2_to_HSV1']['models']
+chk('3.7.1 full ridge is below the floor in the honest direction',
+    bool(_hon['full_model']['average_precision']
+         < _hon['structure_only']['prevalence']),True)
+chk('3.7.1 full forest is above it',
+    bool(_hon['full_model_forest']['average_precision']
+         > _hon['structure_only']['prevalence']),True)
+chk('3.7.1 full forest honest lift',
+    round(_hon['full_model_forest']['ap_lift_over_prevalence'],3),0.189,0.0006)
+chk('3.7.1 gap to the best structure-only AP',
+    bool(max(_hon['structure_only']['average_precision'],
+             _hon['structure_only_forest']['average_precision'])
+         - _hon['full_model_forest']['average_precision'] < 0.03),True)
+chk('3.7.1 paragraph scopes the collapse to the forest',
+    bool(re.search(r'full model transfers only as a\s*forest',PAPERTEXT)),True)
+chk('3.7.1 paragraph does not say the full model fails outright',
+    'The full model does not transfer' in PAPERTEXT,False)
+_nd=sum(1 for _dd in _cvd.values() for _k,_v in _dd['models'].items()
+        if _k in ('structure_only','structure_only_forest','full_model',
+                  'full_model_forest') and not _v['threshold_degenerate'])
+chk('3.7.1 non-degenerate entries among the eight reported',_nd,3)
+chk('3.7.1 paragraph states that count',
+    bool(re.search(r'Three of the eight entries are non-degenerate',
+                   PAPERTEXT)),True)
+chk('T14 caption no longer claims one model',
+    'Cross-virus transfer ability for the structure-only model' in PAPERTEXT,
+    False)
+chk('T14 caption names both models',
+    bool(re.search(r'Table 14: Cross-virus transfer, both estimators of the '
+                   r'structure-only and\s*the full model',PAPERTEXT)),True)
+
+# 3.7.2: the structure ceiling and the alternatives' ceiling are
+# label-set-specific, so each bound is read out of the JSON per set.
+_hol=J('reports/phase4/temporal_holdout.json')['label_sets']
+_best={}
+for _ls in ('primary_tier_A','secondary_all_tiers'):
+    _s=[];_a=[]
+    for _y,_n in sorted(_hol[_ls]['cutoffs'].items()):
+        _ms=_n['models']
+        _sv=max(v['ap_lift_over_prevalence'] for k,v in _ms.items()
+                if k.startswith('structure_only'))
+        _av=max(v['ap_lift_over_prevalence'] for k,v in _ms.items()
+                if not k.startswith('structure_only'))
+        _s.append((_y,_sv));_a.append((_y,_av))
+        chk('3.7.2 %s %s structure leads'%(_ls,_y),bool(_sv>_av),True)
+    _best[_ls]=(dict(_s),dict(_a))
+chk('3.7.2 primary structure floor',round(min(_best['primary_tier_A'][0].values()),3),
+    0.171,0.0006)
+chk('3.7.2 secondary structure floor',
+    round(min(_best['secondary_all_tiers'][0].values()),3),0.253,0.0006)
+chk('3.7.2 primary alternative ceiling under 0.169',
+    bool(max(_best['primary_tier_A'][1].values())<0.169),True)
+chk('3.7.2 secondary cut-offs whose best alternative exceeds 0.169',
+    sum(1 for v in _best['secondary_all_tiers'][1].values() if v>0.169),4)
+chk('3.7.2 secondary best alternative at 2005',
+    round(_best['secondary_all_tiers'][1]['2005'],3),0.230,0.0006)
+chk('3.7.2 secondary best alternative at 2015',
+    round(_best['secondary_all_tiers'][1]['2015'],3),0.204,0.0006)
+chk('3.7.2 secondary narrowest margin',
+    round(min(_best['secondary_all_tiers'][0][y]-_best['secondary_all_tiers'][1][y]
+              for y in _best['secondary_all_tiers'][0]),3),0.023,0.0006)
+chk('3.7.2 paragraph scopes the 0.169 ceiling to the primary set',
+    bool(re.search(r'ceiling on the alternatives is a primary-set statement',
+                   PAPERTEXT)),True)
+chk('3.7.2 paragraph no longer claims it for every split',
+    'while no alternative exceeds +0.169 at any split' in PAPERTEXT,False)
+
+# 3.7.2 Table 16 arms: structure does not lead in the corrected arms at 2015.
+def _lead(_ms):
+    _g={}
+    for _k,_v in _ms.items():
+        _g.setdefault(_k.replace('_forest',''),[]).append(
+            _v['ap_lift_over_prevalence'])
+    return max((max(_v),_k) for _k,_v in _g.items())
+_armnames=('same_rows_committed_labels','models')
+_slead=[]
+for _y in sorted(leak):
+    for _arm in _armnames:
+        _ms=leak[_y]['corrected_arm'][_arm]
+        if _lead(_ms)[1]=='structure_only': _slead.append((_y,_arm))
+chk('3.7.2 corrected arms where structure leads',len(_slead),8)
+chk('3.7.2 cut-offs where it leads both corrected arms',
+    sorted({y for y,_ in _slead}),['2005','2008','2010','2012'])
+for _arm in _armnames:
+    _l=_lead(leak['2015']['corrected_arm'][_arm])
+    chk('3.7.2 2015 %s leader'%_arm,_l[1],'conservation_only')
+    chk('3.7.2 2015 %s leading lift'%_arm,round(_l[0],3),0.158,0.0006)
+    chk('3.7.2 2015 %s structure best'%_arm,
+        round(max(v['ap_lift_over_prevalence'] for k,v in
+                  leak['2015']['corrected_arm'][_arm].items()
+                  if k.startswith('structure_only')),3),
+        0.136 if _arm=='same_rows_committed_labels' else 0.135,0.0006)
+chk('3.7.2 paragraph names the 2015 exception',
+    bool(re.search(r'leading\s*feature group in every arm at four of the five '
+                   r'cut-offs, but not at 2015, where\s*conservation leads '
+                   r'both corrected arms',PAPERTEXT)),True)
+chk('3.7.2 paragraph no longer claims every arm at every cut-off',
+    'Structure remains the leading feature group in every arm at every' in
+    PAPERTEXT.replace('  ',' '),False)
+
+# 3.7.2 the frequency arm: identical in all three arms at three cut-offs only.
+_fr={}
+for _y in sorted(leak):
+    _ca=leak[_y]['corrected_arm']
+    _fr[_y]=(tem[_y]['models']['frequency_only']['ap_lift_over_prevalence'],
+             _ca['same_rows_committed_labels']['frequency_only']
+             ['ap_lift_over_prevalence'],
+             _ca['models']['frequency_only']['ap_lift_over_prevalence'])
+chk('3.7.2 cut-offs where frequency is identical in all three arms',
+    sorted(y for y,v in _fr.items() if len(set(v))==1),
+    ['2010','2012','2015'])
+chk('3.7.2 2008 committed equals pre-cut-off',
+    bool(_fr['2008'][0]==_fr['2008'][2]),True)
+chk('3.7.2 2008 middle arm differs',
+    bool(_fr['2008'][1]!=_fr['2008'][0]),True)
+chk('3.7.2 2005 frequency committed',round(_fr['2005'][0],3),-0.006,0.0006)
+chk('3.7.2 2005 frequency same rows',round(_fr['2005'][1],3),-0.014,0.0006)
+chk('3.7.2 2005 frequency pre-cut-off',round(_fr['2005'][2],3),0.038,0.0006)
+chk('3.7.2 2005 rows without a pre-cut-off number',
+    leak['2005']['n_train_without_pre_cutoff_record'],2)
+chk('3.7.2 paragraph no longer claims four unchanged cut-offs',
+    'Frequency is unchanged at four of' in PAPERTEXT.replace('  ',' '),False)
+chk('3.7.2 paragraph lists the three identical arms',
+    bool(re.search(r"Frequency's lift is identical in all\s*three arms at "
+                   r"2010, 2012 and 2015",PAPERTEXT)),True)
+
+# 3.7.2 the DOI count belongs to the catalogue, not to the 235.
+_dyr=J('data/raw/doi_years.json')
+_dy={d:v for d,v in _dyr['years'].items() if v.get('year')}
+chk('3.7.2 resolved DOIs in the catalogue',len(_dy),89)
+chk('3.7.2 publishers behind them',len({v['publisher'] for v in _dy.values()}),10)
+_nrm=importlib.import_module('p4_06_doi_years').normalise
+_db=[r for r in R('data/raw/herpesdrg-db.tsv')
+     if r['status']=='A' and r['virus'] in ('HSV1','HSV2')]
+for _lab,_tiers,_nd,_np_,_nn in (('235',('A','B','C'),67,9,235),
+                                 ('119',('A',),52,9,119)):
+    _keys={(r['virus'],r['gene'],r['aa_change']) for r in mod
+           if r['tier'] in _tiers}
+    chk('3.7.2 modelled variants in the %s set'%_lab,len(_keys),_nn)
+    _used={_nrm(r['ref_doi']) for r in _db
+           if (r['virus'],r['gene'],r['aa_change']) in _keys}
+    _used={d for d in _used if d in _dy}
+    chk('3.7.2 DOIs behind the %s set'%_lab,len(_used),_nd)
+    chk('3.7.2 publishers behind the %s set'%_lab,
+        len({_dy[d]['publisher'] for d in _used}),_np_)
+chk('3.7.2 paragraph attributes the 89 to the catalogue',
+    bool(re.search(r'All 89 distinct study\s*DOIs in the active catalogue',
+                   PAPERTEXT)),True)
+chk('3.7.2 paragraph gives the 235 their own counts',
+    bool(re.search(r'The 235 themselves draw on 67 of those DOIs across 9\s*'
+                   r'publishers, and the 119 primary variants on 52',
+                   PAPERTEXT)),True)
+chk('3.7.2 opening says in or before the cut-off',
+    bool(re.search(r'train on mutations characterised in or\s*before a '
+                   r'cut-off year',PAPERTEXT)),True)
+
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
 for tag,got,exp in FAIL: print('  FAIL  %-34s paper=%-12s source=%s'%(tag,got,exp))
@@ -1510,6 +1670,11 @@ for c in cells(14):
     chk2('T14 %s struct ridge'%d,num(c[4]),M['structure_only']['average_precision'],0.0006)
     chk2('T14 %s struct forest'%d,num(c[5]),M['structure_only_forest']['average_precision'],0.0006)
     chk2('T14 %s full ridge'%d,num(c[6]),M['full_model']['average_precision'],0.0006)
+    if len(c)>7:
+        chk2('T14 %s full forest'%d,num(c[7]),M['full_model_forest']['average_precision'],0.0006)
+    else:
+        X.append(('T14 %s full forest column'%d,'missing',
+                  M['full_model_forest']['average_precision'],False))
 
 nf=[x for x in X if not x[3]]
 print()
