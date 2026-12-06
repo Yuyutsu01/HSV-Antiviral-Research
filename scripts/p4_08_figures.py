@@ -422,7 +422,8 @@ def figure3():
     # best-of-two to one group while taking a single named estimator for
     # another makes the panel's series mutually incomparable. `structure` was
     # resolved best-of-two while `full_model` silently used the ridge alone,
-    # so the plotted full model fell below Table 13 at three of five cut-offs.
+    # so the plotted full model fell below the paper's Table 15 at three of
+    # five cut-offs.
     # The rule is now the same for every group, and groups with one estimator
     # are unaffected.
     series = [("structure", "Structure", C["structure"], "o",

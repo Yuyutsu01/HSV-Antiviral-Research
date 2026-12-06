@@ -179,8 +179,8 @@ structure-only in the structure colour, frequency-only in the frequency colour.
 - The no-skill floor is a **horizontal dashed segment** spanning each group at
   that gene's own prevalence, `lw = 1.0`, dash pattern `(0, (2.5, 1.6))`,
   drawn above the bars. Each pair is read against its own floor rather than
-  against a shared zero: a bar of 0.44 above a floor of 0.50 is a failure, and
-  a shared axis hides that.
+  against a shared zero: a bar of 0.44 under a floor of 0.50 is a failure,
+  and a shared axis hides that.
 - `n` is annotated above each group, 0.03 above the tallest of the two bars and
   the floor.
 - **HSV-1 UL52 carries a dagger** on its tick label, with the footnote
@@ -248,8 +248,8 @@ two estimators at that cut-off where the group was fitted with both. Structure
 and the full model have a ridge and a forest; conservation, ESM-2 and frequency
 have one estimator each, and the same best-of-two rule is applied to all five
 so the series stay mutually comparable. Applying it to structure while taking
-the ridge alone for the full model had put the plotted full model below Table
-13 at three of five cut-offs.
+the ridge alone for the full model had put the plotted full model below
+Table 15 at three of five cut-offs.
 
 Frequency is below zero at one cut-off (2005) and ESM-2 at one (2010);
 structure never falls below +0.1705, and on this primary set no other group

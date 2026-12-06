@@ -740,6 +740,26 @@ def main():
               True)
         check("and the spec quotes that title", title in spec, True)
 
+        # The spec points the reader at two of the paper's numbered tables.
+        # Table numbers move when a table is added, and one of these was the
+        # manuscript's numbering rather than the paper's, so each is resolved
+        # from PAPER.md's own captions instead of being spelled out here.
+        flat_spec = re.sub(r"\s+", " ", spec)
+        caps = dict(re.findall(r"^Table (\d+): (.*)$",
+                               (REP / "phase4" / "PAPER.md").read_text(
+                                   encoding="utf-8"), re.M))
+        per_gene = [n for n, c in caps.items()
+                    if c.startswith("Average precision by both virus and gene")]
+        temporal = [n for n, c in caps.items()
+                    if c.startswith("Across five temporal holdouts")]
+        check("the paper has one per-gene table", len(per_gene), 1)
+        check("the paper has one temporal table", len(temporal), 1)
+        check("spec cites the per-gene table by its paper number",
+              f"six rows in Table {per_gene[0]}." in flat_spec, True)
+        check("spec cites the temporal table by its paper number",
+              f"below Table {temporal[0]} at three of five cut-offs"
+              in flat_spec, True)
+
         for stem in ("figure1_catalogue_vs_population", "figure2_selection",
                      "figure3_structural_signal"):
             for ext in ("pdf", "png"):

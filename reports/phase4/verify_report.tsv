@@ -344,6 +344,10 @@ and the spec says so	True	True	pass
 panel 3B is not titled prospective validation	False	False	pass
 panel 3B carries the retrospective title	True	True	pass
 and the spec quotes that title	True	True	pass
+the paper has one per-gene table	1	1	pass
+the paper has one temporal table	1	1	pass
+spec cites the per-gene table by its paper number	True	True	pass
+spec cites the temporal table by its paper number	True	True	pass
 figure file present, figure1_catalogue_vs_population.pdf	present	present	pass
 figure file present, figure1_catalogue_vs_population.png	present	present	pass
 figure file present, figure2_selection.pdf	present	present	pass
@@ -506,4 +510,4 @@ MANUSCRIPT attributes the 89 to the catalogue	True	True	pass
 MANUSCRIPT gives the modelled variants their own counts	True	True	pass
 guide attributes the 89 to the catalogue	True	True	pass
 guide gives the modelled variants their own counts	True	True	pass
-guide states this gate's size	508	508	pass
+guide states this gate's size	512	512	pass
