@@ -1,8 +1,10 @@
 """Phase 4, step 5 — check the write-up against the outputs.
 
-Every number quoted in MANUSCRIPT.md, README.md, PRE_DECLARATION.md and
-DATA_DICTIONARY.md that came from a machine-readable summary is re-read from
-that summary here and compared. A report can drift from its data silently;
+Every number quoted in MANUSCRIPT.md, README.md, PRE_DECLARATION.md,
+DATA_DICTIONARY.md, RESEARCH_GUIDE.md and FIGURE_SPECS.md that came from a
+machine-readable summary is re-read from that summary here and compared.
+FIGURE_SPECS.md also claims things about the figures' form, so those are read
+out of the plotting source rather than taken on trust. A report can drift from its data silently;
 nothing else in the pipeline would catch a mistyped figure in prose.
 
 This is a gate, not a report: it exits non-zero on the first mismatch.
@@ -622,6 +624,122 @@ def main():
         check("figure 1B median FC, not observed",
               f1["median_fold_change_not_observed"], 5.0, 0.001)
         check("figure 1A bands sum", sum(fd["figure1A_bands"].values()), 644)
+        # FIGURE_SPECS.md describes the figures as the code draws them, so
+        # every value in it is read back out of figure_data.json and the
+        # structural claims out of the plotting source. The document had
+        # drifted into a wish list: it asked for a vertical log-y panel A, a
+        # log x axis and a solid neutrality line in figure 2, and carried a
+        # superseded run's temporal lifts, while nothing failed.
+        spec = (REP / "phase4" / "FIGURE_SPECS.md").read_text(
+            encoding="utf-8")
+
+        def spec_rows(header_cell):
+            """Pipe-table rows of the one table whose first column is this."""
+            out, inside = {}, False
+            for line in spec.split("\n"):
+                line = line.strip()
+                if not line.startswith("|"):
+                    inside = False
+                    continue
+                cells_ = [c.strip() for c in line.strip().strip("|").split("|")]
+                if cells_[0] == header_cell:
+                    inside = True
+                    continue
+                if inside and not set(cells_[0]) <= set("- "):
+                    out[cells_[0]] = cells_
+            return out
+
+        def spec_num(s):
+            s = (s.replace("**", "").replace("−", "-")
+                 .replace("+", "").replace("%", "").replace("†", "")
+                 .strip())
+            m = re.search(r"-?\d+(?:\.\d+)?", s)
+            return float(m.group(0)) if m else None
+
+        bands = spec_rows("Band (y-axis label)")
+        check("spec lists every frequency band",
+              sorted(bands), sorted(fd["figure1A_bands"]))
+        for lab, row in bands.items():
+            check(f"spec band {lab}", spec_num(row[1]),
+                  fd["figure1A_bands"][lab])
+
+        f2 = {k: v for k, v in fd["figure2"].items() if k != "aim2_contrast"}
+        srows = spec_rows("Row (top to bottom)")
+        check("spec lists all eight gene rows", len(srows), len(f2))
+
+        def rowkey(name):
+            v, g = name.split(" ")[0], name.split(" ")[1]
+            return v.replace("HSV-", "HSV") + ":" + g
+
+        for name, row in srows.items():
+            k = rowkey(name)
+            g = f2[k]
+            check(f"spec {k} pN/pS", spec_num(row[1]), g["pN_pS"], 0.0006)
+            lo, hi = [float(x) for x in row[2].split("–")]
+            check(f"spec {k} CI low", lo, g["ci"][0], 0.0006)
+            check(f"spec {k} CI high", hi, g["ci"][1], 0.0006)
+            check(f"spec {k} n isolates", spec_num(row[3]), g["n_isolates"])
+            check(f"spec {k} reliability", "no" in row[4].lower(),
+                  not g["reliable"])
+        # The order is load-bearing: the panel sorts reliable first, HSV-1
+        # before HSV-2, then by descending pN/pS, and the spec prints the
+        # result rather than the intention.
+        want_order = sorted(
+            f2, key=lambda k: (0 if f2[k]["reliable"] else 1,
+                               0 if k.startswith("HSV1") else 1,
+                               -f2[k]["pN_pS"]))
+        check("spec prints the panel's own row order",
+              [rowkey(n) for n in srows], want_order)
+        a2 = fd["figure2"]["aim2_contrast"]
+        check("spec quotes the Aim 2 difference",
+              f"**+{a2['difference']:.4f}**" in spec, True)
+        check("spec quotes the Aim 2 interval",
+              f"[+{a2['ci'][0]:.4f}, +{a2['ci'][1]:.4f}]" in spec, True)
+
+        g3 = spec_rows("Group (left to right)")
+        check("spec lists five gene groups", len(g3), len(fd["figure3A"]))
+        for name, row in g3.items():
+            k = rowkey(name)
+            g = fd["figure3A"][k]
+            check(f"spec {k} n", spec_num(row[1]), g["n"])
+            check(f"spec {k} floor", spec_num(row[2]), g["prevalence"], 0.0006)
+            check(f"spec {k} structure AP", spec_num(row[3]),
+                  g["structure_ap"], 0.0006)
+            check(f"spec {k} frequency AP", spec_num(row[4]),
+                  g["frequency_ap"], 0.0006)
+
+        b3 = spec_rows("Cut-off")
+        cols = [(1, "structure"), (2, "full_model"), (3, "esm_only"),
+                (4, "conservation_only"), (5, "frequency_only")]
+        check("spec lists five cut-offs", len(b3), 5)
+        for yr, row in b3.items():
+            for i, key in cols:
+                check(f"spec 3B {yr} {key}", spec_num(row[i]),
+                      fd["figure3B"][key][yr], 0.00006)
+
+        # Form, where the spec once asked for something else entirely.
+        check("panel 1A is horizontal on a linear axis",
+              "axA.barh(" in fig_src and "axA.set_xscale" not in fig_src, True)
+        check("and the spec says so", "**Horizontal** bars (`barh`)" in spec,
+              True)
+        check("figure 2's x axis is linear, 0 to 4",
+              "ax.set_xlim(0, 4.0)" in fig_src
+              and "ax.set_xscale" not in fig_src, True)
+        check("and the spec says so", "**linear**, limits `0` to\n  `4.0`"
+              in spec, True)
+        check("figure 2's neutrality line is dashed",
+              'ax.axvline(1.0, color=C["ink"], lw=0.6, ls="--")' in fig_src,
+              True)
+        check("and the spec says so",
+              "**Dashed vertical line at pN/pS = 1**" in spec, True)
+        # The panel B title claimed the one thing section 3.7.2 withdraws.
+        check("panel 3B is not titled prospective validation",
+              "Prospective validation" in fig_src, False)
+        title = "Retrospective temporal hold-out across five cut-offs"
+        check("panel 3B carries the retrospective title", title in fig_src,
+              True)
+        check("and the spec quotes that title", title in spec, True)
+
         for stem in ("figure1_catalogue_vs_population", "figure2_selection",
                      "figure3_structural_signal"):
             for ext in ("pdf", "png"):

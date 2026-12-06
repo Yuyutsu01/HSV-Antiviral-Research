@@ -236,6 +236,114 @@ figure 1B strongest common variant	2.4	2.4	pass
 figure 1B median FC, observed	1.5	1.5	pass
 figure 1B median FC, not observed	5.0	5.0	pass
 figure 1A bands sum	644	644	pass
+spec lists every frequency band	['Common (10-50%)', 'Majority (>50%)', 'Not assessed', 'Not observed', 'Rare (≤1%)', 'Singleton', 'Uncommon (1-10%)']	['Common (10-50%)', 'Majority (>50%)', 'Not assessed', 'Not observed', 'Rare (≤1%)', 'Singleton', 'Uncommon (1-10%)']	pass
+spec band Not assessed	1	1.0	pass
+spec band Not observed	515	515.0	pass
+spec band Singleton	45	45.0	pass
+spec band Rare (≤1%)	21	21.0	pass
+spec band Uncommon (1-10%)	36	36.0	pass
+spec band Common (10-50%)	15	15.0	pass
+spec band Majority (>50%)	11	11.0	pass
+spec lists all eight gene rows	8	8	pass
+spec HSV1:UL23 pN/pS	0.3709765095802362	0.371	pass
+spec HSV1:UL23 CI low	0.33766158203827457	0.338	pass
+spec HSV1:UL23 CI high	0.4067680429017519	0.407	pass
+spec HSV1:UL23 n isolates	239	239.0	pass
+spec HSV1:UL23 reliability	False	False	pass
+spec HSV1:UL5 pN/pS	0.18085902522006095	0.181	pass
+spec HSV1:UL5 CI low	0.1590622973080653	0.159	pass
+spec HSV1:UL5 CI high	0.20546090281477808	0.205	pass
+spec HSV1:UL5 n isolates	251	251.0	pass
+spec HSV1:UL5 reliability	False	False	pass
+spec HSV1:UL30 pN/pS	0.17301901482081017	0.173	pass
+spec HSV1:UL30 CI low	0.16051717633297433	0.161	pass
+spec HSV1:UL30 CI high	0.18541481860379216	0.185	pass
+spec HSV1:UL30 n isolates	300	300.0	pass
+spec HSV1:UL30 reliability	False	False	pass
+spec HSV1:UL52 pN/pS	0.13985240977252245	0.14	pass
+spec HSV1:UL52 CI low	0.12805055718714264	0.128	pass
+spec HSV1:UL52 CI high	0.15437084265574155	0.154	pass
+spec HSV1:UL52 n isolates	299	299.0	pass
+spec HSV1:UL52 reliability	False	False	pass
+spec HSV2:UL30 pN/pS	0.4906631427524472	0.491	pass
+spec HSV2:UL30 CI low	0.4088641736130641	0.409	pass
+spec HSV2:UL30 CI high	0.6121919005460524	0.612	pass
+spec HSV2:UL30 n isolates	253	253.0	pass
+spec HSV2:UL30 reliability	False	False	pass
+spec HSV2:UL23 pN/pS	2.456103579782302	2.456	pass
+spec HSV2:UL23 CI low	1.7444273931443546	1.744	pass
+spec HSV2:UL23 CI high	3.673843431836492	3.674	pass
+spec HSV2:UL23 n isolates	160	160.0	pass
+spec HSV2:UL23 reliability	True	True	pass
+spec HSV2:UL52 pN/pS	0.5417117011164255	0.542	pass
+spec HSV2:UL52 CI low	0.4803588099428306	0.48	pass
+spec HSV2:UL52 CI high	0.6208848638774004	0.621	pass
+spec HSV2:UL52 n isolates	225	225.0	pass
+spec HSV2:UL52 reliability	True	True	pass
+spec HSV2:UL5 pN/pS	0.1671296562415965	0.167	pass
+spec HSV2:UL5 CI low	0.13993466906836372	0.14	pass
+spec HSV2:UL5 CI high	0.1963641869095941	0.196	pass
+spec HSV2:UL5 n isolates	247	247.0	pass
+spec HSV2:UL5 reliability	True	True	pass
+spec prints the panel's own row order	['HSV1:UL23', 'HSV1:UL5', 'HSV1:UL30', 'HSV1:UL52', 'HSV2:UL30', 'HSV2:UL23', 'HSV2:UL52', 'HSV2:UL5']	['HSV1:UL23', 'HSV1:UL5', 'HSV1:UL30', 'HSV1:UL52', 'HSV2:UL30', 'HSV2:UL23', 'HSV2:UL52', 'HSV2:UL5']	pass
+spec quotes the Aim 2 difference	True	True	pass
+spec quotes the Aim 2 interval	True	True	pass
+spec lists five gene groups	5	5	pass
+spec HSV1:UL23 n	31	31.0	pass
+spec HSV1:UL23 floor	0.8387	0.8387	pass
+spec HSV1:UL23 structure AP	0.9883	0.9883	pass
+spec HSV1:UL23 frequency AP	0.7897	0.7897	pass
+spec HSV2:UL23 n	12	12.0	pass
+spec HSV2:UL23 floor	0.6667	0.6667	pass
+spec HSV2:UL23 structure AP	1.0	1.0	pass
+spec HSV2:UL23 frequency AP	0.6806	0.6806	pass
+spec HSV1:UL30 n	45	45.0	pass
+spec HSV1:UL30 floor	0.6222	0.6222	pass
+spec HSV1:UL30 structure AP	0.8225	0.8225	pass
+spec HSV1:UL30 frequency AP	0.6717	0.6717	pass
+spec HSV1:UL5 n	7	7.0	pass
+spec HSV1:UL5 floor	0.5714	0.5714	pass
+spec HSV1:UL5 structure AP	0.5833	0.5833	pass
+spec HSV1:UL5 frequency AP	0.5714	0.5714	pass
+spec HSV1:UL52 n	6	6.0	pass
+spec HSV1:UL52 floor	0.5	0.5	pass
+spec HSV1:UL52 structure AP	0.4444	0.4444	pass
+spec HSV1:UL52 frequency AP	0.5	0.5	pass
+spec lists five cut-offs	5	5	pass
+spec 3B 2005 structure	0.1914	0.1914	pass
+spec 3B 2005 full_model	0.1486	0.1486	pass
+spec 3B 2005 esm_only	0.1179	0.1179	pass
+spec 3B 2005 conservation_only	0.064	0.064	pass
+spec 3B 2005 frequency_only	-0.0056	-0.0056	pass
+spec 3B 2008 structure	0.2143	0.2143	pass
+spec 3B 2008 full_model	0.1621	0.1621	pass
+spec 3B 2008 esm_only	0.0521	0.0521	pass
+spec 3B 2008 conservation_only	0.08	0.08	pass
+spec 3B 2008 frequency_only	0.0423	0.0423	pass
+spec 3B 2010 structure	0.2165	0.2165	pass
+spec 3B 2010 full_model	0.1231	0.1231	pass
+spec 3B 2010 esm_only	-0.0107	-0.0107	pass
+spec 3B 2010 conservation_only	0.057	0.057	pass
+spec 3B 2010 frequency_only	0.0418	0.0418	pass
+spec 3B 2012 structure	0.2298	0.2298	pass
+spec 3B 2012 full_model	0.0896	0.0896	pass
+spec 3B 2012 esm_only	0.0499	0.0499	pass
+spec 3B 2012 conservation_only	0.0569	0.0569	pass
+spec 3B 2012 frequency_only	0.0531	0.0531	pass
+spec 3B 2015 structure	0.1705	0.1705	pass
+spec 3B 2015 full_model	0.0753	0.0753	pass
+spec 3B 2015 esm_only	0.1011	0.1011	pass
+spec 3B 2015 conservation_only	0.1688	0.1688	pass
+spec 3B 2015 frequency_only	0.0206	0.0206	pass
+panel 1A is horizontal on a linear axis	True	True	pass
+and the spec says so	True	True	pass
+figure 2's x axis is linear, 0 to 4	True	True	pass
+and the spec says so	True	True	pass
+figure 2's neutrality line is dashed	True	True	pass
+and the spec says so	True	True	pass
+panel 3B is not titled prospective validation	False	False	pass
+panel 3B carries the retrospective title	True	True	pass
+and the spec quotes that title	True	True	pass
 figure file present, figure1_catalogue_vs_population.pdf	present	present	pass
 figure file present, figure1_catalogue_vs_population.png	present	present	pass
 figure file present, figure2_selection.pdf	present	present	pass
@@ -398,4 +506,4 @@ MANUSCRIPT attributes the 89 to the catalogue	True	True	pass
 MANUSCRIPT gives the modelled variants their own counts	True	True	pass
 guide attributes the 89 to the catalogue	True	True	pass
 guide gives the modelled variants their own counts	True	True	pass
-guide states this gate's size	400	400	pass
+guide states this gate's size	508	508	pass

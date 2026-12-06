@@ -15,7 +15,10 @@ well:
             comparison of intervals, and intervals belong on an axis.
 
   Figure 3  Where the structural signal lives (panel A) and whether it holds
-            prospectively (panel B). Panel A exists to bound the Aim 4 claim
+            across a retrospective temporal split (panel B). The split is not
+            prospective validation: only the side a variant falls on uses the
+            cut-off, while every feature and every label is of today. Panel A
+            exists to bound the Aim 4 claim
             rather than to advertise it: two of five genes fall to the
             prevalence floor.
 
@@ -458,7 +461,8 @@ def figure3():
                     for c in cutoffs])
     axB.set_xlabel("Training cut-off year, and train → test split")
     axB.set_ylabel("Average precision, lift over test-set floor")
-    axB.set_title("Prospective validation across five cut-offs", loc="left")
+    axB.set_title("Retrospective temporal hold-out across five cut-offs",
+                  loc="left")
     axB.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3,
                columnspacing=1.1, handletextpad=0.5)
     axB.set_ylim(-0.13, 0.27)

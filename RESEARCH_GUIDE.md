@@ -886,7 +886,7 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **400 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **508 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
