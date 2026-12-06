@@ -11,9 +11,9 @@ record of selection. Without that denominator a common polymorphism and a
 resistance determinant look alike. This project supplies the denominator, from
 599 publicly deposited HSV genomes, and reports what it does to the catalogue.
 
-**The headline number:** the catalogue lists 644 substitutions in the four
-target genes and 747 distinct variants are observed in circulating virus — and
-only **128** are in both. Eleven catalogued "mutations" are the *majority*
+**The headline number:** the catalogue lists 644 substitutions — 643
+in the four target genes and one in UL29 — and 747 distinct variants are
+observed in circulating virus, and only **128** are in both. Eleven catalogued "mutations" are the *majority*
 allele in circulating virus, meaning the reference sequence carries the minority
 residue.
 
@@ -26,6 +26,7 @@ residue.
 | The tables | [`data/release/DATA_DICTIONARY.md`](data/release/DATA_DICTIONARY.md) — column definitions for every released table |
 | What was promised beforehand | [`reports/phase4/PRE_DECLARATION.md`](reports/phase4/PRE_DECLARATION.md) — the plan, audited item by item, with the deviations |
 | To check the paper yourself | [`reports/phase4/VERIFICATION_GUIDE.md`](reports/phase4/VERIFICATION_GUIDE.md) — every claim mapped to the artefact behind it, the commands that re-derive it, and the claims no script checks |
+| What the results were computed from | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) — the pinned sources with their commits, MD5s and timestamps, the frozen queries, the released digests, the seed and the stage order |
 
 `reports/phase4/MANUSCRIPT.md` is the earlier technical write-up. It is kept as
 a record, but **`PAPER.md` supersedes it** and the two have diverged: several
@@ -48,8 +49,8 @@ Aim 4's answer is the one to read carefully, and Sections 3.6 to 3.8 of
 The two concrete outputs of Aim 1 are named in full in the paper, each cited to
 the primary studies its phenotype records come from rather than to the catalogue
 that collects them: **7 substitutions proposed for reclassification** as
-polymorphisms, and **41 carried by more than 1% of circulating virus with no
-measured fold change anywhere in the literature**. The second list is the
+polymorphisms, and **41 lying between 1% and 50% of circulating virus with
+no measured fold change in the catalogue**. The second list is the
 phenotyping-priority queue, and it is derived from observation rather than from
 a model.
 
@@ -139,7 +140,8 @@ no claim either way.
 | `data/release/reclassification_table.tsv` | Interpretive flags for all 644 catalogued substitutions, with frequency, Wilson interval and ascertainment diagnostics |
 | `data/release/master_variant_table.tsv` | Per-variant frequencies, intervals and diagnostics for all 1,263 variants, catalogued or observed, with features wherever computable |
 | `data/release/accession_list.tsv` | All 1,143 retrieved accessions with the disposition of each, and the frozen query terms and dates |
-| `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates and the 41 common unphenotyped substitutions — drug, value, assay, strain generation, record-level tier, and the DOI of the primary study |
+| `data/release/primary_reference_table.tsv` | Every phenotype record behind the 7 reclassification candidates, the 41 common unphenotyped substitutions and Table 9's three apparent circulating resistance alleles — 168 rows, with drug, value, assay, strain generation, record-level tier, and the DOI of the primary study |
+| `data/release/tier_provenance_table.tsv` | One row per tier A label — 119 rows: the maximum fold change over all contributing records and over engineered records only, which record and drug each came from, and whether the 2× call differs between them |
 | `data/release/DATA_DICTIONARY.md` | Column definitions for every released table, with enumerated values and their counts |
 
 The alignment comparisons live in `reports/phase4/msa_sensitivity.json`
@@ -159,7 +161,7 @@ those identifiers belong in the paper and which do not.
 
 Two gates run over the write-up itself rather than over the data.
 `scripts/p4_05_verify.py` re-reads every figure quoted in the manuscript,
-README, pre-declaration and data dictionary from its source summary — 879
+README, pre-declaration and data dictionary from its source summary — 908
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
 from — 958 checks. Both exit non-zero on a single disagreement, and both are
@@ -180,8 +182,8 @@ the intermediates.** Only `__pycache__`, `*.pyc` and `.venv/` are ignored. A
 reviewer can clone this repository and reproduce any number in any report
 without a network connection, a GPU, or an NCBI API key.
 
-That costs about 130 MB, almost all of it `data/raw/cds/` (115 files, ~120 MB
-of coding sequences for 1,143 accessions). It is all text and compresses well
+That costs about 150 MB, almost all of it `data/raw/` (131 MB, of which `data/
+raw/cds/` is 115 files and ~120 MB of coding sequences for 1,143 accessions). It is all text and compresses well
 in the pack, and no single file approaches GitHub's limits.
 
 The alternative, if you are forking this and would rather keep it lean: the

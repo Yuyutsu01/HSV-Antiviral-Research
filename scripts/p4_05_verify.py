@@ -13,6 +13,7 @@ This is a gate, not a report: it exits non-zero on the first mismatch.
 import csv
 import datetime
 import json
+import subprocess
 import re
 import sys
 from pathlib import Path
@@ -1506,6 +1507,93 @@ def main():
     check("MANUSCRIPT 4.2 names the absence and the rate",
           "### 4.2 Catalogued helicase\u2013primase carriage is absent in"
           " HSV-1 and 0.8% in HSV-2 UL5" in ms, True)
+
+    # README.md's own figures.  The terminology loop above reads it, but
+    # nothing read its numbers, so these four were wrong in a document the
+    # gate's docstring claims to cover.
+    rm = (ROOT / "README.md").read_text(encoding="utf-8")
+    rmflat = re.sub(r"\s+", " ", rm)
+    with (ROOT / "data" / "release"
+          / "reclassification_table.tsv").open(encoding="utf-8") as fh:
+        _rec = list(csv.DictReader(fh, delimiter="\t"))
+    check("the catalogue has 644 entries", len(_rec), 644)
+    # 643 of the 644 lie in the four aligned genes; HSV-1 UL29 P597L does not,
+    # so "644 substitutions in the four target genes" was false.
+    _four = {"UL23", "UL30", "UL5", "UL52"}
+    _in4 = sum(1 for r in _rec if r["gene"] in _four)
+    _out = sorted({r["gene"] for r in _rec if r["gene"] not in _four})
+    check("of which this many are in the four aligned genes", _in4, 643)
+    check("and the remainder is UL29 alone", _out, ["UL29"])
+    check("README splits the 644 rather than placing them all in four genes",
+          "644 substitutions \u2014 %d in the four target genes and one in"
+          " UL29" % _in4 in rmflat, True)
+    check("README no longer puts all 644 in the four genes",
+          "644 substitutions in the four target genes" in rmflat, False)
+    # The 41 unphenotyped-but-common entries are bounded above as well as
+    # below: the flag requires the band, and no entry reaches 50%.
+    _u = [r for r in _rec if r["flag"] == "unphenotyped_but_common"]
+    check("the unphenotyped-but-common entries", len(_u), 41)
+    _f = [float(r["frequency"]) for r in _u]
+    check("all of them sit above 1%", min(_f) > 0.01, True)
+    check("and all below 50%", max(_f) < 0.50, True)
+    check("README bounds them both ways",
+          "between 1% and 50%" in rmflat, True)
+    check("README does not define them by a lower bound alone",
+          "carried by more than 1% of circulating virus" in rmflat, False)
+    # Their fold change is absent from the catalogue, which is all this work
+    # read; README had widened that to the whole literature, which it also
+    # says it could not check -- only 3 of the 20 studies have free full text.
+    check("no entry among them carries a numeric fold change",
+          [r["aa_change"] for r in _u if (r["max_fold_change"] or "").strip()],
+          [])
+    check("README scopes the absent fold change to the catalogue",
+          "no measured fold change in the catalogue" in rmflat, True)
+    check("and not to the whole literature",
+          "anywhere in the literature" in rmflat, False)
+
+    # Every file in data/release must appear in README's artefacts table, or
+    # the table silently falls behind the directory, which is how
+    # tier_provenance_table.tsv went unlisted.
+    _relsec = rm[rm.index("### Released artefacts"):]
+    _relsec = _relsec[:_relsec.index("The alignment comparisons live in")]
+    for _p in sorted((ROOT / "data" / "release").iterdir()):
+        check("README's artefacts table lists %s" % _p.name,
+              "data/release/%s" % _p.name in _relsec, True)
+    # The primary-reference table covers Table 9's three alleles too, so its
+    # description must not stop at the 7 and the 41.
+    with (ROOT / "data" / "release"
+          / "primary_reference_table.tsv").open(encoding="utf-8") as fh:
+        _nref = sum(1 for _ in fh) - 1
+    check("the primary-reference table's row count", _nref, 168)
+    check("README gives that row count", "%d rows" % _nref in _relsec, True)
+    check("and says the three circulating alleles are in it",
+          "three apparent circulating resistance alleles" in
+          re.sub(r"\s+", " ", _relsec), True)
+
+    # The committed size, to the nearest 10 MB so that ordinary growth in the
+    # report TSVs does not move it.  README had 130 MB against 148 on disk,
+    # because it counted data/raw and not data/processed.
+    _tracked = 0
+    for _line in subprocess.run(["git", "ls-files"], cwd=str(ROOT),
+                                capture_output=True, text=True
+                                ).stdout.splitlines():
+        _fp = ROOT / _line
+        if _fp.is_file():
+            _tracked += _fp.stat().st_size
+    _mb = int(round(_tracked / 1048576.0 / 10.0) * 10)
+    check("README quotes the committed size to the nearest 10 MB",
+          "about %d MB" % _mb in rmflat, True)
+
+    # REPRODUCIBILITY.md is the orientation table's business, not a mention
+    # buried four sections later.
+    _start = rm[rm.index("## Where to start"):]
+    _start = _start[:_start.index("`reports/phase4/MANUSCRIPT.md`")]
+    for _doc in ("reports/phase4/PAPER.md", "RESEARCH_GUIDE.md",
+                 "REPRODUCIBILITY.md", "data/release/DATA_DICTIONARY.md",
+                 "reports/phase4/PRE_DECLARATION.md",
+                 "reports/phase4/VERIFICATION_GUIDE.md"):
+        check("the orientation table points at %s" % _doc,
+              _doc in _start, True)
 
     # VERIFICATION_GUIDE.md quotes both gate sizes, their sum, and what the
     # scope column of reconcile_report.tsv contains.  Nothing owned that file,
