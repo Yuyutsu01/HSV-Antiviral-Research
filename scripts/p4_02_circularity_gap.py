@@ -164,15 +164,40 @@ def gap_for(rows, y, binary, scheme, model_name, feats, est_name, params, rng):
 
 
 def correlation_matrix(rows):
+    """Pairwise-complete Spearman between every pair of features.
+
+    Six of the 119 primary variants have no resolved structure, so
+    `struct_dist_to_ligand` and `struct_rsa` carry NaN there. An earlier
+    version passed the raw columns to `spearmanr`, whose default
+    `nan_policy="propagate"` returns NaN for any pair touching those two
+    features, their own diagonal included. The published matrix was therefore
+    blank in both structural rows and columns, the `abs(rho) >= 0.5` filter
+    skipped every structural pair because NaN is not >= 0.5, and the gate
+    asserting that no structural pair reaches 0.5 passed on missing values
+    rather than on small ones. The guard against a constant column had the
+    same hole: `np.std` of a column holding a NaN is NaN, and `NaN < 1e-12`
+    is False.
+
+    Dropping incomplete rows pair by pair is the repair. Every pair that does
+    not involve structure is still measured on all 119 rows; the structural
+    pairs are measured on the 113 variants that have a structure at all, and
+    `n_complete` is written beside each reported pair so the difference is
+    visible rather than implied.
+    """
     feats = sorted({f for s in FEATURE_SETS.values() for f in s})
     X = matrix(rows, feats)
     n = len(feats)
     rho = np.full((n, n), np.nan)
+    npair = np.zeros((n, n), dtype=int)
     for i in range(n):
         for j in range(n):
-            if np.std(X[:, i]) < 1e-12 or np.std(X[:, j]) < 1e-12:
+            ok = ~(np.isnan(X[:, i]) | np.isnan(X[:, j]))
+            npair[i, j] = int(ok.sum())
+            if ok.sum() < 3:
                 continue
-            rho[i, j] = spearmanr(X[:, i], X[:, j]).statistic
+            if np.std(X[ok, i]) < 1e-12 or np.std(X[ok, j]) < 1e-12:
+                continue
+            rho[i, j] = spearmanr(X[ok, i], X[ok, j]).statistic
     path = PROC / "feature_correlation_matrix.tsv"
     with open(path, "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t")
@@ -180,15 +205,20 @@ def correlation_matrix(rows):
         for i, f in enumerate(feats):
             w.writerow([f] + ["" if np.isnan(v) else round(float(v), 4)
                               for v in rho[i]])
+    blank = [feats[i] for i in range(n) if np.isnan(rho[i, i])]
+    if blank:
+        raise ValueError("features with no self-correlation: %r" % blank)
     # The pairs that matter for the circularity argument.
     pairs = []
     for i in range(n):
         for j in range(i + 1, n):
             if not np.isnan(rho[i, j]) and abs(rho[i, j]) >= 0.5:
                 pairs.append({"a": feats[i], "b": feats[j],
-                              "spearman": round(float(rho[i, j]), 4)})
+                              "spearman": round(float(rho[i, j]), 4),
+                              "n_complete": int(npair[i, j])})
     pairs.sort(key=lambda p: -abs(p["spearman"]))
     return {"n_features": n, "path": str(path.relative_to(ROOT)),
+            "n_rows": len(rows),
             "pairs_above_0.5": pairs}
 
 

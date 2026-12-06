@@ -687,8 +687,10 @@ position is conserved" would look predictive and mean nothing.
 The test: run identical models against random negatives and against
 conservation-matched negatives, and report the difference.
 
-**The gap is zero across all eight model/scheme combinations** — range −0.016
-to +0.003. The structural signal is not a conservation proxy.
+**The gap is small across all eight model/scheme combinations** — spanning
+−0.0152 to +0.0023, five of the eight negative. The structural signal is not a
+conservation proxy; what the eight numbers exclude is a gap of the size that
+would make it one, not a gap of literally zero.
 
 **Why the control's design matters.** Conservation matching necessarily
 discards rows: 64 of the 119 survive it. Comparing that matched arm against the
@@ -696,7 +698,7 @@ discards rows: 64 of the 119 survive it. Comparing that matched arm against the
 precision is sensitive enough to *n* at this scale that such a comparison
 returns a gap of ambiguous origin. Pairing each matched draw with a random draw
 of **identical size and class balance** removes that confound. Only then does a
-gap of zero actually mean what it appears to mean.
+gap this small actually mean what it appears to mean.
 
 ### 10.3 ESM-2 does not survive residualisation
 
@@ -886,13 +888,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **512 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **574 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **715 checks**, and a
+processed table or committed summary it came from: **801 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

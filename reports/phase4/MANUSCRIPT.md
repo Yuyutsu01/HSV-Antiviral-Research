@@ -1089,9 +1089,11 @@ methodological contribution.
 
 Permuting the target **within** cross-validation groups — preserving each gene's
 mean label, destroying only the feature–label link (§2.8) — gives a null
-centred at a Spearman $\rho$ of **−0.16 to −0.29**, not zero. Every figure in
-this section is a Spearman rank correlation between predicted score and
-observed $\log_{10}$ fold change.
+centred at a Spearman $\rho$ of **−0.16 to −0.29** across the eight models run
+under that scheme, not zero. Sixteen model–scheme pairs were permuted in all,
+and every figure in this section is the fixed-$\alpha$ ridge or 100-tree forest
+the permutation arm fits, scored as a Spearman rank correlation between
+predicted score and observed $\log_{10}$ fold change.
 
 The mechanism: the model predicts approximately the training mean for a
 held-out gene, and removing a gene shifts that mean *away* from the gene's own
@@ -1110,7 +1112,7 @@ figure quoted against a zero null inverts the conclusion for the weaker feature
 sets**, and the weaker feature sets are exactly the ones a reader would want to
 compare against.
 
-### 6.2 The matched-negative gap is zero
+### 6.2 The matched-negative gap is small, and not positive
 
 Resistance mutations are catalogued at conserved, buried, active-site
 positions — and so is every other functionally important residue. A model that
@@ -1124,17 +1126,20 @@ the conservation distributions were equalised.
 
 | Scheme | Model | Random AP | Matched AP | **Gap** |
 | --- | --- | --- | --- | --- |
-| Position blocks | Structure | 0.760 | 0.757 | **+0.003** |
-| Position blocks | Structure (forest) | 0.758 | 0.770 | **−0.013** |
+| Position blocks | Structure | 0.755 | 0.753 | **+0.002** |
+| Position blocks | Structure (forest) | 0.756 | 0.768 | **−0.013** |
 | Position blocks | Full | 0.693 | 0.706 | −0.013 |
 | Position blocks | Full (forest) | 0.739 | 0.754 | −0.015 |
-| Leave-one-gene-out | Structure | 0.733 | 0.732 | +0.001 |
+| Leave-one-gene-out | Structure | 0.730 | 0.728 | +0.002 |
 | Leave-one-gene-out | Structure (forest) | 0.754 | 0.755 | −0.001 |
 | Leave-one-gene-out | Full | 0.621 | 0.624 | −0.003 |
-| Leave-one-gene-out | Full (forest) | 0.693 | 0.693 | +0.001 |
+| Leave-one-gene-out | Full (forest) | 0.693 | 0.693 | +0.000 |
 
-**The gap is zero across all eight combinations**, range −0.015 to +0.003. The
-structural signal is not a conservation proxy.
+**The gap is small across all eight combinations**, spanning −0.0152 to
++0.0023, and five of the eight are negative — the direction opposite to a
+conservation proxy. The structural signal is not a conservation proxy; what
+these eight numbers exclude is a gap of the size that would make it one, not a
+gap of literally zero.
 
 The size matching is what makes that statement possible. Conservation matching
 necessarily discards rows — 64 of the 119 survive it here — so a matched arm
@@ -1142,7 +1147,8 @@ compared against the full set differs in sample size as well as in conservation,
 and average precision is sensitive enough to n at this scale that such a
 comparison returns a gap of ambiguous origin. Pairing each matched draw with a
 random draw of identical size and class balance removes that confound, and only
-then does a gap of zero mean that conservation was not carrying the signal.
+then does a gap this small mean that conservation was not carrying the
+signal.
 
 ### 6.3 ESM-2 does not survive residualisation
 
@@ -1165,25 +1171,33 @@ resistance beyond conservation and structural context is not supported here.
 
 ### 6.4 The feature correlation matrix explains the rest
 
-Published in full in `data/processed/feature_correlation_matrix.tsv`. Every pair
-at |ρ| ≥ 0.5:
+Published in full in `data/processed/feature_correlation_matrix.tsv`. Six of
+the 119 variants have no resolved structure, so each pair is measured on the
+rows carrying both features: 119 for every pair without a structural feature,
+113 for the two with one. Every pair at |ρ| ≥ 0.5:
 
-| | | ρ |
-| --- | --- | --- |
-| `freq_count` | `freq_frequency` | +1.000 |
-| `freq_count` | `freq_observed` | +0.998 |
-| `freq_frequency` | `freq_observed` | +0.997 |
-| **`cons_site_variability`** | **`freq_frequency`** | **+0.888** |
-| `cons_site_variability` | `freq_count` | +0.888 |
-| `cons_site_variability` | `freq_observed` | +0.886 |
-| `esm_masked_marginal` | `esm_ref_logprob` | −0.889 |
+| | | ρ | n |
+| --- | --- | --- | --- |
+| `freq_count` | `freq_frequency` | +1.000 | 119 |
+| `freq_count` | `freq_observed` | +0.998 | 119 |
+| `freq_frequency` | `freq_observed` | +0.997 | 119 |
+| `esm_masked_marginal` | `esm_ref_logprob` | −0.889 | 119 |
+| **`cons_site_variability`** | **`freq_frequency`** | **+0.888** | 119 |
+| `cons_site_variability` | `freq_count` | +0.888 | 119 |
+| `cons_site_variability` | `freq_observed` | +0.886 | 119 |
+| **`esm_ref_logprob`** | **`struct_dist_to_ligand`** | **−0.614** | 113 |
+| `esm_masked_marginal` | `struct_dist_to_ligand` | +0.604 | 113 |
 
-Two things follow. **Conservation and frequency are very nearly the same
-feature** (ρ = +0.888) — which is why they fail together and in the same
-direction, and why "add conservation to frequency" never helped. And **no
-structural feature appears in this list at all**: structure is uncorrelated
-with conservation and frequency, which is precisely why it is the only group
-that works and why §6.2 comes out at zero.
+Three things follow. **One conservation feature and frequency are very nearly
+the same thing** (ρ = +0.888) — which is why they fail together and in the same
+direction, and why "add conservation to frequency" never helped. That is
+`cons_site_variability`; `cons_site_coverage` is uncorrelated with frequency at
+−0.030. **The only structural entries pair with ESM-2**, at −0.614 and +0.604,
+which is §6.3's residualisation result arriving from the correlation side. And
+**structure is uncorrelated with conservation and frequency** — no structural
+feature reaches |ρ| = 0.28 against either conservation feature or 0.16 against
+any frequency feature — which is precisely why it is the only group that works
+and why §6.2 comes out negligible.
 
 The three frequency features being mutually collinear at ≈1.0 also confirms
 Aim 1's finding that the frequency signal is **one bit**: across all 241

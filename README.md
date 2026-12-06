@@ -151,10 +151,10 @@ ones), `primary_refs.json` (the primary-reference audit summarised), and
 
 Two gates run over the write-up itself rather than over the data.
 `scripts/p4_05_verify.py` re-reads every figure quoted in the manuscript,
-README, pre-declaration and data dictionary from its source summary — 512
+README, pre-declaration and data dictionary from its source summary — 574
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
-from — 715 checks. Both exit non-zero on a single disagreement, and both are
+from — 801 checks. Both exit non-zero on a single disagreement, and both are
 stages of `run_all.py`, so neither can be skipped by running the pipeline.
 
 Run either with `--report <path>` and it also writes every comparison it made

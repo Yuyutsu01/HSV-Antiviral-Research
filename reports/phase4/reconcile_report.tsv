@@ -191,12 +191,24 @@ table	T18 position_blocks resid	-0.011	-0.0109	pass
 table	T18 leave_one_gene_out alone	0.138	0.1378	pass
 table	T18 leave_one_gene_out resid	-0.113	-0.1134	pass
 table	T19 freq_count/freq_frequency	1.0	0.9996	pass
+table	T19 freq_count/freq_frequency rows	119.0	119	pass
 table	T19 freq_count/freq_observed	0.998	0.9977	pass
+table	T19 freq_count/freq_observed rows	119.0	119	pass
 table	T19 freq_frequency/freq_observed	0.997	0.9974	pass
-table	T19 cons_site_variability/freq_frequency	0.888	0.8877	pass
-table	T19 cons_site_variability/freq_count	0.888	0.8876	pass
-table	T19 cons_site_variability/freq_observed	0.886	0.8855	pass
+table	T19 freq_frequency/freq_observed rows	119.0	119	pass
 table	T19 esm_masked_marginal/esm_ref_logprob	-0.889	-0.8892	pass
+table	T19 esm_masked_marginal/esm_ref_logprob rows	119.0	119	pass
+table	T19 cons_site_variability/freq_frequency	0.888	0.8877	pass
+table	T19 cons_site_variability/freq_frequency rows	119.0	119	pass
+table	T19 cons_site_variability/freq_count	0.888	0.8876	pass
+table	T19 cons_site_variability/freq_count rows	119.0	119	pass
+table	T19 cons_site_variability/freq_observed	0.886	0.8855	pass
+table	T19 cons_site_variability/freq_observed rows	119.0	119	pass
+table	T19 esm_ref_logprob/struct_dist_to_ligand	-0.614	-0.6139	pass
+table	T19 esm_ref_logprob/struct_dist_to_ligand rows	113.0	113	pass
+table	T19 esm_masked_marginal/struct_dist_to_ligand	0.604	0.604	pass
+table	T19 esm_masked_marginal/struct_dist_to_ligand rows	113.0	113	pass
+table	T19 lists every pair at or above 0.5	[('cons_site_variability', 'freq_count'), ('cons_site_variability', 'freq_frequency'), ('cons_site_variability', 'freq_observed'), ('esm_masked_marginal', 'esm_ref_logprob'), ('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand'), ('freq_count', 'freq_frequency'), ('freq_count', 'freq_observed'), ('freq_frequency', 'freq_observed')]	[('cons_site_variability', 'freq_count'), ('cons_site_variability', 'freq_frequency'), ('cons_site_variability', 'freq_observed'), ('esm_masked_marginal', 'esm_ref_logprob'), ('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand'), ('freq_count', 'freq_frequency'), ('freq_count', 'freq_observed'), ('freq_frequency', 'freq_observed')]	pass
 table	T20 baseline:structure_only|ridge unbuffered	0.905	0.9047	pass
 table	T20 baseline:structure_only|ridge buffered	0.95	0.9504	pass
 table	T20 baseline:structure_only|ridge change	0.046	0.0457	pass
@@ -657,6 +669,80 @@ table	3.7.2 publishers behind the 119 set	9	9	pass
 table	3.7.2 paragraph attributes the 89 to the catalogue	True	True	pass
 table	3.7.2 paragraph gives the 235 their own counts	True	True	pass
 table	3.7.2 opening says in or before the cut-off	True	True	pass
+table	3.8 names five artefact mechanisms tested	True	True	pass
+table	3.8 no longer counts four	False	False	pass
+table	models permuted under leave-one-gene-out	8	8	pass
+table	model-scheme pairs permuted in all	16	16	pass
+table	3.8.1 lowest leave-one-gene-out null	-0.294	-0.294	pass
+table	3.8.1 highest leave-one-gene-out null	-0.159	-0.159	pass
+table	3.8.1 says eight models under that scheme	True	True	pass
+table	3.8.1 no longer calls them eight model-scheme combinations	False	False	pass
+table	neither weaker group has a forest null	['conservation_only', 'frequency_only']	['conservation_only', 'frequency_only']	pass
+table	3.8.1 scopes its figures to the fixed-alpha ridge	True	True	pass
+table	tuned conservation forest, leave_one_gene_out	0.249	0.249	pass
+table	tuned conservation forest, position_blocks	0.105	0.105	pass
+table	3.8.1 quotes both of those	True	True	pass
+table	lowest per-gene mean log10 fold change	0.58	0.58	pass
+table	highest per-gene mean log10 fold change	1.34	1.34	pass
+table	and it is HSV-2 UL23 and HSV-1 UL5	['HSV2:UL23', 'HSV1:UL5']	['HSV2:UL23', 'HSV1:UL5']	pass
+table	3.8.1 no longer cites Table 13 for the means	False	False	pass
+table	matched-negative gaps	8	8	pass
+table	gaps that are negative	5	5	pass
+table	the most negative gap	-0.0152	-0.0152	pass
+table	the most positive gap	0.0023	0.0023	pass
+table	narrowest arm interval	0.144	0.144	pass
+table	widest arm interval	0.242	0.242	pass
+table	median arm half-width	0.101	0.101	pass
+table	the draws behind each interval	100	100	pass
+table	3.8.2 counts five negative gaps	True	True	pass
+table	3.8.2 no longer counts four	False	False	pass
+table	3.8.2 quotes the unrounded extremes	True	True	pass
+table	3.8.2 no longer calls the intervals bootstrap intervals	False	False	pass
+table	3.8.2 says what the interval is	True	True	pass
+table	ESM-2 ridge AP under position blocks	0.848	0.848	pass
+table	ESM-2 ridge AP under leave-one-gene-out	0.796	0.796	pass
+table	ESM-2 forest AP under leave-one-gene-out	0.848	0.848	pass
+table	3.8.3 names the estimator and scheme behind 0.848	True	True	pass
+table	3.8.3 states how the residualisation was fitted	True	True	pass
+table	pairs at or above 0.5	9	9	pass
+table	structural pairs among them	[('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand')]	[('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand')]	pass
+table	distance against the ESM-2 reference log-probability	-0.6139	-0.6139	pass
+table	distance against the ESM-2 masked marginal	0.604	0.604	pass
+table	rows behind freq_count/freq_frequency	119	119	pass
+table	rows behind freq_count/freq_observed	119	119	pass
+table	rows behind freq_frequency/freq_observed	119	119	pass
+table	rows behind esm_masked_marginal/esm_ref_logprob	119	119	pass
+table	rows behind cons_site_variability/freq_frequency	119	119	pass
+table	rows behind cons_site_variability/freq_count	119	119	pass
+table	rows behind cons_site_variability/freq_observed	119	119	pass
+table	rows behind esm_ref_logprob/struct_dist_to_ligand	113	113	pass
+table	rows behind esm_masked_marginal/struct_dist_to_ligand	113	113	pass
+table	features with no self-correlation	[]	[]	pass
+table	blank cells anywhere in the matrix	0	0	pass
+table	strongest structure-conservation correlation	0.2723	0.2723	pass
+table	strongest structure-frequency correlation	0.1587	0.1587	pass
+table	the other conservation feature against frequency	-0.0299	-0.0299	pass
+table	3.8.4 no longer says no structural feature appears	False	False	pass
+table	3.8.4 names the structural pairing	True	True	pass
+table	3.8.4 bounds structure against conservation and frequency	True	True	pass
+table	3.8.4 separates the two conservation features	True	True	pass
+table	positive position-block nulls	5	5	pass
+table	the three largest are the forests	['structure_only_forest', 'esm_only_forest', 'full_model_forest']	['structure_only_forest', 'esm_only_forest', 'full_model_forest']	pass
+table	and the two ridges that are also positive	['esm_only', 'structure_only']	['esm_only', 'structure_only']	pass
+table	structure-only ridge null	0.02	0.02	pass
+table	esm-only ridge null	0.027	0.027	pass
+table	3.8.5 no longer confines the positive nulls to the forests	False	False	pass
+table	3.8.5 names the two positive ridges	True	True	pass
+table	ridge margin unbuffered	0.1565	0.1565	pass
+table	ridge margin buffered	0.1194	0.1194	pass
+table	forest margin unbuffered	0.1678	0.1678	pass
+table	forest margin buffered	0.0582	0.0582	pass
+table	3.8.6 quotes both within-estimator margins	True	True	pass
+table	the best structural model changes estimator between the arms	['forest', 'ridge']	['forest', 'ridge']	pass
+table	3.8.6 says the estimator changes	True	True	pass
+table	3.8.6 no longer calls the cost roughly a third	False	False	pass
+table	models rerun with the buffer	6	6	pass
+table	3.8.7 scopes its claim to those six	True	True	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass

@@ -39,8 +39,14 @@ def rows(p):
 def check(label, got, want, tol=0.0):
     global checks
     checks += 1
-    ok = (abs(got - want) <= tol) if isinstance(want, (int, float)) \
-        else got == want
+    try:
+        ok = (abs(got - want) <= tol) if isinstance(want, (int, float)) \
+            else got == want
+    except TypeError:
+        # A check whose document-side value is missing passes a sentinel
+        # string here. It has to fail by name rather than kill the run
+        # before the rest of the failures are printed.
+        ok = False
     record.append((label, want, got, "pass" if ok else "FAIL"))
     if not ok:
         failures.append(f"{label}: report says {want!r}, data says {got!r}")
@@ -324,9 +330,127 @@ def main():
              for p in gap["correlation_matrix"]["pairs_above_0.5"]}
     check("conservation vs frequency correlation",
           pairs.get(("cons_site_variability", "freq_frequency")), 0.888, 0.001)
-    check("n correlated pairs above 0.5", len(pairs), 7)
-    assert not any("struct" in a or "struct" in b for a, b in pairs), \
-        "manuscript claims no structural feature correlates above 0.5"
+    check("n correlated pairs above 0.5", len(pairs), 9)
+
+    # MANUSCRIPT.md restates the matched-negative table and the correlation
+    # table. Both were a superseded run while this gate checked neither, and
+    # the correlation one inherited the propagated NaN: its structural rows
+    # were simply absent, which read as "no structural feature correlates".
+    def man_rows(header):
+        """Rows of the one table whose header row is exactly `header`.
+
+        Matching on the first cell alone picked up three tables that all
+        begin with "Scheme", which is how a cross-validation scheme row and
+        an ESM residualisation row arrived at the matched-gap check.
+        """
+        out, inside = [], False
+        for line in ms.split("\n"):
+            line = line.strip()
+            if not line.startswith("|"):
+                inside = False
+                continue
+            cs = [c.strip() for c in line.strip("|").split("|")]
+            if cs == header:
+                inside = True
+                continue
+            if inside and not set(cs[0]) <= set("- "):
+                out.append(cs)
+        return out
+
+    def mnum(s):
+        s = (s.replace("**", "").replace("−", "-").replace("+", "")
+             .replace("`", "").strip())
+        m = re.search(r"-?\d+(?:\.\d+)?", s)
+        return float(m.group(0)) if m else None
+
+    mn = {"Position blocks": "position_blocks",
+          "Leave-one-gene-out": "leave_one_gene_out"}
+    mm = {"Structure": "structure_only", "Structure (forest)":
+          "structure_only_forest", "Full": "full_model",
+          "Full (forest)": "full_model_forest"}
+    seen = 0
+    for cs in man_rows(["Scheme", "Model", "Random AP", "Matched AP",
+                        "**Gap**"]):
+        sch, mod_ = mn.get(cs[0]), mm.get(cs[1].replace("**", ""))
+        if sch is None or mod_ is None:
+            failures.append(f"MANUSCRIPT matched-gap row unmapped: {cs[:2]}")
+            continue
+        seen += 1
+        ap = gap["schemes"][sch][mod_]["average_precision"]
+        check(f"MANUSCRIPT {sch}/{mod_} random", mnum(cs[2]),
+              ap["random"]["mean"], 0.0006)
+        check(f"MANUSCRIPT {sch}/{mod_} matched", mnum(cs[3]),
+              ap["matched"]["mean"], 0.0006)
+        check(f"MANUSCRIPT {sch}/{mod_} gap", mnum(cs[4]),
+              ap["gap_random_minus_matched"], 0.0006)
+    check("MANUSCRIPT lists all eight matched-gap rows", seen, 8)
+
+    gaps = [v["average_precision"]["gap_random_minus_matched"]
+            for s in gap["schemes"].values() for v in s.values()]
+    check("gaps that are negative", sum(1 for g in gaps if g < 0), 5)
+    check("the most negative gap", round(min(gaps), 4), -0.0152, 0.00006)
+    check("the most positive gap", round(max(gaps), 4), 0.0023, 0.00006)
+    for name, doc in (("MANUSCRIPT", ms), ("guide", guide)):
+        flat = re.sub(r"\s+", " ", doc)
+        check(f"{name} no longer calls the gap zero",
+              "gap is zero across all eight" in flat, False)
+        check(f"{name} quotes the unrounded extremes",
+              "−0.0152 to +0.0023" in flat, True)
+        check(f"{name} counts five negative gaps",
+              "five of the eight" in flat or "five of the eight negative"
+              in flat, True)
+
+    # The correlation table: every pair, its value, and the rows behind it.
+    prs = {(p["a"], p["b"]): p
+           for p in gap["correlation_matrix"]["pairs_above_0.5"]}
+    check("pairs at or above 0.5", len(prs), 9)
+    listed = set()
+    for cs in man_rows(["", "", "ρ", "n"]):
+        a, b = cs[0].replace("**", "").strip("`"), \
+            cs[1].replace("**", "").strip("`")
+        p = prs.get((a, b), prs.get((b, a)))
+        if p is None:
+            failures.append(f"MANUSCRIPT lists an uncorrelated pair: {a}/{b}")
+            continue
+        listed.add((p["a"], p["b"]))
+        check(f"MANUSCRIPT {a}/{b} rho", mnum(cs[2]), p["spearman"], 0.0011)
+        check(f"MANUSCRIPT {a}/{b} rows", mnum(cs[3]), p.get("n_complete"))
+    check("MANUSCRIPT lists every correlated pair",
+          sorted(listed), sorted(prs))
+    check("the structural pairs are in the list",
+          sorted(k for k in prs if "struct" in k[0] or "struct" in k[1]),
+          [("esm_masked_marginal", "struct_dist_to_ligand"),
+           ("esm_ref_logprob", "struct_dist_to_ligand")])
+
+    # The matrix behind it: a propagated NaN blanked two whole rows and
+    # columns, diagonals included, and nothing noticed for as long as the
+    # only check was that no structural pair appeared.
+    with open(PROC / "feature_correlation_matrix.tsv", encoding="utf-8") as fh:
+        cm = list(csv.reader(fh, delimiter="\t"))
+    hdr = cm[0][1:]
+    check("the matrix is square", [r[0] for r in cm[1:]], hdr)
+    check("every feature has a self-correlation",
+          [r[0] for r in cm[1:] if r[1 + hdr.index(r[0])] == ""], [])
+    check("no cell in the matrix is blank",
+          sum(1 for r in cm[1:] for c in r[1:] if c == ""), 0)
+    # A blank cell is what the two checks above report, so it is skipped
+    # here rather than killing the run before those failures are printed.
+    val = {(r[0], hdr[i]): float(c)
+           for r in cm[1:] for i, c in enumerate(r[1:]) if c != ""}
+    st = [f for f in hdr if f.startswith("struct")]
+    def strongest(prefix):
+        got = [abs(val[(a, b)]) for a in st for b in hdr
+               if b.startswith(prefix) and (a, b) in val]
+        return round(max(got), 4) if got else "not computed"
+
+    check("strongest structure-conservation correlation",
+          strongest("cons"), 0.2723, 0.00006)
+    check("strongest structure-frequency correlation",
+          strongest("freq"), 0.1587, 0.00006)
+    for name, doc in (("MANUSCRIPT", ms), ("guide", guide)):
+        check(f"{name} no longer says no structural feature appears",
+              "no structural feature appears in this list"
+              in re.sub(r"\s+", " ", doc), False)
 
     pbk = audit["position_blocks"]["esm_residualised"]
     check("esm alone, blocks", pbk["esm_alone"]["spearman"], 0.3053, 0.001)

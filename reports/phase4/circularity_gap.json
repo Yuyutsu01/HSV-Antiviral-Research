@@ -7,41 +7,61 @@
   "correlation_matrix": {
     "n_features": 17,
     "path": "data\\processed\\feature_correlation_matrix.tsv",
+    "n_rows": 119,
     "pairs_above_0.5": [
       {
         "a": "freq_count",
         "b": "freq_frequency",
-        "spearman": 0.9996
+        "spearman": 0.9996,
+        "n_complete": 119
       },
       {
         "a": "freq_count",
         "b": "freq_observed",
-        "spearman": 0.9977
+        "spearman": 0.9977,
+        "n_complete": 119
       },
       {
         "a": "freq_frequency",
         "b": "freq_observed",
-        "spearman": 0.9974
+        "spearman": 0.9974,
+        "n_complete": 119
       },
       {
         "a": "esm_masked_marginal",
         "b": "esm_ref_logprob",
-        "spearman": -0.8892
+        "spearman": -0.8892,
+        "n_complete": 119
       },
       {
         "a": "cons_site_variability",
         "b": "freq_frequency",
-        "spearman": 0.8877
+        "spearman": 0.8877,
+        "n_complete": 119
       },
       {
         "a": "cons_site_variability",
         "b": "freq_count",
-        "spearman": 0.8876
+        "spearman": 0.8876,
+        "n_complete": 119
       },
       {
         "a": "cons_site_variability",
         "b": "freq_observed",
-        "spearman": 0.8855
+        "spearman": 0.8855,
+        "n_complete": 119
+      },
+      {
+        "a": "esm_ref_logprob",
+        "b": "struct_dist_to_ligand",
+        "spearman": -0.6139,
+        "n_complete": 113
+      },
+      {
+        "a": "esm_masked_marginal",
+        "b": "struct_dist_to_ligand",
+        "spearman": 0.604,
+        "n_complete": 113
       }
     ]
   },

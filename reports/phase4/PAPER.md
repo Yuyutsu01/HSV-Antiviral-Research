@@ -1530,23 +1530,38 @@ holds.
 ### 3.8 Circularity audit
 
 Reported here rather than in a supplement, because it is the study's principal
-methodological contribution. Four distinct ways in which an apparent
-resistance-prediction result can be an artefact were tested directly, and one of
-them changes how the weaker feature sets must be read.
+methodological contribution. Five distinct ways in which an apparent
+resistance-prediction result can be an artefact were tested directly: a
+conservation proxy (3.8.2), a language model standing in for conservation and
+structure (3.8.3), label leakage (3.8.5), residues shared across a block
+boundary (3.8.6), and labels of mixed provenance (3.8.7). Two further
+subsections are readings of those tests rather than tests of their own: the
+negative null that leave-one-gene-out produces (3.8.1), which changes how the
+weaker feature sets must be read, and the feature collinearity that accounts
+for the remainder (3.8.4).
 
 #### 3.8.1 Leave-one-out results in a negative null
 
 Permuting the target *within* cross-validation groups — preserving each gene's
 mean label and destroying only the feature–label link (Section 2.8) — does not
-give a null centred at zero under leave-one-gene-out. Across the eight
-model–scheme combinations tested, the null mean ranges from **−0.159 to −0.294**
-in Spearman $\rho$ between predicted score and observed $\log_{10}$ fold change.
+give a null centred at zero under leave-one-gene-out. Across the eight models
+run under that scheme — sixteen model–scheme pairs were permuted in all — the
+null mean ranges from **−0.159 to −0.294** in Spearman $\rho$ between predicted
+score and observed $\log_{10}$ fold change.
 
 The mechanism is mechanical rather than statistical. The model predicts
 approximately the training mean for a held-out gene, and removing a gene shifts
 that mean *away* from the gene's own mean. Where genes differ in average
-resistance, and Table 13 shows they differ substantially, the scheme
-manufactures anti-correlation out of noise.
+resistance — and they do, from a mean $\log_{10}$ fold change of 0.58 for HSV-2
+UL23 to 1.34 for HSV-1 UL5 — the scheme manufactures anti-correlation out of
+noise.
+
+Every figure in this subsection is the fixed-$\alpha$ ridge that the
+permutation arm fits (Section 2.8), not the tuned model of Table 12. Neither
+weaker group has a measured null for its forest variant, and under tuned
+cross-validation the conservation forest ranks the target positively ($\rho$ =
++0.249 under leave-one-gene-out, +0.105 under position blocks), so what follows
+is a statement about the ridge fits.
 
 The consequence is direct. Scored against zero, frequency-only ($\rho$ = −0.151)
 and conservation-only ($\rho$ = −0.228) look worse than chance. Against their own
@@ -1563,7 +1578,8 @@ conservation (−0.115) the null is substantially negative under *both* schemes,
 neither scheme licenses scoring those two against zero.
 
 **Any grouped cross-validation figure quoted against a zero null inverts the
-conclusion for the weaker feature sets** — and the weaker feature sets are
+conclusion for the weaker feature sets as the ridge fits them** — and the
+weaker feature sets are
 exactly the ones a reader would want to compare against. This is not a caveat
 specific to HSV. It applies to any leave-one-group-out design where the groups
 differ in mean outcome, which is most of them.
@@ -1595,9 +1611,12 @@ Table 17: The average precision against random and conservation-matched negative
 | Leave-one-gene-out | Full (forest) | 0.693 | 0.693 | +0.000 |
 
 **The gap is small across all eight model-and-scheme combinations**, spanning
-−0.015 to +0.002 against bootstrap intervals roughly 0.1 wide on each arm. Every
-gap is therefore well inside the noise of the quantity being differenced, and
-four of the eight are negative, which is the direction opposite to a conservation
+−0.0152 to +0.0023. Each arm's interval is the 2.5th to 97.5th percentile of
+the average precision across the 100 subsampling draws — the spread of the
+quantity across draws, not a bootstrap interval on an estimator — and those
+intervals run from 0.144 to 0.242 wide, a median half-width of 0.101. Every gap
+is therefore well inside the spread of the quantity being differenced, and five
+of the eight are negative, which is the direction opposite to a conservation
 proxy. The structural signal is not a conservation proxy; what these eight
 numbers exclude is a gap of the size that would make it one, not a gap of
 literally zero.
@@ -1641,8 +1660,13 @@ under position blocks and from +0.211 to +0.200 under leave-one-gene-out — sma
 changes, because what was removed was already redundant with features the model
 still has.
 
-ESM-2 is therefore a legitimate *proxy*: it reaches average precision 0.848,
-clears its permutation null, and is cheap to compute where no structure exists.
+The residualisation is fitted once on all 119 rows, with medians imputed for
+the six variants that have no resolved structure, before the outer splits are
+drawn, and only the ridge is evaluated this way.
+
+ESM-2 is therefore a legitimate *proxy*: as a ridge under position blocks it
+reaches average precision 0.848, clears its permutation null, and is cheap to
+compute where no structure exists.
 But it is not an independent line of evidence, and the claim that a protein
 language model has learned something about antiviral resistance beyond
 conservation and structural context is **not supported here**.
@@ -1651,26 +1675,41 @@ conservation and structural context is **not supported here**.
 
 Table 19 shows all feature pairs with an absolute rank correlation at or above
 0.5, from the full matrix of 17 features published in
-`data/processed/feature_correlation_matrix.tsv`.
+`data/processed/feature_correlation_matrix.tsv`. Six of the 119 variants have
+no resolved structure, so each pair is measured on the rows where both features
+are present: 119 for every pair that does not involve structure, 113 for the
+two that do.
 
 Table 19: Feature pairs with an absolute rank correlation at or above 0.5
 
-| Feature | Feature | $\rho$ |
-| --- | --- | --- |
-| `freq_count` | `freq_frequency` | +1.000 |
-| `freq_count` | `freq_observed` | +0.998 |
-| `freq_frequency` | `freq_observed` | **+0.997** |
-| **`cons_site_variability`** | **`freq_frequency`** | **+0.888** |
-| `cons_site_variability` | `freq_count` | +0.888 |
-| `cons_site_variability` | `freq_observed` | +0.886 |
-| `esm_masked_marginal` | `esm_ref_logprob` | −0.889 |
+| Feature | Feature | $\rho$ | n |
+| --- | --- | --- | --- |
+| `freq_count` | `freq_frequency` | +1.000 | 119 |
+| `freq_count` | `freq_observed` | +0.998 | 119 |
+| `freq_frequency` | `freq_observed` | **+0.997** | 119 |
+| `esm_masked_marginal` | `esm_ref_logprob` | −0.889 | 119 |
+| **`cons_site_variability`** | **`freq_frequency`** | **+0.888** | 119 |
+| `cons_site_variability` | `freq_count` | +0.888 | 119 |
+| `cons_site_variability` | `freq_observed` | +0.886 | 119 |
+| **`esm_ref_logprob`** | **`struct_dist_to_ligand`** | **−0.614** | 113 |
+| `esm_masked_marginal` | `struct_dist_to_ligand` | +0.604 | 113 |
 
-Two things follow. **Conservation and frequency are very nearly the same
-feature** at $\rho$ = +0.888, which is why they fail together, fail in the same
-direction, and why adding conservation to frequency never helped at any staged
-step. And **no structural feature appears in this list at all**: structure is
-uncorrelated with conservation and with frequency, which is why it is the only
-group that works and why the matched-negative gap in Section 3.8.2 comes out
+Three things follow. **One conservation feature and frequency are very nearly
+the same thing** at $\rho$ = +0.888, which is why they fail together, fail in
+the same direction, and why adding conservation to frequency never helped at
+any staged step. That is `cons_site_variability`; the other conservation
+feature, `cons_site_coverage`, is uncorrelated with frequency at −0.030, so the
+collapse belongs to the variability measure and not to conservation as such.
+
+**The only structural entries in the list pair with ESM-2.** Distance to the
+ligand tracks the ESM-2 reference log-probability at −0.614 and the masked
+marginal at +0.604 — the same redundancy Section 3.8.3 reaches by
+residualisation, arriving here from the correlation side instead.
+
+And **structure is uncorrelated with conservation and with frequency**: no
+structural feature reaches $|\rho|$ = 0.28 against either conservation feature
+or 0.16 against any frequency feature. That is why it is the only group that
+works, and why the matched-negative gap in Section 3.8.2 comes out
 negligible.
 
 The three frequency features being mutually collinear at $\rho \approx 1.0$ also
@@ -1687,8 +1726,10 @@ substitutions and 5.0× for the 211 unobserved ones.
 We found no evidence of leakage. Label leakage would push a permutation null
 **above** zero, and the maximum observed null mean is **+0.079** under position
 blocks and **−0.159** under leave-one-gene-out. The position-blocks maximum is
-small, positive and confined to the forest variants, which is consistent with
-residual position-block structure rather than with label leakage; the
+small and positive, and the three largest nulls there are the forest variants
+(+0.079, +0.075 and +0.048), with the structure-only and ESM-2 ridges slightly
+positive as well (+0.020 and +0.027); that pattern is consistent with residual
+position-block structure rather than with label leakage, and the
 leave-one-gene-out maximum is negative, which is evidence against label leakage
 in that scheme.
 
@@ -1712,7 +1753,7 @@ the unbuffered stage, and the unbuffered arm was rerun first as a control and
 reproduced all six committed average precisions exactly, so any difference is
 attributable to the buffer alone.
 
-Table 20: The effect of a 50-residue training buffer on the position-block split, primary tier A set
+Table 20: The effect of a 50-residue training buffer on the position-block split, for the six models rerun, primary tier A set
 
 | Feature set | Unbuffered AP | Buffered AP | Change |
 | --- | --- | --- | --- |
@@ -1737,11 +1778,16 @@ at 0.950 against frequency's 0.831.
 
 **The margin narrows, and the narrowing is the honest cost of the correction.**
 The best structural model beats frequency by +0.168 unbuffered and by +0.119
-buffered. The weaker baselines gain most from the buffer, which is consistent
-with their having been the ones most hurt by near-duplicate training rows, and it
-means the unbuffered comparison in Table 12 flatters structure by roughly a third
-of its margin. A single buffered run on 119 variants cannot resolve +0.119 from
-+0.168 with any confidence; what it does establish is that the structural
+buffered — but the best structural model is not the same estimator in the two
+arms, the forest unbuffered and the ridge buffered. Held to one estimator the
+ridge margin moves +0.1565 to +0.1194 and the forest margin +0.1678 to
++0.0582, so the buffer costs between a quarter and two thirds of the margin
+depending on which estimator is read. The weaker baselines gain most from the buffer, which
+is consistent with their having been the ones most hurt by near-duplicate
+training rows, and it means the unbuffered comparison in Table 12 flatters
+structure by somewhere between a quarter and two thirds of its margin. A single
+buffered run on 119 variants cannot resolve +0.119 from +0.168 with any
+confidence; what it does establish is that the structural
 advantage is not an artefact of the blocking scheme, which is the question
 raised.
 
@@ -1761,7 +1807,7 @@ changes **one** 2-fold class call: HSV-1 UL30 L1007M falls from 3.2-fold across
 all records to 1.84-fold on engineered evidence alone, crossing the threshold
 from resistant to susceptible. Prevalence moves from 0.731 to 0.723.
 
-Table 21: Average precision under committed and engineered-only labels, position-block split, 119 primary variants
+Table 21: Average precision under committed and engineered-only labels, for the same six models, position-block split, 119 primary variants
 
 | Feature set | Committed labels | Engineered-only labels | Change |
 | --- | --- | --- | --- |
@@ -1772,9 +1818,9 @@ Table 21: Average precision under committed and engineered-only labels, position
 | Frequency only (ridge) | 0.748 | 0.745 | −0.003 |
 | Conservation only (ridge) | 0.729 | 0.715 | −0.014 |
 
-**Every model moves by less than 0.015 and the ranking is unchanged.** Under
-leave-one-gene-out the structural forest moves the other way, from 0.868 to
-0.925, while every other model again moves by less than 0.032. The headline
+**Every one of the six moves by less than 0.015 and the ranking is unchanged.**
+Under leave-one-gene-out the structural forest moves the other way, from 0.868
+to 0.925, while the other five again move by less than 0.032. The headline
 comparison is therefore not an artefact of label provenance. This is a weak
 test by construction — only one label changed class, so the two vectors are
 nearly identical and the arms are not independent — and it is reported as a

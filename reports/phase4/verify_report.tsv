@@ -118,7 +118,69 @@ HSV1:UL52 structure AP	0.444	0.4444	pass
 HPI class AP	0.592	0.5917	pass
 HPI class n	14	14	pass
 conservation vs frequency correlation	0.888	0.8877	pass
-n correlated pairs above 0.5	7	7	pass
+n correlated pairs above 0.5	9	9	pass
+MANUSCRIPT position_blocks/structure_only random	0.7553	0.755	pass
+MANUSCRIPT position_blocks/structure_only matched	0.753	0.753	pass
+MANUSCRIPT position_blocks/structure_only gap	0.0023	0.002	pass
+MANUSCRIPT position_blocks/structure_only_forest random	0.7555	0.756	pass
+MANUSCRIPT position_blocks/structure_only_forest matched	0.7684	0.768	pass
+MANUSCRIPT position_blocks/structure_only_forest gap	-0.0129	-0.013	pass
+MANUSCRIPT position_blocks/full_model random	0.6929	0.693	pass
+MANUSCRIPT position_blocks/full_model matched	0.7063	0.706	pass
+MANUSCRIPT position_blocks/full_model gap	-0.0134	-0.013	pass
+MANUSCRIPT position_blocks/full_model_forest random	0.7389	0.739	pass
+MANUSCRIPT position_blocks/full_model_forest matched	0.7541	0.754	pass
+MANUSCRIPT position_blocks/full_model_forest gap	-0.0152	-0.015	pass
+MANUSCRIPT leave_one_gene_out/structure_only random	0.7298	0.73	pass
+MANUSCRIPT leave_one_gene_out/structure_only matched	0.7278	0.728	pass
+MANUSCRIPT leave_one_gene_out/structure_only gap	0.002	0.002	pass
+MANUSCRIPT leave_one_gene_out/structure_only_forest random	0.7539	0.754	pass
+MANUSCRIPT leave_one_gene_out/structure_only_forest matched	0.7547	0.755	pass
+MANUSCRIPT leave_one_gene_out/structure_only_forest gap	-0.0008	-0.001	pass
+MANUSCRIPT leave_one_gene_out/full_model random	0.6209	0.621	pass
+MANUSCRIPT leave_one_gene_out/full_model matched	0.6238	0.624	pass
+MANUSCRIPT leave_one_gene_out/full_model gap	-0.0029	-0.003	pass
+MANUSCRIPT leave_one_gene_out/full_model_forest random	0.6932	0.693	pass
+MANUSCRIPT leave_one_gene_out/full_model_forest matched	0.6928	0.693	pass
+MANUSCRIPT leave_one_gene_out/full_model_forest gap	0.0004	0.0	pass
+MANUSCRIPT lists all eight matched-gap rows	8	8	pass
+gaps that are negative	5	5	pass
+the most negative gap	-0.0152	-0.0152	pass
+the most positive gap	0.0023	0.0023	pass
+MANUSCRIPT no longer calls the gap zero	False	False	pass
+MANUSCRIPT quotes the unrounded extremes	True	True	pass
+MANUSCRIPT counts five negative gaps	True	True	pass
+guide no longer calls the gap zero	False	False	pass
+guide quotes the unrounded extremes	True	True	pass
+guide counts five negative gaps	True	True	pass
+pairs at or above 0.5	9	9	pass
+MANUSCRIPT freq_count/freq_frequency rho	0.9996	1.0	pass
+MANUSCRIPT freq_count/freq_frequency rows	119	119.0	pass
+MANUSCRIPT freq_count/freq_observed rho	0.9977	0.998	pass
+MANUSCRIPT freq_count/freq_observed rows	119	119.0	pass
+MANUSCRIPT freq_frequency/freq_observed rho	0.9974	0.997	pass
+MANUSCRIPT freq_frequency/freq_observed rows	119	119.0	pass
+MANUSCRIPT esm_masked_marginal/esm_ref_logprob rho	-0.8892	-0.889	pass
+MANUSCRIPT esm_masked_marginal/esm_ref_logprob rows	119	119.0	pass
+MANUSCRIPT cons_site_variability/freq_frequency rho	0.8877	0.888	pass
+MANUSCRIPT cons_site_variability/freq_frequency rows	119	119.0	pass
+MANUSCRIPT cons_site_variability/freq_count rho	0.8876	0.888	pass
+MANUSCRIPT cons_site_variability/freq_count rows	119	119.0	pass
+MANUSCRIPT cons_site_variability/freq_observed rho	0.8855	0.886	pass
+MANUSCRIPT cons_site_variability/freq_observed rows	119	119.0	pass
+MANUSCRIPT esm_ref_logprob/struct_dist_to_ligand rho	-0.6139	-0.614	pass
+MANUSCRIPT esm_ref_logprob/struct_dist_to_ligand rows	113	113.0	pass
+MANUSCRIPT esm_masked_marginal/struct_dist_to_ligand rho	0.604	0.604	pass
+MANUSCRIPT esm_masked_marginal/struct_dist_to_ligand rows	113	113.0	pass
+MANUSCRIPT lists every correlated pair	[('cons_site_variability', 'freq_count'), ('cons_site_variability', 'freq_frequency'), ('cons_site_variability', 'freq_observed'), ('esm_masked_marginal', 'esm_ref_logprob'), ('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand'), ('freq_count', 'freq_frequency'), ('freq_count', 'freq_observed'), ('freq_frequency', 'freq_observed')]	[('cons_site_variability', 'freq_count'), ('cons_site_variability', 'freq_frequency'), ('cons_site_variability', 'freq_observed'), ('esm_masked_marginal', 'esm_ref_logprob'), ('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand'), ('freq_count', 'freq_frequency'), ('freq_count', 'freq_observed'), ('freq_frequency', 'freq_observed')]	pass
+the structural pairs are in the list	[('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand')]	[('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand')]	pass
+the matrix is square	['cons_site_coverage', 'cons_site_variability', 'esm_masked_marginal', 'esm_ref_logprob', 'freq_count', 'freq_frequency', 'freq_observed', 'prop_blosum62', 'prop_d_charge', 'prop_d_hydropathy', 'prop_d_volume', 'prop_from_glycine', 'prop_polarity_switch', 'prop_rel_position', 'prop_to_proline', 'struct_dist_to_ligand', 'struct_rsa']	['cons_site_coverage', 'cons_site_variability', 'esm_masked_marginal', 'esm_ref_logprob', 'freq_count', 'freq_frequency', 'freq_observed', 'prop_blosum62', 'prop_d_charge', 'prop_d_hydropathy', 'prop_d_volume', 'prop_from_glycine', 'prop_polarity_switch', 'prop_rel_position', 'prop_to_proline', 'struct_dist_to_ligand', 'struct_rsa']	pass
+every feature has a self-correlation	[]	[]	pass
+no cell in the matrix is blank	0	0	pass
+strongest structure-conservation correlation	0.2723	0.2723	pass
+strongest structure-frequency correlation	0.1587	0.1587	pass
+MANUSCRIPT no longer says no structural feature appears	False	False	pass
+guide no longer says no structural feature appears	False	False	pass
 esm alone, blocks	0.3053	0.3053	pass
 esm alone residualised, blocks	-0.0109	-0.0109	pass
 esm variance explained by confounds	0.336	0.336	pass
@@ -510,4 +572,4 @@ MANUSCRIPT attributes the 89 to the catalogue	True	True	pass
 MANUSCRIPT gives the modelled variants their own counts	True	True	pass
 guide attributes the 89 to the catalogue	True	True	pass
 guide gives the modelled variants their own counts	True	True	pass
-guide states this gate's size	512	512	pass
+guide states this gate's size	574	574	pass

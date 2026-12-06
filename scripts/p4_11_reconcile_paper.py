@@ -247,11 +247,17 @@ for c in cells(18):
     chk('T18 %s resid'%s,num(c[2]),e['esm_alone_residualised']['spearman'],0.0006)
 
 # ---- T19 correlations
-pairs={(p['a'],p['b']):p['spearman'] for p in cg['correlation_matrix']['pairs_above_0.5']}
+pairs={(p['a'],p['b']):p for p in cg['correlation_matrix']['pairs_above_0.5']}
+_seen=set()
 for c in cells(19):
     a,b=c[0].strip('`'),c[1].strip('`')
-    v=pairs.get((a,b),pairs.get((b,a)))
-    chk('T19 %s/%s'%(a,b),num(c[2]),v,0.0011)
+    p=pairs.get((a,b),pairs.get((b,a)))
+    if p is None: FAIL.append(('T19 unlisted pair',a+'/'+b,'')); continue
+    _seen.add((p['a'],p['b']))
+    chk('T19 %s/%s'%(a,b),num(c[2]),p['spearman'],0.0011)
+    chk('T19 %s/%s rows'%(a,b),num(c[3]) if len(c)>3 else 'no n column',
+        p.get('n_complete'))
+chk('T19 lists every pair at or above 0.5',sorted(_seen),sorted(pairs))
 
 # ---- T20 buffered position blocks
 BUFROW={'Structure only (ridge)':'baseline:structure_only|ridge',
@@ -1605,6 +1611,209 @@ chk('3.7.2 paragraph gives the 235 their own counts',
 chk('3.7.2 opening says in or before the cut-off',
     bool(re.search(r'train on mutations characterised in or\s*before a '
                    r'cut-off year',PAPERTEXT)),True)
+
+
+# 3.8 opening: the subsections that are tests, and the two that are not.
+chk('3.8 names five artefact mechanisms tested',
+    bool(re.search(r'Five distinct ways in which an apparent '
+                   r'resistance-prediction result can be an artefact were '
+                   r'tested directly',PAPERTEXT)),True)
+chk('3.8 no longer counts four',
+    'Four distinct ways in which an apparent' in PAPERTEXT,False)
+
+# 3.8.1: the quoted null range is eight models in one scheme, and every
+# figure in that subsection is the permutation arm's fixed-alpha ridge.
+_lg=aud['leave_one_gene_out']['permutation_tests']
+_pb=aud['position_blocks']['permutation_tests']
+chk('models permuted under leave-one-gene-out',len(_lg),8)
+chk('model-scheme pairs permuted in all',len(_lg)+len(_pb),16)
+chk('3.8.1 lowest leave-one-gene-out null',
+    round(min(v['null_mean'] for v in _lg.values()),3),-0.294,0.0006)
+chk('3.8.1 highest leave-one-gene-out null',
+    round(max(v['null_mean'] for v in _lg.values()),3),-0.159,0.0006)
+chk('3.8.1 says eight models under that scheme',
+    bool(re.search(r'Across the eight models\s*run under that scheme — '
+                   r'sixteen model–scheme pairs were permuted in all',
+                   PAPERTEXT)),True)
+chk('3.8.1 no longer calls them eight model-scheme combinations',
+    'Across the eight\nmodel–scheme combinations tested' in PAPERRAW,False)
+chk('neither weaker group has a forest null',
+    sorted(k for k in _lg if k.startswith(('frequency','conservation'))),
+    ['conservation_only','frequency_only'])
+chk('3.8.1 scopes its figures to the fixed-alpha ridge',
+    bool(re.search(r'Every figure in this subsection is the '
+                   r'fixed-\$\\alpha\$ ridge',PAPERTEXT)),True)
+# The tuned conservation forest ranks the target the other way, which is why
+# the scope matters rather than being a formality.
+_mt=J('reports/phase4/metrics_summary.json')['label_sets']['primary_tier_A']
+for _s,_v in (('leave_one_gene_out',0.249),('position_blocks',0.105)):
+    chk('tuned conservation forest, %s'%_s,
+        round(_mt['schemes'][_s]['models']
+              ['baseline:conservation_only|forest']['spearman'],3),_v,0.0006)
+chk('3.8.1 quotes both of those',
+    bool(re.search(r'\+0\.249 under leave-one-gene-out, \+0\.105 under '
+                   r'position blocks',PAPERTEXT)),True)
+# Table 13 is prevalence, so the sentence quotes the means the metric uses.
+_gm={}
+for r in mod:
+    if r['tier']=='A':
+        _gm.setdefault(r['virus']+':'+r['gene'],[]).append(float(r['log10_fc']))
+_gmean={k:sum(v)/len(v) for k,v in _gm.items()}
+chk('lowest per-gene mean log10 fold change',
+    round(min(_gmean.values()),2),0.58,0.006)
+chk('highest per-gene mean log10 fold change',
+    round(max(_gmean.values()),2),1.34,0.006)
+chk('and it is HSV-2 UL23 and HSV-1 UL5',
+    [min(_gmean,key=_gmean.get),max(_gmean,key=_gmean.get)],
+    ['HSV2:UL23','HSV1:UL5'])
+chk('3.8.1 no longer cites Table 13 for the means',
+    'and Table 13 shows they differ substantially' in PAPERTEXT,False)
+
+# 3.8.2: how many gaps are negative, the true extremes, and what the
+# intervals are. The bound was quoted as -0.015 while the extreme is -0.0152.
+_gaps=[v['average_precision']['gap_random_minus_matched']
+       for s in cg['schemes'].values() for v in s.values()]
+_arms=[v['average_precision'][a]['ci95']
+       for s in cg['schemes'].values() for v in s.values()
+       for a in ('random','matched')]
+_w=sorted(hi-lo for lo,hi in _arms)
+chk('matched-negative gaps',len(_gaps),8)
+chk('gaps that are negative',sum(1 for g in _gaps if g<0),5)
+chk('the most negative gap',round(min(_gaps),4),-0.0152,0.00006)
+chk('the most positive gap',round(max(_gaps),4),0.0023,0.00006)
+chk('narrowest arm interval',round(_w[0],3),0.144,0.0006)
+chk('widest arm interval',round(_w[-1],3),0.242,0.0006)
+chk('median arm half-width',round((_w[7]+_w[8])/4,3),0.101,0.0006)
+chk('the draws behind each interval',cg['n_draws'],100)
+chk('3.8.2 counts five negative gaps',
+    bool(re.search(r'and five\s*of the eight are negative',PAPERTEXT)),True)
+chk('3.8.2 no longer counts four',
+    'four of the eight are negative' in PAPERTEXT,False)
+chk('3.8.2 quotes the unrounded extremes',
+    bool(re.search(r'spanning\s*−0\.0152 to \+0\.0023',PAPERTEXT)),True)
+chk('3.8.2 no longer calls the intervals bootstrap intervals',
+    'against bootstrap intervals roughly 0.1 wide on each arm' in PAPERTEXT,
+    False)
+chk('3.8.2 says what the interval is',
+    bool(re.search(r'2\.5th to 97\.5th percentile of\s*the average precision '
+                   r'across the 100 subsampling draws',PAPERTEXT)),True)
+
+# 3.8.3: 0.848 belongs to one estimator under one scheme.
+_e={}
+for _s in ('position_blocks','leave_one_gene_out'):
+    for _k in ('ridge','forest'):
+        _e[(_s,_k)]=_mt['schemes'][_s]['models'][
+            'baseline:esm_only|%s'%_k]['average_precision']
+chk('ESM-2 ridge AP under position blocks',round(_e[('position_blocks','ridge')],3),0.848,0.0006)
+chk('ESM-2 ridge AP under leave-one-gene-out',round(_e[('leave_one_gene_out','ridge')],3),0.796,0.0006)
+chk('ESM-2 forest AP under leave-one-gene-out',round(_e[('leave_one_gene_out','forest')],3),0.848,0.0006)
+chk('3.8.3 names the estimator and scheme behind 0.848',
+    bool(re.search(r'as a ridge under position blocks it\s*reaches average '
+                   r'precision 0\.848',PAPERTEXT)),True)
+chk('3.8.3 states how the residualisation was fitted',
+    bool(re.search(r'fitted once on all 119 rows, with medians imputed for'
+                   r'\s*the six variants',PAPERTEXT)),True)
+
+# 3.8.4: the two structural pairs the NaN bug had hidden, and the bounds
+# that make the circularity defence rather than the absence of a row.
+_cm=cg['correlation_matrix']
+_prs={(p['a'],p['b']):p for p in _cm['pairs_above_0.5']}
+chk('pairs at or above 0.5',len(_prs),9)
+chk('structural pairs among them',
+    sorted(k for k in _prs if 'struct' in k[0] or 'struct' in k[1]),
+    [('esm_masked_marginal','struct_dist_to_ligand'),
+     ('esm_ref_logprob','struct_dist_to_ligand')])
+_P=lambda k: _prs.get(k,{}).get('spearman','pair absent')
+chk('distance against the ESM-2 reference log-probability',
+    _P(('esm_ref_logprob','struct_dist_to_ligand')),-0.6139,0.00006)
+chk('distance against the ESM-2 masked marginal',
+    _P(('esm_masked_marginal','struct_dist_to_ligand')),0.6040,0.00006)
+for _k,_p in _prs.items():
+    chk('rows behind %s/%s'%_k,_p.get('n_complete'),
+        113 if ('struct' in _k[0] or 'struct' in _k[1]) else 119)
+# The matrix itself: no feature may be missing its own diagonal, which is
+# what the propagated NaN looked like.
+_cmx=list(csv.reader(open('data/processed/feature_correlation_matrix.tsv',
+                          encoding='utf-8'),delimiter='\t'))
+_hdr=_cmx[0][1:]
+_blank=[r[0] for r in _cmx[1:] if r[1+_hdr.index(r[0])]=='']
+chk('features with no self-correlation',_blank,[])
+chk('blank cells anywhere in the matrix',
+    sum(1 for r in _cmx[1:] for c in r[1:] if c==''),0)
+# A blank cell is the defect two checks above report, so it is skipped
+# here rather than killing the run before those failures are printed.
+_val={(r[0],_hdr[i]):float(c) for r in _cmx[1:] for i,c in enumerate(r[1:])
+      if c!=''}
+_mx=lambda ks: max([abs(_val[k]) for k in ks if k in _val] or [None])
+_st=[f for f in _hdr if f.startswith('struct')]
+_sc=_mx([(a,b) for a in _st for b in _hdr if b.startswith('cons')])
+chk('strongest structure-conservation correlation',
+    round(_sc,4) if _sc is not None else 'not computed',0.2723,0.00006)
+_sf=_mx([(a,b) for a in _st for b in _hdr if b.startswith('freq')])
+chk('strongest structure-frequency correlation',
+    round(_sf,4) if _sf is not None else 'not computed',0.1587,0.00006)
+chk('the other conservation feature against frequency',
+    round(_val[('cons_site_coverage','freq_frequency')],4),-0.0299,0.00006)
+chk('3.8.4 no longer says no structural feature appears',
+    'no structural feature appears in this list at all' in PAPERTEXT,False)
+chk('3.8.4 names the structural pairing',
+    bool(re.search(r'The only structural entries in the list pair with '
+                   r'ESM-2',PAPERTEXT)),True)
+chk('3.8.4 bounds structure against conservation and frequency',
+    bool(re.search(r'no\s*structural feature reaches \$\|\\rho\|\$ = 0\.28 '
+                   r'against either conservation feature\s*or 0\.16 against '
+                   r'any frequency feature',PAPERTEXT)),True)
+chk('3.8.4 separates the two conservation features',
+    bool(re.search(r'`cons_site_coverage`, is uncorrelated with frequency at '
+                   r'−0\.030',PAPERTEXT)),True)
+
+# 3.8.5: the positive position-block nulls are not only the forests.
+_pos=sorted(((v['null_mean'],k) for k,v in _pb.items() if v['null_mean']>0),
+            reverse=True)
+chk('positive position-block nulls',len(_pos),5)
+chk('the three largest are the forests',
+    [k for _,k in _pos[:3]],
+    ['structure_only_forest','esm_only_forest','full_model_forest'])
+chk('and the two ridges that are also positive',
+    sorted(k for _,k in _pos[3:]),['esm_only','structure_only'])
+chk('structure-only ridge null',round(_pb['structure_only']['null_mean'],3),
+    0.020,0.0006)
+chk('esm-only ridge null',round(_pb['esm_only']['null_mean'],3),0.027,0.0006)
+chk('3.8.5 no longer confines the positive nulls to the forests',
+    'small, positive and confined to the forest variants' in PAPERTEXT,False)
+chk('3.8.5 names the two positive ridges',
+    bool(re.search(r'with the structure-only and ESM-2 ridges slightly\s*'
+                   r'positive as well \(\+0\.020 and \+0\.027\)',PAPERTEXT)),
+    True)
+
+# 3.8.6: the quoted margins switch estimator between the arms.
+_bm=buf['models']
+_f=_bm['baseline:frequency_only|ridge']
+_mr=(_bm['baseline:structure_only|ridge']['unbuffered_ap']-_f['unbuffered_ap'],
+     _bm['baseline:structure_only|ridge']['buffered_ap']-_f['buffered_ap'])
+_mf=(_bm['baseline:structure_only|forest']['unbuffered_ap']-_f['unbuffered_ap'],
+     _bm['baseline:structure_only|forest']['buffered_ap']-_f['buffered_ap'])
+chk('ridge margin unbuffered',round(_mr[0],4),0.1565,0.00006)
+chk('ridge margin buffered',round(_mr[1],4),0.1194,0.00006)
+chk('forest margin unbuffered',round(_mf[0],4),0.1678,0.00006)
+chk('forest margin buffered',round(_mf[1],4),0.0582,0.00006)
+chk('3.8.6 quotes both within-estimator margins',
+    bool(re.search(r'ridge margin moves \+0\.1565 to \+0\.1194 and the forest '
+                   r'margin \+0\.1678 to\s*\+0\.0582',PAPERTEXT)),True)
+chk('the best structural model changes estimator between the arms',
+    [max(('ridge','forest'),
+         key=lambda e: _bm['baseline:structure_only|%s'%e][a])
+     for a in ('unbuffered_ap','buffered_ap')],['forest','ridge'])
+chk('3.8.6 says the estimator changes',
+    bool(re.search(r'the best structural model is not the same estimator in '
+                   r'the two\s*arms, the forest unbuffered and the ridge '
+                   r'buffered',PAPERTEXT)),True)
+chk('3.8.6 no longer calls the cost roughly a third',
+    'flatters structure by roughly a third\nof its margin' in PAPERRAW,False)
+chk('models rerun with the buffer',len(_bm),6)
+chk('3.8.7 scopes its claim to those six',
+    bool(re.search(r'\*\*Every one of the six moves by less than 0\.015',
+                   PAPERTEXT)),True)
 
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
