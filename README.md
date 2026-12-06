@@ -94,7 +94,7 @@ codon-aware multiple alignment over the same data — proteins aligned with FAMS
 through `pyfamsa`, codons induced from the protein alignment in the standard
 pal2nal construction — and compares the two schemes variant by variant. The
 multiple alignment recovers **all 747** pairwise variants, loses none, adds five
-single-isolate variants, moves 21 in count or coverage with a largest frequency
+single-accession variants, moves 21 in count or coverage with a largest frequency
 shift of **0.0137**, and changes **no catalogued entry**. The comparison is
 released as `reports/phase4/msa_sensitivity.json`.
 
@@ -159,10 +159,10 @@ those identifiers belong in the paper and which do not.
 
 Two gates run over the write-up itself rather than over the data.
 `scripts/p4_05_verify.py` re-reads every figure quoted in the manuscript,
-README, pre-declaration and data dictionary from its source summary — 829
+README, pre-declaration and data dictionary from its source summary — 879
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
-from — 944 checks. Both exit non-zero on a single disagreement, and both are
+from — 954 checks. Both exit non-zero on a single disagreement, and both are
 stages of `run_all.py`, so neither can be skipped by running the pipeline.
 
 Run either with `--report <path>` and it also writes every comparison it made

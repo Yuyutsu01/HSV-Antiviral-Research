@@ -864,7 +864,7 @@ table	no study-wide superlative 'the clearest priority for assay work'	False	Fal
 table	no study-wide superlative 'its clearest\ncall to action'	False	False	pass
 table	no study-wide superlative 'the cleanest case'	False	False	pass
 table	no study-wide superlative 'reasonably common'	False	False	pass
-table	3.7.1 scopes the structural result to five nested splits	True	True	pass
+table	3.7.2 scopes the structural result to five nested splits	True	True	pass
 table	and names the margin conservation closes at 2015	True	True	pass
 table	table 15 caption describes a lift over the prevalence floor	True	True	pass
 table	and no longer says the lift exceeds the prevalence	False	False	pass
@@ -886,6 +886,16 @@ table	and its retrieval timestamp	True	True	pass
 table	and the frozen query timestamp 'queried 2026-11-01T20:02:36Z'	True	True	pass
 table	and the frozen query timestamp '2026-11-01T20:07:23Z'	True	True	pass
 table	the paper cites no commit of this repository	0	0	pass
+table	no table header counts the retained set in Isolates	[]	[]	pass
+table	no per-record isolate sense 'isolate protein'	False	False	pass
+table	no per-record isolate sense 'isolate codon'	False	False	pass
+table	no per-record isolate sense 'isolate coding'	False	False	pass
+table	no per-record isolate sense 'a single isolate'	False	False	pass
+table	no per-record isolate sense 'each isolate'	False	False	pass
+table	the clinical sense 'Clinical isolate' survives	True	True	pass
+table	the clinical sense 'recovered from a resistant isolate' survives	True	True	pass
+table	the clinical sense 'interpret a patient isolate' survives	True	True	pass
+table	the clinical sense 'Serial isolate from an already-represented patient' survives	True	True	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass

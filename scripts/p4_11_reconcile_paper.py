@@ -2099,7 +2099,7 @@ for _sup in ['the cleanest result in the study',
              'reasonably common']:
     chk('no study-wide superlative %r'%_sup,
         _sup in PAPERRAW.replace('\r\n','\n'),False)
-chk('3.7.1 scopes the structural result to five nested splits',
+chk('3.7.2 scopes the structural result to five nested splits',
     'structure-only ranks first at all five cut-offs. Those are five'
     in PAPERTEXT,True)
 chk('and names the margin conservation closes at 2015',
@@ -2155,6 +2155,23 @@ for _q in ['queried 2026-11-01T20:02:36Z','2026-11-01T20:07:23Z']:
 _own=[m for m in re.findall(r'commit `([0-9a-f]{7,40})`',PAPERRAW)
       if not m.startswith('22fc186')]
 chk('the paper cites no commit of this repository',len(_own),0)
+
+# The sweep's negative checks were enumerated lowercase prose phrases, so a
+# capitalised header cell and the per-record senses walked through.  These are
+# patterns rather than a list, which is what makes the class closed.
+_hdr=[l for l in PAPERRAW.replace('\r\n','\n').split('\n')
+      if re.search(r'\|\s*Isolates\s*\|',l)]
+chk('no table header counts the retained set in Isolates',_hdr,[])
+# PAPERTEXT is line-joined, so a phrase split across a newline is caught here
+# and would not have been caught in the raw text.
+for _per in ['isolate protein','isolate codon','isolate coding',
+             'a single isolate','each isolate']:
+    chk('no per-record isolate sense %r'%_per,_per in PAPERTEXT,False)
+# The clinical-isolate senses must still be there afterwards.
+for _keep in ['Clinical isolate','recovered from a resistant isolate',
+              'interpret a patient isolate',
+              'Serial isolate from an already-represented patient']:
+    chk('the clinical sense %r survives'%_keep,_keep in PAPERTEXT,True)
 
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()

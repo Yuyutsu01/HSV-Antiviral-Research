@@ -381,8 +381,8 @@ same region, so the choice needs testing rather than asserting. We therefore
 rebuilt the entire per-position count from a **codon-aware multiple alignment**
 and compared the two.
 
-The multiple alignment follows the standard pal2nal construction: each isolate
-coding sequence is translated, the reference protein and all isolate proteins
+The multiple alignment follows the standard pal2nal construction: each accession's
+coding sequence is translated, the reference protein and all translated proteins
 are aligned in a single pass with FAMSA [9] — a progressive multiple aligner of
 the same generation as MAFFT [10], used here because it installs as a Python
 extension and so leaves no external binary in the reproduction path — and the
@@ -394,7 +394,7 @@ pairwise path. The aligner is run with a UPGMA guide tree on a single thread, wh
 
 **The two schemes agree.** The multiple alignment recovers all 747 variants the
 pairwise path finds — none is lost — and adds five, each seen in a single
-isolate: three in HSV-2 UL30 (A1120G, K1121D, H1233A) and two in HSV-2 UL52
+accession: three in HSV-2 UL30 (A1120G, K1121D, H1233A) and two in HSV-2 UL52
 (P580R, E581A). Of the 747 shared variants, 21 differ in count or coverage,
 and the largest frequency shift anywhere is **0.0137** (HSV-2 UL23 T270P,
 5/143 to 3/141); every other shift is at most 0.0054, and most are a single
@@ -415,7 +415,7 @@ comparison is released as `reports/phase4/msa_sensitivity.json`, produced by
 **The selection estimates were tested separately, because they depend on the
 alignment in a different way.** A variant call reports an amino-acid change at
 a reference position; pN/pS compares whole codons, and it is the protein
-alignment that decides which isolate codon sits at which reference position, so
+alignment that decides which accession's codon sits at which reference position, so
 a displaced gap can turn a synonymous difference into a nonsynonymous one. The
 agreement above therefore does not carry over on its own. `p2_04_selection_msa_check.py`
 re-derives pN/pS with the mapping taken from the codon-aware alignment instead,
@@ -1136,7 +1136,7 @@ because that contrast needs both genes and UL23 fails.
 
 Table 11: Carriage of catalogued helicase–primase resistance substitutions in circulating virus
 
-| Gene | Isolates | Catalogued substitutions | Isolates carrying one |
+| Gene | Sequences | Catalogued substitutions | Sequences carrying one |
 | --- | --- | --- | --- |
 | HSV-1 UL5 | 251 | 13 | **0** |
 | HSV-1 UL52 | 299 | 7 | **0** |

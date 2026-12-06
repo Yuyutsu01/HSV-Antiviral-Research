@@ -718,6 +718,56 @@ R222C after collapse is 11 of 239	(11, 239)	(11, 239)	pass
 and the guide quotes its post-collapse rate	True	True	pass
 the guide quotes 19 of 253 before collapse as 7.5%	True	True	pass
 and no longer quotes 7.6%	False	False	pass
+guide has no table header counting Isolates	[]	[]	pass
+guide carries no per-record isolate sense 'isolate protein'	False	False	pass
+guide carries no per-record isolate sense 'isolate codon'	False	False	pass
+guide carries no per-record isolate sense 'isolate coding'	False	False	pass
+guide carries no per-record isolate sense 'single isolate'	False	False	pass
+guide carries no per-record isolate sense 'single-isolate'	False	False	pass
+guide carries no per-record isolate sense 'no isolate covers'	False	False	pass
+guide carries no per-record isolate sense 'isolate in any gene'	False	False	pass
+guide carries no per-record isolate sense 'Isolates with a called residue'	False	False	pass
+MANUSCRIPT has no table header counting Isolates	[]	[]	pass
+MANUSCRIPT carries no per-record isolate sense 'isolate protein'	False	False	pass
+MANUSCRIPT carries no per-record isolate sense 'isolate codon'	False	False	pass
+MANUSCRIPT carries no per-record isolate sense 'isolate coding'	False	False	pass
+MANUSCRIPT carries no per-record isolate sense 'single isolate'	False	False	pass
+MANUSCRIPT carries no per-record isolate sense 'single-isolate'	False	False	pass
+MANUSCRIPT carries no per-record isolate sense 'no isolate covers'	False	False	pass
+MANUSCRIPT carries no per-record isolate sense 'isolate in any gene'	False	False	pass
+MANUSCRIPT carries no per-record isolate sense 'Isolates with a called residue'	False	False	pass
+README has no table header counting Isolates	[]	[]	pass
+README carries no per-record isolate sense 'isolate protein'	False	False	pass
+README carries no per-record isolate sense 'isolate codon'	False	False	pass
+README carries no per-record isolate sense 'isolate coding'	False	False	pass
+README carries no per-record isolate sense 'single isolate'	False	False	pass
+README carries no per-record isolate sense 'single-isolate'	False	False	pass
+README carries no per-record isolate sense 'no isolate covers'	False	False	pass
+README carries no per-record isolate sense 'isolate in any gene'	False	False	pass
+README carries no per-record isolate sense 'Isolates with a called residue'	False	False	pass
+data dictionary has no table header counting Isolates	[]	[]	pass
+data dictionary carries no per-record isolate sense 'isolate protein'	False	False	pass
+data dictionary carries no per-record isolate sense 'isolate codon'	False	False	pass
+data dictionary carries no per-record isolate sense 'isolate coding'	False	False	pass
+data dictionary carries no per-record isolate sense 'single isolate'	False	False	pass
+data dictionary carries no per-record isolate sense 'single-isolate'	False	False	pass
+data dictionary carries no per-record isolate sense 'no isolate covers'	False	False	pass
+data dictionary carries no per-record isolate sense 'isolate in any gene'	False	False	pass
+data dictionary carries no per-record isolate sense 'Isolates with a called residue'	False	False	pass
+guide no longer quotes 7.6% for R222C	False	False	pass
+guide quotes 19 of 253 before collapse as 7.5%	True	True	pass
+MANUSCRIPT no longer quotes 7.6% for R222C	False	False	pass
+MANUSCRIPT quotes 19 of 253 before collapse as 7.5%	True	True	pass
+R222C leave-one-study-out minimum from source	0.013393	0.013393	pass
+guide quotes R222C post-submission as 1.3%	True	True	pass
+guide quotes it nowhere as 1.4%	False	False	pass
+MANUSCRIPT quotes R222C post-submission as 1.3%	True	True	pass
+MANUSCRIPT quotes it nowhere as 1.4%	False	False	pass
+PAPER quotes R222C post-submission as 1.3%	True	True	pass
+PAPER quotes it nowhere as 1.4%	False	False	pass
+MANUSCRIPT drops the effectively-zero heading	False	False	pass
+PAPER drops the effectively-zero heading	False	False	pass
+MANUSCRIPT 4.2 names the absence and the rate	True	True	pass
 both gate reports exist	True	True	pass
 the guide quotes gate 1's size	True	True	pass
 the research guide states a size for this gate	True	True	pass
@@ -827,4 +877,4 @@ it points at the verification guide for them instead	True	True	pass
 README points at REPRODUCIBILITY.md	True	True	pass
 and so does the verification guide	True	True	pass
 and it leaves the open items open	True	True	pass
-guide states this gate's size	829	829	pass
+guide states this gate's size	879	879	pass

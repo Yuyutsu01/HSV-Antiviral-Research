@@ -1447,6 +1447,66 @@ def main():
           "from 19 carriers to 11, and 7.5%" in gflat, True)
     check("and no longer quotes 7.6%", "7.6%" in gflat, False)
 
+    # README.md and DATA_DICTIONARY.md are this gate's, but the terminology
+    # loop above ran only over the guide and the manuscript, so those two had
+    # no coverage at all and kept "single-isolate variants" and a `coverage`
+    # column defined as "Isolates with a called residue".  The patterns below
+    # are patterns rather than an enumerated list, and they run over all four.
+    readmeflat = re.sub(r"\s+", " ",
+                        (ROOT / "README.md").read_text(encoding="utf-8"))
+    dictraw = (ROOT / "data" / "release" / "DATA_DICTIONARY.md").read_text(
+        encoding="utf-8")
+    dictflat = re.sub(r"\s+", " ", dictraw)
+    ALL_DOCS = (("guide", gflat, guide), ("MANUSCRIPT", msflat, ms),
+                ("README", readmeflat,
+                 (ROOT / "README.md").read_text(encoding="utf-8")),
+                ("data dictionary", dictflat, dictraw))
+    for name, flat, raw in ALL_DOCS:
+        hdr = [l for l in raw.replace("\r\n", "\n").split("\n")
+               if re.search(r"\|\s*Isolates\s*\|", l)]
+        check("%s has no table header counting Isolates" % name, hdr, [])
+        for per in ("isolate protein", "isolate codon", "isolate coding",
+                    "single isolate", "single-isolate",
+                    "no isolate covers", "isolate in any gene",
+                    "Isolates with a called residue"):
+            check("%s carries no per-record isolate sense %r" % (name, per),
+                  per in flat, False)
+    # R222C's prose, which no check covered: the guide was corrected in the
+    # sweep and the manuscript was not, because the 7.6% guard read gflat.
+    for name, flat in (("guide", gflat), ("MANUSCRIPT", msflat)):
+        check("%s no longer quotes 7.6%% for R222C" % name,
+              "7.6%" in flat, False)
+        check("%s quotes 19 of 253 before collapse as 7.5%%" % name,
+              "7.5%" in flat, True)
+    if _r222:
+        _lo = float(_r222[0]["loso_min_freq"])
+        check("R222C leave-one-study-out minimum from source",
+              round(_lo, 6), 0.013393)
+        # 1.4% was in MANUSCRIPT while the table two lines above it printed
+        # 0.0134, and PAPER.md already said 1.3%.
+        # Three documents quote this figure in three different
+        # sentences -- "takes the frequency to", "takes it to" and
+        # "leaves" -- so the guard is on the figure, not a phrasing.
+        _bad = "%.1f%%" % (100.0 * _lo + 0.1)
+        _pflat = re.sub(r"\s+", " ", (REP / "phase4" / "PAPER.md"
+                                      ).read_text(encoding="utf-8"))
+        for _n, _f in (("guide", gflat), ("MANUSCRIPT", msflat),
+                       ("PAPER", _pflat)):
+            check("%s quotes R222C post-submission as %.1f%%"
+                  % (_n, 100.0 * _lo),
+                  "%.1f%%" % (100.0 * _lo) in _f, True)
+            check("%s quotes it nowhere as %s" % (_n, _bad),
+                  _bad in _f, False)
+    # MANUSCRIPT section 4.2 kept the heading PAPER section 3.5 abandoned,
+    # because HSV-2 UL5 carries H334R at 2 of 247 rather than nothing.
+    paper35 = (REP / "phase4" / "PAPER.md").read_text(encoding="utf-8")
+    for name, text in (("MANUSCRIPT", ms), ("PAPER", paper35)):
+        check("%s drops the effectively-zero heading" % name,
+              "baseline is effectively zero" in text, False)
+    check("MANUSCRIPT 4.2 names the absence and the rate",
+          "### 4.2 Catalogued helicase\u2013primase carriage is absent in"
+          " HSV-1 and 0.8% in HSV-2 UL5" in ms, True)
+
     # VERIFICATION_GUIDE.md quotes both gate sizes, their sum, and what the
     # scope column of reconcile_report.tsv contains.  Nothing owned that file,
     # so it claimed tags (`prose`, `abstract`, `3.6.1`) that the report has

@@ -99,7 +99,7 @@ disjunction is the project's central finding, so either `in_catalogue` or
 | --- | --- |
 | `observed` | 0/1, seen in at least one analysed isolate |
 | `count` | Isolates carrying the allele, after patient-level collapse |
-| `coverage` | Isolates with a called residue at that position, whether or not the allele was seen. 0 only where no isolate covers the position at all, which is one row (HSV-1 UL29 P597L, outside the four aligned genes) |
+| `coverage` | Sequences with a called residue at that position, whether or not the allele was seen. 0 only where no retained sequence covers the position at all, which is one row (HSV-1 UL29 P597L, outside the four aligned genes) |
 | `frequency` | `count / coverage`, and 0 where `count` is 0 and `coverage` is not |
 | `ci_low`, `ci_high` | Wilson score interval, 95%. For an unobserved allele this is `[0, upper]` with the upper bound set by `coverage`: between 0.0126 and 0.0234 across the 515 unobserved callable rows. It is `[0, 0]` only for the single `not_assessed` row, where there is no denominator |
 

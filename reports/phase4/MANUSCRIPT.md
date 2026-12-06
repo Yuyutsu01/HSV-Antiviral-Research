@@ -222,7 +222,7 @@ measurement.
 
 **The two schemes agree.** A codon-aware multiple alignment was built over the
 same data in the standard pal2nal construction — each coding sequence
-translated, the reference and all isolate proteins aligned in one pass with
+translated, the reference and all translated proteins aligned in one pass with
 FAMSA, and the codon alignment induced by expanding each aligned residue back
 to its own codon — and compared against the pairwise calls variant by variant.
 The multiple alignment recovers all 747 variants the pairwise path finds, loses
@@ -709,16 +709,16 @@ is released as `data/release/primary_reference_table.tsv`.
 | UL23 R41H | 0.050 | 12 | 5 | 0.33 | 0.0381 | 2.3× | Multi-study frequency; phenotype does not hold up |
 
 R222C is the entry that would have mattered most: 98-fold resistance at
-an apparent 7.6% frequency would have been a surveillance finding. It is not.
+an apparent 7.5% frequency would have been a surveillance finding. It is not.
 The 98-fold itself is the aciclovir value from a laboratory-selected strain
 (Schalkwijk et al. 2024); the catalogue's clinical-isolate records for the same
 substitution give 7.1-fold and 9.8-fold (Gaudreau et al. 1998) and 25-fold
 (Bestman-Smith et al. 2001), with a further record reporting a qualitative
 resistant call (Schubert et al. 2014). The substitution is genuinely
 resistance-associated. What fails is the frequency.
-Patient-level collapse reduced it from 19 carriers to 11 and 7.6% to 4.6%, and 8
+Patient-level collapse reduced it from 19 carriers to 11 and 7.5% to 4.6%, and 8
 of the 11 remaining carriers come from one submission; dropping that submission
-takes the frequency to 1.4%.
+takes the frequency to 1.3%.
 
 The obvious challenge to that verdict is that de-duplication discarded real
 carriers, so every record in the frozen query carrying R222C was re-examined:
@@ -788,7 +788,7 @@ the drug its gene activates.
 The nearest approach to a counterexample is UL23 R222C, at 98-fold and 4.6%,
 just below the cut — and §3.1 is the reason it does not qualify on frequency
 either: 8 of its 11 carriers come from one submission, and dropping that
-submission takes it to 1.4%. Subject to that, there is no substitution in
+submission takes it to 1.3%. Subject to that, there is no substitution in
 these retained accessions that is both common (>5%) and strongly resistant
 by measurement. The absence is the reassuring reading of Aim 1, and it is only
 visible once the denominator exists.
@@ -844,9 +844,9 @@ concentrated variation structure than the HSV-1 ones, which is a question about
 the HSV-2 submission base rather than about polymerase constraint. It should not
 be read as a cross-type claim about purifying selection.
 
-### 4.2 The helicase–primase baseline is effectively zero
+### 4.2 Catalogued helicase–primase carriage is absent in HSV-1 and 0.8% in HSV-2 UL5
 
-| Gene | Isolates | Catalogued substitutions | Carrying one |
+| Gene | Sequences | Catalogued substitutions | Carrying one |
 | --- | --- | --- | --- |
 | HSV-1 UL5 | 251 | 13 | **0** |
 | HSV-1 UL52 | 299 | 7 | **0** |

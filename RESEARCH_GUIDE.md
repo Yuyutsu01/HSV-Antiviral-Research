@@ -49,7 +49,7 @@ antiviral drugs target, using 599 publicly deposited HSV genomes. The headline:
 | --- | --- |
 | Catalogued substitutions examined | 644 |
 | Sought in circulating virus and not found | 515 |
-| Not assessable — no isolate covers the position | 1 |
+| Not assessable — no retained sequence covers the position | 1 |
 | Seen in circulating virus | 128 |
 | **Are the *majority* allele** — the reference genome carries the rarer residue | **11** |
 | **Recommended for reclassification as polymorphisms** | **7** |
@@ -175,7 +175,7 @@ analysis rests on. Second, free terminal gaps stop the many partial coding
 sequences from being penalised for starting late or ending early. Within a
 species the sequences are nearly identical to begin with: median identity to the
 per-gene consensus runs 99.5% to 99.9%, and the least similar full-length
-isolate in any gene is 97.3%.
+sequence in any gene is 97.3%.
 
 An earlier version of this section said no MSA tool was available in the
 environment. That was false and has been removed. FAMSA installs as a Python
@@ -189,7 +189,7 @@ measured rather than declared and left. `p1_05_msa_check.py` builds the
 standard pal2nal construction over the same data — proteins aligned with FAMSA,
 codons induced from the protein alignment — and compares the two schemes
 variant by variant. The multiple alignment recovers all 747 pairwise variants,
-loses none, adds five single-isolate variants, moves 21 in count or coverage
+loses none, adds five single-accession variants, moves 21 in count or coverage
 with a largest frequency shift of 0.0137, and changes no catalogued entry, so
 no frequency band, interpretive flag or result in the paper depends on the
 choice. The aligner is pinned to a single thread, because `pyfamsa` defaults to
@@ -414,7 +414,7 @@ Of 644 catalogued substitutions, **128 occur in circulating virus**.
 | Band | n | Meaning |
 | --- | --- | --- |
 | Not observed | 515 | Sought at a covered position and not found |
-| Not assessed | 1 | No isolate covers that position, so absence cannot be asserted |
+| Not assessed | 1 | No retained sequence covers that position, so absence cannot be asserted |
 | Singleton | 45 | Exactly one carrier |
 | Rare (≤1%) | 21 | Two or more carriers, at or below 1%; four sit at exactly 1% |
 | Uncommon (1–10%) | 36 | |
@@ -449,7 +449,7 @@ there is no phenotype to interpret them with.
 **R222C** is the one that would have mattered: 98-fold resistance at an
 apparent 7.5% frequency. Patient-level collapse took it to 11 carriers and
 4.6%, and 8 of those 11 come from a single submission — dropping it leaves
-1.4%.
+1.3%.
 
 The obvious objection is that de-duplication threw away real carriers, so
 every record in the frozen query carrying R222C was re-examined. There are 38;
@@ -522,7 +522,7 @@ one.
 
 ### 8.3 Aim 3 — the pre-therapeutic baseline
 
-| Gene | Isolates | Carrying a catalogued substitution |
+| Gene | Sequences | Carrying a catalogued substitution |
 | --- | --- | --- |
 | HSV-1 UL5 | 251 | **0** |
 | HSV-1 UL52 | 299 | **0** |
@@ -905,13 +905,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **829 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **879 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **944 checks**, and a
+processed table or committed summary it came from: **954 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

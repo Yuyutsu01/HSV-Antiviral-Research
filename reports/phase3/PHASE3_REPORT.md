@@ -133,9 +133,13 @@ and they do, the scheme produces anti-correlation by construction.
 
 Consequences:
 
-- Scored against zero, frequency-only (−0.150), conservation-only (−0.228) and
-  BLOSUM-only (−0.254) look "worse than chance". They are not. They sit **on
-  the noise floor** for this scheme.
+- Scored against zero, the tuned ridge figures for frequency-only (−0.150),
+  conservation-only (−0.228) and BLOSUM-only (−0.254) look "worse than
+  chance". Frequency and conservation are not: each has a measured
+  permutation null under this scheme and sits **on the noise floor** rather
+  than below it. BLOSUM-only has no `blosum_only` permutation test in
+  `audit_summary.json` at all, so for it that reading is an inference from
+  the other ridge models' nulls rather than a measured result.
 - Every score under this scheme must be referenced to its own permutation null.
   A bootstrap confidence interval around zero is the wrong test and was
   initially reported as though it were the right one.
