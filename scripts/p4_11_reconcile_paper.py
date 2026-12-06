@@ -2134,6 +2134,28 @@ chk('3.3 bounds "common" by the 5% the sentence then uses',
     'is both common (>5%) and strongly resistant by measurement' in PAPERTEXT,
     True)
 
+# The Declarations point at the file that consolidates the identifiers,
+# so that the paper carries the upstream pins and the reader can find the
+# digests and the environment without them being restated in prose.
+chk('the declarations point at the reproducibility file',
+    '`REPRODUCIBILITY.md` collects those identifiers in one place'
+    in PAPERTEXT,True)
+chk('that file exists',
+    os.path.exists(os.path.join(ROOT,'REPRODUCIBILITY.md')),True)
+# The paper pins the upstream catalogue, which is a live repository, and must
+# keep doing so: the commit hash and the MD5 are what identify the data read.
+chk('the paper pins the catalogue commit','commit `22fc186`' in PAPERTEXT,True)
+chk('and its MD5','MD5 `d78ad69a' in PAPERTEXT,True)
+chk('and its retrieval timestamp','retrieved 2026-11-01T19:30:05Z' in PAPERTEXT,
+    True)
+for _q in ['queried 2026-11-01T20:02:36Z','2026-11-01T20:07:23Z']:
+    chk('and the frozen query timestamp %r'%_q,_q in PAPERTEXT,True)
+# It carries no commit hash of its own, which would be circular and useless
+# without the repository URL that is still unresolved.
+_own=[m for m in re.findall(r'commit `([0-9a-f]{7,40})`',PAPERRAW)
+      if not m.startswith('22fc186')]
+chk('the paper cites no commit of this repository',len(_own),0)
+
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
 for tag,got,exp in FAIL: print('  FAIL  %-34s paper=%-12s source=%s'%(tag,got,exp))

@@ -11,6 +11,7 @@ This is a gate, not a report: it exits non-zero on the first mismatch.
 """
 
 import csv
+import datetime
 import json
 import re
 import sys
@@ -1489,6 +1490,148 @@ def main():
                   absent in vgflat, False)
         check("the guide no longer quotes a prose split derived nowhere",
               "568 checks on prose" in vgflat, False)
+
+    # REPRODUCIBILITY.md consolidates the sources, timestamps and digests that
+    # were scattered across PROVENANCE.md, release_summary.json,
+    # requery_check.json, doi_years.json and run_all.py.  It restates figures,
+    # so each one is checked against its own source here.
+    rp = (ROOT / "REPRODUCIBILITY.md").read_text(encoding="utf-8")
+    rpflat = re.sub(r"\s+", " ", rp)
+    prov = (ROOT / "data" / "raw" / "PROVENANCE.md").read_text(encoding="utf-8")
+    rel = json.loads((REP / "phase4" / "release_summary.json").read_text(
+        encoding="utf-8"))
+    req = json.loads((REP / "phase4" / "requery_check.json").read_text(
+        encoding="utf-8"))
+    dy = json.loads((ROOT / "data" / "raw" / "doi_years.json").read_text(
+        encoding="utf-8"))
+
+    # 1.1 HerpesDRG, pinned by commit and MD5 because it is a live repository.
+    for field in ("22fc18676a1ea49cd6d7cd1c3280db210a7580e6",
+                  "d78ad69a5879d854a2d1b22a2698ae46",
+                  "2026-11-01T19:30:05Z"):
+        check("PROVENANCE.md carries %s" % field[:16], field in prov, True)
+        check("and REPRODUCIBILITY.md quotes it", field in rpflat, True)
+    check("the catalogue is restricted to active entries",
+          'status == "A"' in rp, True)
+
+    # 1.3 the frozen GenBank queries, from the release summary.
+    for virus in ("HSV1", "HSV2"):
+        q = rel["queries"][virus]
+        check("%s query term is quoted" % virus,
+              "`%s`" % q["query_term"] in rpflat, True)
+        check("%s query date is quoted" % virus,
+              q["query_date"] in rpflat, True)
+        check("%s taxid is quoted" % virus,
+              "| %d |" % q["taxid"] in rpflat, True)
+        check("%s returned count is quoted" % virus,
+              str(q["n_returned"]) in rpflat, True)
+    check("the two queries total 1,143 records",
+          sum(rel["queries"][v]["n_returned"] for v in ("HSV1", "HSV2")), 1143)
+    check("and REPRODUCIBILITY.md says so", "1,143 records in total" in rpflat,
+          True)
+
+    # 2. the re-query check, thirty-three days after the freeze.
+    check("the re-query timestamp is quoted", req["checked_at"] in rpflat, True)
+    for virus in ("HSV1", "HSV2"):
+        f = req["frozen_queries"][virus]
+        check("%s re-query is unchanged in the source" % virus,
+              (f["frozen_n"], f["n_now"], f["delta"]),
+              (f["frozen_n"], f["frozen_n"], 0))
+        check("%s re-query row is quoted" % virus,
+              "| %d | %d | %d |" % (f["frozen_n"], f["n_now"], f["delta"])
+              in rpflat, True)
+    _fz = datetime.date(*[int(x) for x in req["frozen_at"].split("-")])
+    _ck = datetime.date(*[int(x) for x in req["checked_at"][:10].split("-")])
+    check("the gap between freeze and re-query", (_ck - _fz).days, 33)
+    check("and REPRODUCIBILITY.md calls it thirty-three days",
+          "thirty-three days after the freeze" in rpflat, True)
+    for key, virus, want in (("any_length", "HSV1", None),
+                             ("any_length", "HSV2", None),
+                             ("under_10kb", "HSV1", None),
+                             ("under_10kb", "HSV2", None),
+                             ("relaxed_band_100_140kb", "HSV1", None),
+                             ("relaxed_band_100_140kb", "HSV2", None)):
+        n = req["context"][key][virus]
+        check("the %s %s context count is quoted" % (key, virus),
+              "{:,}".format(n) in rpflat or str(n) in rpflat, True)
+
+    # 3. Crossref, which the temporal split reads from cache.
+    check("the Crossref retrieval timestamp is quoted",
+          dy["retrieved"] in rpflat, True)
+    check("the number of resolved DOIs is quoted",
+          "%d DOIs resolved" % len(dy["years"]) in rpflat, True)
+    check("and the source host is quoted", dy["source"] in rpflat, True)
+
+    # 4. the released artefacts, digest, bytes and rows.
+    for path, meta in rel["files"].items():
+        check("%s digest is quoted" % path, meta["sha256"] in rpflat, True)
+        check("%s byte count is quoted" % path,
+              "| {:,} |".format(meta["bytes"]) in rpflat, True)
+        check("%s row count is quoted" % path,
+              "{:,} |".format(meta["rows"]) in rpflat, True)
+    # The two later tables carry no digest, so their row counts are the claim.
+    for name, want in (("tier_provenance_table.tsv", 119),
+                       ("primary_reference_table.tsv", 168)):
+        with (ROOT / "data" / "release" / name).open(encoding="utf-8") as fh:
+            n = sum(1 for _ in fh) - 1
+        check("%s has %d rows on disk" % (name, want), n, want)
+        check("and REPRODUCIBILITY.md quotes it",
+              "`%s` (%d rows)" % (name, n) in rpflat, True)
+
+    # 4b. the curation cascade, which must sum to the retrieved total.
+    fates = rel["accession_fates"]
+    check("the fates sum to the retrieved records", sum(fates.values()), 1143)
+    for fate, n in fates.items():
+        check("the %s fate count is quoted" % fate,
+              "| %d |" % n in rpflat, True)
+
+    # 5. one seed, and the stage list in run_all order.
+    runall = (ROOT / "scripts" / "run_all.py").read_text(encoding="utf-8")
+    seeds = set(re.findall(r"^SEED = (\d+)", runall, re.M))
+    for s in (ROOT / "scripts").glob("*.py"):
+        seeds |= set(re.findall(r"^SEED = (\d+)",
+                                s.read_text(encoding="utf-8"), re.M))
+    check("the project uses a single seed", len(seeds), 1)
+    check("and REPRODUCIBILITY.md names it",
+          "`%s`" % seeds.pop() in rpflat, True)
+    block = runall[runall.index("STAGES = ["):]
+    block = block[:block.index("\n]")]
+    stages = re.findall(r"[\"\']((?:p\d|phase)[0-9a-z_]*\.py)[\"\']", block)
+    check("run_all declares 30 stages", len(stages), 30)
+    for st in stages:
+        check("REPRODUCIBILITY.md lists stage %s" % st, st in rpflat, True)
+    check("and no stage it lists is absent from run_all",
+          sorted(set(re.findall(r"\b((?:p\d|phase)[0-9a-z_]*\.py)",
+                                rp))) == sorted(set(stages)), True)
+    # The release stage runs before the primary-reference stage, which is why
+    # primary_reference_table.tsv has no digest in the release summary.
+    check("the release stage precedes the primary-reference stage",
+          stages.index("p4_03_release.py")
+          < stages.index("p4_10_primary_refs.py"), True)
+    check("and REPRODUCIBILITY.md gives that as the reason",
+          "runs before `p4_10_primary_refs.py`, which is why" in rpflat, True)
+
+    # 6. the one non-deterministic result, and 7's open items.
+    check("the aligner tie-break is disclosed",
+          "467 or 474" in rpflat, True)
+    check("with the largest frequency shift it cannot move",
+          "0.0137, in HSV-2 UL23 T270P" in rpflat, True)
+    check("REPRODUCIBILITY.md does not quote a gate size",
+          bool(re.search(r"\b\d{3} checks|\b\d,\d{3} checks", rpflat)),
+          False)
+    check("it points at the verification guide for them instead",
+          "VERIFICATION_GUIDE.md" in rpflat, True)
+    # A document nothing points at is a document nobody reads.
+    check("README points at REPRODUCIBILITY.md",
+          "`REPRODUCIBILITY.md` collects what identifies the inputs"
+          in re.sub(r"\s+", " ",
+                    (ROOT / "README.md").read_text(encoding="utf-8")),
+          True)
+    check("and so does the verification guide",
+          "see `REPRODUCIBILITY.md` at the repository root" in vgflat,
+          True)
+    check("and it leaves the open items open",
+          "[Author 1]" in rp and "repository URL" in rpflat, True)
 
     # The guide quotes the size of this gate, so the gate checks the quote.
     # The count includes this check, which is the fixed point to write down.

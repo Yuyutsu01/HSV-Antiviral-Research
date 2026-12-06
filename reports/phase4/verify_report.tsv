@@ -730,4 +730,101 @@ the guide claims no scope tag '`prose` ('	False	False	pass
 the guide claims no scope tag '`abstract` ('	False	False	pass
 the guide claims no scope tag '`3.6.1` ('	False	False	pass
 the guide no longer quotes a prose split derived nowhere	False	False	pass
-guide states this gate's size	732	732	pass
+PROVENANCE.md carries 22fc18676a1ea49c	True	True	pass
+and REPRODUCIBILITY.md quotes it	True	True	pass
+PROVENANCE.md carries d78ad69a5879d854	True	True	pass
+and REPRODUCIBILITY.md quotes it	True	True	pass
+PROVENANCE.md carries 2026-11-01T19:30	True	True	pass
+and REPRODUCIBILITY.md quotes it	True	True	pass
+the catalogue is restricted to active entries	True	True	pass
+HSV1 query term is quoted	True	True	pass
+HSV1 query date is quoted	True	True	pass
+HSV1 taxid is quoted	True	True	pass
+HSV1 returned count is quoted	True	True	pass
+HSV2 query term is quoted	True	True	pass
+HSV2 query date is quoted	True	True	pass
+HSV2 taxid is quoted	True	True	pass
+HSV2 returned count is quoted	True	True	pass
+the two queries total 1,143 records	1143	1143	pass
+and REPRODUCIBILITY.md says so	True	True	pass
+the re-query timestamp is quoted	True	True	pass
+HSV1 re-query is unchanged in the source	(597, 597, 0)	(597, 597, 0)	pass
+HSV1 re-query row is quoted	True	True	pass
+HSV2 re-query is unchanged in the source	(546, 546, 0)	(546, 546, 0)	pass
+HSV2 re-query row is quoted	True	True	pass
+the gap between freeze and re-query	33	33	pass
+and REPRODUCIBILITY.md calls it thirty-three days	True	True	pass
+the any_length HSV1 context count is quoted	True	True	pass
+the any_length HSV2 context count is quoted	True	True	pass
+the under_10kb HSV1 context count is quoted	True	True	pass
+the under_10kb HSV2 context count is quoted	True	True	pass
+the relaxed_band_100_140kb HSV1 context count is quoted	True	True	pass
+the relaxed_band_100_140kb HSV2 context count is quoted	True	True	pass
+the Crossref retrieval timestamp is quoted	True	True	pass
+the number of resolved DOIs is quoted	True	True	pass
+and the source host is quoted	True	True	pass
+data/release/accession_list.tsv digest is quoted	True	True	pass
+data/release/accession_list.tsv byte count is quoted	True	True	pass
+data/release/accession_list.tsv row count is quoted	True	True	pass
+data/release/master_variant_table.tsv digest is quoted	True	True	pass
+data/release/master_variant_table.tsv byte count is quoted	True	True	pass
+data/release/master_variant_table.tsv row count is quoted	True	True	pass
+data/release/reclassification_table.tsv digest is quoted	True	True	pass
+data/release/reclassification_table.tsv byte count is quoted	True	True	pass
+data/release/reclassification_table.tsv row count is quoted	True	True	pass
+tier_provenance_table.tsv has 119 rows on disk	119	119	pass
+and REPRODUCIBILITY.md quotes it	True	True	pass
+primary_reference_table.tsv has 168 rows on disk	168	168	pass
+and REPRODUCIBILITY.md quotes it	True	True	pass
+the fates sum to the retrieved records	1143	1143	pass
+the analysed fate count is quoted	True	True	pass
+the excluded_laboratory_strain fate count is quoted	True	True	pass
+the excluded_no_cds_extracted fate count is quoted	True	True	pass
+the excluded_downstream_filter fate count is quoted	True	True	pass
+the excluded_patient_duplicate fate count is quoted	True	True	pass
+the excluded_non_human_host fate count is quoted	True	True	pass
+the excluded_cds_qc fate count is quoted	True	True	pass
+the project uses a single seed	1	1	pass
+and REPRODUCIBILITY.md names it	True	True	pass
+run_all declares 30 stages	30	30	pass
+REPRODUCIBILITY.md lists stage phase0_audit.py	True	True	pass
+REPRODUCIBILITY.md lists stage p1_01_fetch.py	True	True	pass
+REPRODUCIBILITY.md lists stage p1_02_gate2.py	True	True	pass
+REPRODUCIBILITY.md lists stage p1_03_extract.py	True	True	pass
+REPRODUCIBILITY.md lists stage p1_04_frequencies.py	True	True	pass
+REPRODUCIBILITY.md lists stage p1_05_msa_check.py	True	True	pass
+REPRODUCIBILITY.md lists stage p2_01_reclassification.py	True	True	pass
+REPRODUCIBILITY.md lists stage p2_02_selection.py	True	True	pass
+REPRODUCIBILITY.md lists stage p2_03_hp_baseline.py	True	True	pass
+REPRODUCIBILITY.md lists stage p2_04_selection_msa_check.py	True	True	pass
+REPRODUCIBILITY.md lists stage p3_01_esm.py	True	True	pass
+REPRODUCIBILITY.md lists stage p3_02_structure.py	True	True	pass
+REPRODUCIBILITY.md lists stage p3_03_dataset.py	True	True	pass
+REPRODUCIBILITY.md lists stage p3_04_baselines.py	True	True	pass
+REPRODUCIBILITY.md lists stage p3_05_audit.py	True	True	pass
+REPRODUCIBILITY.md lists stage p3_06_gate4.py	True	True	pass
+REPRODUCIBILITY.md lists stage p3_07_buffered_cv.py	True	True	pass
+REPRODUCIBILITY.md lists stage p3_08_tier_provenance.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_01_metrics.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_02_circularity_gap.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_03_release.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_04_cross_virus.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_06_doi_years.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_07_temporal.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_12_temporal_leak.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_08_figures.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_09_requery_check.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_10_primary_refs.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_11_reconcile_paper.py	True	True	pass
+REPRODUCIBILITY.md lists stage p4_05_verify.py	True	True	pass
+and no stage it lists is absent from run_all	True	True	pass
+the release stage precedes the primary-reference stage	True	True	pass
+and REPRODUCIBILITY.md gives that as the reason	True	True	pass
+the aligner tie-break is disclosed	True	True	pass
+with the largest frequency shift it cannot move	True	True	pass
+REPRODUCIBILITY.md does not quote a gate size	False	False	pass
+it points at the verification guide for them instead	True	True	pass
+README points at REPRODUCIBILITY.md	True	True	pass
+and so does the verification guide	True	True	pass
+and it leaves the open items open	True	True	pass
+guide states this gate's size	829	829	pass

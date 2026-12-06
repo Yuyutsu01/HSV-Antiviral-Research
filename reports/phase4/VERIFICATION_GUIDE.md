@@ -7,6 +7,12 @@ that re-derives it — and, just as important, it names the claims that **no
 script checks**, because those are the ones where an error would survive every
 automated gate in the project.
 
+For the inputs rather than the claims — the pinned upstream commit, the
+frozen queries and their timestamps, the released digests, the seed and
+the environment — see `REPRODUCIBILITY.md` at the repository root. This
+file is about checking the numbers; that one is about identifying the data
+they were computed from.
+
 Nothing here needs a network connection or a GPU. Two pipeline stages do
 (`p1_01_fetch`, `p3_02_structure`) and one wants a GPU (`p3_01_esm`); their
 outputs are committed, so everything downstream of them re-derives offline.
@@ -45,12 +51,12 @@ python scripts/p4_05_verify.py --report reports/phase4/verify_report.tsv
 
 | Gate | Checks | Reads | What it compares |
 | --- | --- | --- | --- |
-| `p4_11_reconcile_paper.py` | 936 | **PAPER.md** | Every cell of the numbered tables, plus checks on prose: figures quoted outside any table, the wording of the headings and captions, and the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
-| `p4_05_verify.py` | 732 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md, RESEARCH_GUIDE.md, FIGURE_SPECS.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, the reference list of MANUSCRIPT.md, every cell of the temporal and cross-virus tables that MANUSCRIPT.md and RESEARCH_GUIDE.md restate, and every value and form claim in FIGURE_SPECS.md against figure_data.json and the plotting source |
+| `p4_11_reconcile_paper.py` | 944 | **PAPER.md** | Every cell of the numbered tables, plus checks on prose: figures quoted outside any table, the wording of the headings and captions, and the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
+| `p4_05_verify.py` | 829 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md, RESEARCH_GUIDE.md, FIGURE_SPECS.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, the reference list of MANUSCRIPT.md, every cell of the temporal and cross-virus tables that MANUSCRIPT.md and RESEARCH_GUIDE.md restate, and every value and form claim in FIGURE_SPECS.md against figure_data.json and the plotting source |
 
 Each report row is `check`, the value read out of the document, the value read
 out of the artefact, and `pass` / `FAIL`. Open them in a spreadsheet, sort by
-`result`, and you have 1,668 individually inspectable comparisons.
+`result`, and you have 1,773 individually inspectable comparisons.
 
 **Gate 1 parses the tables out of PAPER.md on every run.** It does not read a
 stored snapshot. If you edit a number in the paper, the gate reads your edited
@@ -244,7 +250,7 @@ per-gene average precisions, the drug-class breakdown in 3.6.1, the block
 boundary statistics in 2.7, the simulated expected average precision in 2.8,
 the prediction dispersion figures in 3.6.2, and the buffer drop range in 3.8.6.
 They are in `reconcile_report.tsv`, whose `scope` column carries two
-values: `table` (879) and `cell` (57). The prose checks are not separated
+values: `table` (887) and `cell` (57). The prose checks are not separated
 out from the first of those, so find them by name rather than by scope.
 
 This was added because two such numbers had been wrong: when the average
@@ -312,7 +318,7 @@ no gate mentions them.
    everything else.
 2. Run both gates with `--report`, then break one number on purpose and watch
    gate 1 fail (§1). Now you know the receipts mean something.
-3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 1,668
+3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 1,773
    rows, each one a number in a document beside the number in a file.
 4. `python scripts/run_all.py --from p4`, then `git status --short`. A clean
    tree means the phase 4 metrics re-derive. Add `--from p2` when you have the

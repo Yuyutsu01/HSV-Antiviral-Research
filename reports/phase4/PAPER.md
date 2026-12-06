@@ -2153,7 +2153,11 @@ digest, byte count and row count of each of the three tables the release stage
 deposits — the accession list, the master variant table and the reclassification
 table — together with the frozen query strings and their retrieval date, so that
 a reader can confirm the tables they hold are the tables these results were
-computed from. The two provenance tables of Table 22 are written by later stages
+computed from. `REPRODUCIBILITY.md` collects those identifiers in one place
+— the pinned catalogue commit and its MD5, the two frozen queries and their
+timestamps, the re-query check, the released digests, the single seed and the
+stage order — together with the one reported figure that does not reproduce
+digit for digit. The two provenance tables of Table 22 are written by later stages
 and carry no digest; their row counts are given in Table 22 and in the data
 dictionary.
 

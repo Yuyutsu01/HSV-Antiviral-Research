@@ -878,6 +878,14 @@ table	no epistemic overclaim 'substitution, establishing a pre-therapeutic basel
 table	no epistemic overclaim 'from these isolates, establishing a'	False	False	pass
 table	the abstract records the helicase-primase baseline	True	True	pass
 table	"3.3 bounds ""common"" by the 5% the sentence then uses"	True	True	pass
+table	the declarations point at the reproducibility file	True	True	pass
+table	that file exists	True	True	pass
+table	the paper pins the catalogue commit	True	True	pass
+table	and its MD5	True	True	pass
+table	and its retrieval timestamp	True	True	pass
+table	and the frozen query timestamp 'queried 2026-11-01T20:02:36Z'	True	True	pass
+table	and the frozen query timestamp '2026-11-01T20:07:23Z'	True	True	pass
+table	the paper cites no commit of this repository	0	0	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass

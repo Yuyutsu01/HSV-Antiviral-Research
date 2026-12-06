@@ -149,12 +149,20 @@ further checks are worth knowing about separately: `requery_check.json`
 ones), `primary_refs.json` (the primary-reference audit summarised), and
 `figures/figure_data.json` (every plotted value for all three figures).
 
+`REPRODUCIBILITY.md` collects what identifies the inputs rather than the
+results: the pinned HerpesDRG commit with its MD5 and retrieval time, the
+two frozen GenBank queries with their timestamps and counts, the re-query
+check thirty-three days later, the SHA-256 digests and row counts of the
+released tables, the single seed, the stage order, and the one figure in
+the paper that does not reproduce digit for digit. It also says which of
+those identifiers belong in the paper and which do not.
+
 Two gates run over the write-up itself rather than over the data.
 `scripts/p4_05_verify.py` re-reads every figure quoted in the manuscript,
-README, pre-declaration and data dictionary from its source summary — 732
+README, pre-declaration and data dictionary from its source summary — 829
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
-from — 936 checks. Both exit non-zero on a single disagreement, and both are
+from — 944 checks. Both exit non-zero on a single disagreement, and both are
 stages of `run_all.py`, so neither can be skipped by running the pipeline.
 
 Run either with `--report <path>` and it also writes every comparison it made
