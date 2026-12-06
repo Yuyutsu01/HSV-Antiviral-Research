@@ -572,4 +572,48 @@ MANUSCRIPT attributes the 89 to the catalogue	True	True	pass
 MANUSCRIPT gives the modelled variants their own counts	True	True	pass
 guide attributes the 89 to the catalogue	True	True	pass
 guide gives the modelled variants their own counts	True	True	pass
-guide states this gate's size	574	574	pass
+guide free of 'structural feature appears in this list'	False	False	pass
+guide free of 'structural feature appears in that list'	False	False	pass
+guide free of 'comes out at zero'	False	False	pass
+guide free of 'gap of zero'	False	False	pass
+guide free of 'gap is zero across'	False	False	pass
+MANUSCRIPT free of 'structural feature appears in this list'	False	False	pass
+MANUSCRIPT free of 'structural feature appears in that list'	False	False	pass
+MANUSCRIPT free of 'comes out at zero'	False	False	pass
+MANUSCRIPT free of 'gap of zero'	False	False	pass
+MANUSCRIPT free of 'gap is zero across'	False	False	pass
+the two structural pairs	[('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand')]	[('esm_masked_marginal', 'struct_dist_to_ligand'), ('esm_ref_logprob', 'struct_dist_to_ligand')]	pass
+rows behind the structural pairs	[113]	[113]	pass
+rows behind every other pair	[119]	[119]	pass
+guide 10.4 gives both row counts	True	True	pass
+guide 10.4 quotes the two structural correlations	True	True	pass
+guide 10.4 bounds structure against the other two groups	True	True	pass
+guide 10.4 separates the two conservation features	True	True	pass
+guide 10.4 counts three facts	True	True	pass
+BLOSUM is tuned-only: it has no permutation null	False	False	pass
+but it does have a tuned ridge fit	True	True	pass
+the tuned BLOSUM ridge the guide quotes	-0.254	-0.2539	pass
+the permuted frequency ridge	-0.151	-0.1505	pass
+the permuted conservation ridge	-0.228	-0.2279	pass
+guide quotes the permuted frequency ridge, not the tuned one	True	True	pass
+guide no longer quotes −0.150 for it	False	False	pass
+guide excepts BLOSUM from the permutation arm	True	True	pass
+guide names the tuned conservation forest	True	True	pass
+MANUSCRIPT quotes the permuted frequency ridge, not the tuned one	True	True	pass
+MANUSCRIPT no longer quotes −0.150 for it	False	False	pass
+MANUSCRIPT excepts BLOSUM from the permutation arm	True	True	pass
+MANUSCRIPT names the tuned conservation forest	True	True	pass
+tuned conservation forest, leave_one_gene_out	0.249	0.249	pass
+tuned conservation forest, position_blocks	0.105	0.105	pass
+guide 10.1 scopes its figures to the ridge	True	True	pass
+MANUSCRIPT 6.1 no longer claims the arm for every figure	False	False	pass
+MANUSCRIPT 6.1 scopes the claim to the nulls	True	True	pass
+the conservation forest the unlabelled row was read as	0.765	0.765	pass
+guide section 9, ESM-2 only (ridge)	0.848	0.848	pass
+guide section 9, Amino-acid properties only (ridge)	0.751	0.751	pass
+guide section 9, **Frequency only (ridge)**	0.748	0.748	pass
+guide section 9, Conservation only (ridge)	0.729	0.729	pass
+the ESM-2 ridge AP under position blocks	0.848	0.848	pass
+the ESM-2 forest AP under position blocks	0.836	0.836	pass
+guide 10.3 names the estimator and scheme behind 0.848	True	True	pass
+guide states this gate's size	618	618	pass

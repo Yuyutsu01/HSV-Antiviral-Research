@@ -45,12 +45,12 @@ python scripts/p4_05_verify.py --report reports/phase4/verify_report.tsv
 
 | Gate | Checks | Reads | What it compares |
 | --- | --- | --- | --- |
-| `p4_11_reconcile_paper.py` | 801 | **PAPER.md** | Every cell of the numbered tables, plus 478 checks on prose: 28 figures quoted outside any table, and 450 on the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
-| `p4_05_verify.py` | 574 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md, RESEARCH_GUIDE.md, FIGURE_SPECS.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, the reference list of MANUSCRIPT.md, every cell of the temporal and cross-virus tables that MANUSCRIPT.md and RESEARCH_GUIDE.md restate, and every value and form claim in FIGURE_SPECS.md against figure_data.json and the plotting source |
+| `p4_11_reconcile_paper.py` | 806 | **PAPER.md** | Every cell of the numbered tables, plus 483 checks on prose: 28 figures quoted outside any table, and 455 on the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
+| `p4_05_verify.py` | 618 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md, RESEARCH_GUIDE.md, FIGURE_SPECS.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, the reference list of MANUSCRIPT.md, every cell of the temporal and cross-virus tables that MANUSCRIPT.md and RESEARCH_GUIDE.md restate, and every value and form claim in FIGURE_SPECS.md against figure_data.json and the plotting source |
 
 Each report row is `check`, the value read out of the document, the value read
 out of the artefact, and `pass` / `FAIL`. Open them in a spreadsheet, sort by
-`result`, and you have 1,375 individually inspectable comparisons.
+`result`, and you have 1,424 individually inspectable comparisons.
 
 **Gate 1 parses the tables out of PAPER.md on every run.** It does not read a
 stored snapshot. If you edit a number in the paper, the gate reads your edited
@@ -311,7 +311,7 @@ no gate mentions them.
    everything else.
 2. Run both gates with `--report`, then break one number on purpose and watch
    gate 1 fail (§1). Now you know the receipts mean something.
-3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 1,375
+3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 1,424
    rows, each one a number in a document beside the number in a file.
 4. `python scripts/run_all.py --from p4`, then `git status --short`. A clean
    tree means the phase 4 metrics re-derive. Add `--from p2` when you have the

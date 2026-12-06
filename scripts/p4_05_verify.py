@@ -1158,6 +1158,123 @@ def main():
         check(f"{name} gives the modelled variants their own counts",
               "67 of those DOIs across 9 publishers" in doc, True)
 
+    # The 3.8 corrections were rippled into the guide's section 10 by matching
+    # exact phrases, which left an identically meaning sentence one heading
+    # away: "that list" rather than "this list", and "comes out at zero" in
+    # the bullet that 6.2/10.2 had already abandoned. Every check below reads
+    # a value, and the three absence checks are case-insensitive.
+    gflat = re.sub(r"\s+", " ", guide)
+    msflat = re.sub(r"\s+", " ", ms)
+    for name, flat in (("guide", gflat), ("MANUSCRIPT", msflat)):
+        for stale in ("structural feature appears in this list",
+                      "structural feature appears in that list",
+                      "comes out at zero", "gap of zero",
+                      "gap is zero across"):
+            check(f"{name} free of {stale!r}", stale in flat.lower(), False)
+
+    cmx = gap["correlation_matrix"]
+    cprs = {(p["a"], p["b"]): p for p in cmx["pairs_above_0.5"]}
+    gstruct = sorted(k for k in cprs
+                     if "struct" in k[0] or "struct" in k[1])
+    check("the two structural pairs", gstruct,
+          [("esm_masked_marginal", "struct_dist_to_ligand"),
+           ("esm_ref_logprob", "struct_dist_to_ligand")])
+    check("rows behind the structural pairs",
+          sorted({cprs[k]["n_complete"] for k in gstruct}), [113])
+    check("rows behind every other pair",
+          sorted({p["n_complete"] for k, p in cprs.items()
+                  if k not in gstruct}), [119])
+    check("guide 10.4 gives both row counts",
+          "119 for every pair without a structural feature, 113 for the two "
+          "with one" in gflat, True)
+    check("guide 10.4 quotes the two structural correlations",
+          "at −0.614 and +0.604 against `struct_dist_to_ligand`" in gflat,
+          True)
+    check("guide 10.4 bounds structure against the other two groups",
+          "reaches |ρ| = 0.28 against either conservation feature, or 0.16 "
+          "against any frequency feature" in gflat, True)
+    check("guide 10.4 separates the two conservation features",
+          "`cons_site_coverage`, is uncorrelated with frequency at −0.030"
+          in gflat, True)
+    check("guide 10.4 counts three facts", "three facts matter" in gflat, True)
+
+    # Section 10.1 quoted the permutation arm's two rho values and the tuned
+    # BLOSUM one under a single heading, with no scope and no mention that the
+    # arm never fitted BLOSUM at all.
+    pt = audit["leave_one_gene_out"]["permutation_tests"]
+    lmods = metrics["label_sets"]["primary_tier_A"]["schemes"][
+        "leave_one_gene_out"]["models"]
+    check("BLOSUM is tuned-only: it has no permutation null",
+          "blosum_only" in pt, False)
+    check("but it does have a tuned ridge fit",
+          "baseline:blosum_only|ridge" in lmods, True)
+    check("the tuned BLOSUM ridge the guide quotes",
+          lmods["baseline:blosum_only|ridge"]["spearman"], -0.254, 0.0006)
+    check("the permuted frequency ridge",
+          pt["frequency_only"]["observed_spearman"], -0.151, 0.0006)
+    check("the permuted conservation ridge",
+          pt["conservation_only"]["observed_spearman"], -0.228, 0.0006)
+    for name, flat in (("guide", gflat), ("MANUSCRIPT", msflat)):
+        check(f"{name} quotes the permuted frequency ridge, not the tuned one",
+              "frequency-only (−0.151)" in flat, True)
+        check(f"{name} no longer quotes −0.150 for it",
+              "frequency-only (−0.150)" in flat, False)
+        check(f"{name} excepts BLOSUM from the permutation arm",
+              "BLOSUM-only (−0.254) is there arithmetically too" in flat,
+              True)
+        check(f"{name} names the tuned conservation forest",
+              "+0.249 under leave-one-gene-out, +0.105 under position blocks"
+              in flat, True)
+    for s, want in (("leave_one_gene_out", 0.249), ("position_blocks", 0.105)):
+        check(f"tuned conservation forest, {s}",
+              round(metrics["label_sets"]["primary_tier_A"]["schemes"][s][
+                  "models"]["baseline:conservation_only|forest"]["spearman"],
+                  3), want, 0.0006)
+    check("guide 10.1 scopes its figures to the ridge",
+          "Every figure here other than the BLOSUM62 one is the fixed-α "
+          "ridge the permutation arm fits" in gflat, True)
+    check("MANUSCRIPT 6.1 no longer claims the arm for every figure",
+          "every figure in this section is the fixed-$\\alpha$ ridge"
+          in msflat, False)
+    check("MANUSCRIPT 6.1 scopes the claim to the nulls",
+          "every null below is the fixed-$\\alpha$ ridge or 100-tree forest"
+          in msflat, True)
+
+    # Section 9's table named the estimator on four rows and not on the other
+    # four, which read as the feature group when every value in it is a ridge
+    # and the conservation forest clears the floor the row sits on.
+    check("the conservation forest the unlabelled row was read as",
+          round(pb["models"]["baseline:conservation_only|forest"][
+              "average_precision"], 3), 0.765, 0.0006)
+    for label, key in (("ESM-2 only (ridge)", "baseline:esm_only|ridge"),
+                       ("Amino-acid properties only (ridge)",
+                        "baseline:properties_only|ridge"),
+                       ("**Frequency only (ridge)**",
+                        "baseline:frequency_only|ridge"),
+                       ("Conservation only (ridge)",
+                        "baseline:conservation_only|ridge")):
+        row = [l for l in guide.split("\n")
+               if l.strip().startswith("| " + label + " |")]
+        if len(row) != 1:
+            failures.append(f"guide section 9 has {len(row)} rows labelled "
+                            f"{label!r}, expected 1")
+            continue
+        cell = row[0].strip("| ").split("|")[1].replace("*", "").strip()
+        check(f"guide section 9, {label}", float(cell),
+              round(pb["models"][key]["average_precision"], 3), 0.0006)
+
+    # 10.3's 0.848 is one estimator under one scheme; the forest reaches 0.836
+    # under the same scheme and 0.848 under the other.
+    check("the ESM-2 ridge AP under position blocks",
+          round(pb["models"]["baseline:esm_only|ridge"][
+              "average_precision"], 3), 0.848, 0.0006)
+    check("the ESM-2 forest AP under position blocks",
+          round(pb["models"]["baseline:esm_only|forest"][
+              "average_precision"], 3), 0.836, 0.0006)
+    check("guide 10.3 names the estimator and scheme behind 0.848",
+          "as a ridge under position blocks it reaches AP 0.848" in gflat,
+          True)
+
     # The guide quotes the size of this gate, so the gate checks the quote.
     # The count includes this check, which is the fixed point to write down.
     m = re.search(r"runs \*\*(\d+) checks\*\*", guide)

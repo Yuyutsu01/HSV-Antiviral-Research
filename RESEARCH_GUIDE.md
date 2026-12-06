@@ -618,11 +618,11 @@ anything.
 | --- | --- | --- | --- | --- |
 | **Structure only (forest)** | **0.916** [0.855, 0.963] | **+0.185** | 0.790 | 0.15 |
 | Structure only (ridge) | 0.905 [0.836, 0.957] | +0.174 | 0.798 | 0.15 |
-| ESM-2 only | 0.848 | +0.116 | 0.728 | degenerate |
+| ESM-2 only (ridge) | 0.848 | +0.116 | 0.728 | degenerate |
 | BLOSUM62 only (forest) | 0.798 | +0.067 | 0.722 | −0.10 |
-| Amino-acid properties only | 0.751 | +0.020 | 0.735 | 0.02 |
-| **Frequency only** | **0.748** | **+0.017** | 0.762 | −0.08 |
-| Conservation only | 0.729 | −0.002 | 0.743 | 0.07 |
+| Amino-acid properties only (ridge) | 0.751 | +0.020 | 0.735 | 0.02 |
+| **Frequency only (ridge)** | **0.748** | **+0.017** | 0.762 | −0.08 |
+| Conservation only (ridge) | 0.729 | −0.002 | 0.743 | 0.07 |
 | BLOSUM62 only (ridge) | 0.717 | −0.014 | 0.735 | degenerate |
 
 **Read the bottom of that table first.** Frequency and conservation both sit
@@ -665,9 +665,15 @@ gene. Removing that gene shifts the training mean *away* from the gene's own
 mean. Where genes differ in average resistance — and they do — the scheme
 manufactures anti-correlation out of pure noise.
 
-**The consequence.** Scored against zero, frequency-only (−0.150),
-conservation-only (−0.228) and BLOSUM-only (−0.254) look "worse than chance".
-They are not. They are sitting on the noise floor.
+**The consequence.** Every figure here other than the BLOSUM62 one is the
+fixed-α ridge the permutation arm fits, not the tuned fits of §9; under
+tuning the conservation forest ranks the target positively (+0.249 under
+leave-one-gene-out, +0.105 under position blocks), so what follows is a
+statement about the ridge fits. Scored against zero, frequency-only (−0.151)
+and conservation-only (−0.228) look "worse than chance". They are not. They
+are sitting on the noise floor. BLOSUM-only (−0.254) is there arithmetically
+too, but the permutation arm never fitted it, so that reading is an inference
+from the other ridge models rather than a measured result.
 
 Position-blocks is better behaved and carries the headline results — but only
 for feature sets that have signal. Its null sits between −0.014 and +0.079 for
@@ -712,21 +718,30 @@ a variance accounting, two thirds of ESM-2 is something else. **That two thirds
 carries no predictive signal.** Removing the explainable third does not merely
 weaken ESM-2's ranking; it eliminates it.
 
-ESM-2 is a legitimate *proxy* — it reaches AP 0.848 and clears its permutation
-null. But it is not an independent line of evidence, and the claim that a
+ESM-2 is a legitimate *proxy* — as a ridge under position blocks it reaches AP
+0.848 and clears its permutation null. But it is not an independent line of evidence, and the claim that a
 protein language model has learned something about resistance beyond
 conservation and structural context **is not supported here**.
 
 ### 10.4 The correlation matrix explains the rest
 
-Published in full. Every pair at |ρ| ≥ 0.5 is listed; two facts matter:
+Published in full. Six of the 119 variants have no resolved structure, so each
+pair is measured on the rows carrying both features — 119 for every pair without
+a structural feature, 113 for the two with one. Every pair at |ρ| ≥ 0.5 is
+listed; three facts matter:
 
-- **Conservation and frequency are very nearly the same feature** (ρ = +0.888).
-  That is why they fail together, in the same direction, and why adding
-  conservation to frequency never helped.
-- **No structural feature appears in that list at all.** Structure is
-  uncorrelated with conservation and frequency — which is precisely why it is
-  the only group that works, and why §10.2 comes out at zero.
+- **One conservation feature and frequency are very nearly the same thing**
+  (ρ = +0.888). That is `cons_site_variability`, and it is why those two fail
+  together, in the same direction, and why adding conservation to frequency
+  never helped. The other, `cons_site_coverage`, is uncorrelated with frequency
+  at −0.030.
+- **The only structural entries in the list pair with ESM-2**, at −0.614 and
+  +0.604 against `struct_dist_to_ligand` — which is §10.3's residualisation
+  result arriving from the correlation side.
+- **Structure is uncorrelated with conservation and frequency.** No structural
+  feature reaches |ρ| = 0.28 against either conservation feature, or 0.16
+  against any frequency feature — which is precisely why it is the only group
+  that works, and why §10.2 comes out negligible rather than positive.
 
 The frequency signal is also **one bit**. Across all 241 variants with a
 numeric phenotype, continuous frequency gives ρ = −0.248 and the binary
@@ -888,13 +903,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **574 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **618 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **801 checks**, and a
+processed table or committed summary it came from: **806 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

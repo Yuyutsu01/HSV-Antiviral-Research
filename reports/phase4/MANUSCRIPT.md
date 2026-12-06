@@ -1091,17 +1091,23 @@ Permuting the target **within** cross-validation groups — preserving each gene
 mean label, destroying only the feature–label link (§2.8) — gives a null
 centred at a Spearman $\rho$ of **−0.16 to −0.29** across the eight models run
 under that scheme, not zero. Sixteen model–scheme pairs were permuted in all,
-and every figure in this section is the fixed-$\alpha$ ridge or 100-tree forest
-the permutation arm fits, scored as a Spearman rank correlation between
-predicted score and observed $\log_{10}$ fold change.
+and every null below is the fixed-$\alpha$ ridge or 100-tree forest the
+permutation arm fits, scored as a Spearman rank correlation between predicted
+score and observed $\log_{10}$ fold change. Under tuned cross-validation the
+conservation forest ranks the target positively (+0.249 under leave-one-gene-out,
++0.105 under position blocks), so what follows is a statement about the ridge
+fits.
 
 The mechanism: the model predicts approximately the training mean for a
 held-out gene, and removing a gene shifts that mean *away* from the gene's own
 mean. Where genes differ in average resistance, and they do, the scheme
 manufactures anti-correlation from noise.
 
-Scored against zero, frequency-only (−0.150), conservation-only (−0.228) and
-BLOSUM-only (−0.254) look "worse than chance". They are on the noise floor.
+Scored against zero, frequency-only (−0.151) and conservation-only
+(−0.228) look "worse than chance". They are on the noise floor. BLOSUM-only
+(−0.254) is there arithmetically too, but it is a tuned figure with no
+permutation null of its own, so that reading is an inference from the other
+ridge models rather than a measured result.
 
 Position-blocks is the better-behaved scheme and carries the headline results,
 but only for the feature groups that have signal: its null sits between −0.014

@@ -1641,8 +1641,25 @@ chk('neither weaker group has a forest null',
     sorted(k for k in _lg if k.startswith(('frequency','conservation'))),
     ['conservation_only','frequency_only'])
 chk('3.8.1 scopes its figures to the fixed-alpha ridge',
-    bool(re.search(r'Every figure in this subsection is the '
-                   r'fixed-\$\\alpha\$ ridge',PAPERTEXT)),True)
+    bool(re.search(r'Every figure in this subsection other than the '
+                   r'BLOSUM62-only \$\\rho\$ below is\s*the fixed-\$\\alpha\$ '
+                   r'ridge',PAPERTEXT)),True)
+# The exception is load-bearing: BLOSUM is the one group the permutation arm
+# never fitted, so its rho is a tuned figure and the blanket claim was false.
+chk('BLOSUM has no permutation null under either scheme',
+    [s for s in ('leave_one_gene_out','position_blocks')
+     if 'blosum_only' in aud[s]['permutation_tests']],[])
+chk('the BLOSUM ridge 3.8.1 quotes is the tuned fit',
+    round(J('reports/phase4/metrics_summary.json')['label_sets']
+          ['primary_tier_A']['schemes']['leave_one_gene_out']['models']
+          ['baseline:blosum_only|ridge']['spearman'],3),-0.254,0.0006)
+chk('3.8.1 no longer claims the arm for every figure',
+    'Every figure in this subsection is the' in PAPERTEXT,False)
+# Section 4 kept 3.8.2's abandoned wording for the same gap.
+chk('section 4 no longer calls the gap zero',
+    'makes a gap of zero mean what it appears to mean' in PAPERTEXT,False)
+chk('section 4 matches 3.8.2 on the gap',
+    'makes a gap this small mean what it appears to mean' in PAPERTEXT,True)
 # The tuned conservation forest ranks the target the other way, which is why
 # the scope matters rather than being a formality.
 _mt=J('reports/phase4/metrics_summary.json')['label_sets']['primary_tier_A']

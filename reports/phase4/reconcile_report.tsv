@@ -679,6 +679,11 @@ table	3.8.1 says eight models under that scheme	True	True	pass
 table	3.8.1 no longer calls them eight model-scheme combinations	False	False	pass
 table	neither weaker group has a forest null	['conservation_only', 'frequency_only']	['conservation_only', 'frequency_only']	pass
 table	3.8.1 scopes its figures to the fixed-alpha ridge	True	True	pass
+table	BLOSUM has no permutation null under either scheme	[]	[]	pass
+table	the BLOSUM ridge 3.8.1 quotes is the tuned fit	-0.254	-0.254	pass
+table	3.8.1 no longer claims the arm for every figure	False	False	pass
+table	section 4 no longer calls the gap zero	False	False	pass
+table	section 4 matches 3.8.2 on the gap	True	True	pass
 table	tuned conservation forest, leave_one_gene_out	0.249	0.249	pass
 table	tuned conservation forest, position_blocks	0.105	0.105	pass
 table	3.8.1 quotes both of those	True	True	pass

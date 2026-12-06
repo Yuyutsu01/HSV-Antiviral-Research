@@ -1556,8 +1556,9 @@ resistance — and they do, from a mean $\log_{10}$ fold change of 0.58 for HSV-
 UL23 to 1.34 for HSV-1 UL5 — the scheme manufactures anti-correlation out of
 noise.
 
-Every figure in this subsection is the fixed-$\alpha$ ridge that the
-permutation arm fits (Section 2.8), not the tuned model of Table 12. Neither
+Every figure in this subsection other than the BLOSUM62-only $\rho$ below is
+the fixed-$\alpha$ ridge that the permutation arm fits (Section 2.8), not the
+tuned model of Table 12. Neither
 weaker group has a measured null for its forest variant, and under tuned
 cross-validation the conservation forest ranks the target positively ($\rho$ =
 +0.249 under leave-one-gene-out, +0.105 under position blocks), so what follows
@@ -1882,7 +1883,7 @@ discards rows — 64 of 119 survived it here — so a matched arm compared again
 the full set differs in two respects at once, and average precision is sensitive
 enough to $n$ at this scale that the resulting gap has ambiguous origin. Pairing
 each matched draw with a random draw of identical size and class counts is what
-makes a gap of zero mean what it appears to mean.
+makes a gap this small mean what it appears to mean.
 
 **Third, a protein language model can clear every significance test applied to
 it and contribute nothing once conservation and structural context are removed.**
