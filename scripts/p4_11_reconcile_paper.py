@@ -1832,6 +1832,119 @@ chk('3.8.7 scopes its claim to those six',
     bool(re.search(r'\*\*Every one of the six moves by less than 0\.015',
                    PAPERTEXT)),True)
 
+# Sections 4 and 5. Neither gate read either section's prose against a source,
+# so the tie-handling fix of Section 5 left Section 4 asserting the opposite of
+# Table 12, and a two-gene summary transposed its genes.
+
+# 4: the frequency baseline is at its floor under position blocks and below it
+# only under leave-one-gene-out. Both figures are asserted so that quoting one
+# without its scheme fails.
+_fl=_mt['prevalence']
+_fap={s:_mt['schemes'][s]['models']['baseline:frequency_only|ridge']
+      ['average_precision'] for s in ('position_blocks','leave_one_gene_out')}
+chk('the no-skill floor',round(_fl,3),0.731,0.0006)
+chk('frequency ridge AP under position blocks',
+    round(_fap['position_blocks'],3),0.748,0.0006)
+chk('and its lift, which is positive',
+    round(_fap['position_blocks']-_fl,3),0.017,0.0006)
+chk('frequency ridge AP under leave-one-gene-out',
+    round(_fap['leave_one_gene_out'],3),0.715,0.0006)
+chk('and its lift, which is negative',
+    round(_fap['leave_one_gene_out']-_fl,3),-0.016,0.0006)
+chk('4 no longer says frequency scores below its own floor',
+    'Population frequency does not predict phenotype; it scores below its own'
+    in PAPERTEXT,False)
+chk('4 scopes the floor claim to the scheme',
+    bool(re.search(r'it sits at its own no-skill\s*floor under position '
+                   r'blocks, which carries the headline results — 0\.748 '
+                   r'against\s*a floor of 0\.731',PAPERTEXT)),True)
+chk('4 gives the other scheme too',
+    bool(re.search(r'below that floor under leave-one-gene-out, at 0\.715',
+                   PAPERTEXT)),True)
+
+# 5: the 0.0137 shift is HSV-2 UL23 T270P. The indel-prone stretch is the
+# twelve small shifts in HSV-2 UL52.
+_msa=J('reports/phase4/msa_sensitivity.json')
+_moved=[(g,x) for g,v in _msa['genes'].items() for x in v['shared_but_moved']]
+_big=max(_moved,key=lambda gx: abs(gx[1]['delta_freq']))
+chk('variants that move at all',len(_moved),21)
+chk('the largest shift',abs(_big[1]['delta_freq']),0.0137,0.00006)
+chk('the gene it is in',_big[0],'HSV2:UL23')
+chk('the variant it is',_big[1]['variant'],'T270P')
+chk('its two counts',[_big[1]['pairwise']['count'],_big[1]['msa']['count']],
+    [5,3])
+chk('the next largest shift anywhere',
+    round(max(abs(x['delta_freq']) for g,x in _moved if x is not _big[1]),4),
+    0.0054,0.00006)
+_u52=[x for g,x in _moved if g=='HSV2:UL52']
+chk('shifts in the HSV-2 UL52 stretch',len(_u52),12)
+_pos=[int(''.join(c for c in x['variant'][1:-1] if c.isdigit()))
+      for x in _u52]
+chk('and the positions they span',[min(_pos),max(_pos)],[574,600])
+chk('the UL52 stretch is not where the largest shift is',
+    round(max(abs(x['delta_freq']) for x in _u52),4),0.0054,0.00006)
+chk('5 no longer puts the 0.0137 shift in HSV-2 UL52',
+    'with a largest frequency shift of 0.0137 confined almost entirely to one '
+    'indel-prone stretch of HSV-2 UL52' in PAPERTEXT,False)
+chk('5 names the variant behind 0.0137',
+    bool(re.search(r'The largest frequency shift anywhere is 0\.0137, in '
+                   r'HSV-2\s*UL23 T270P',PAPERTEXT)),True)
+chk('5 bounds every other shift and locates the stretch',
+    bool(re.search(r'other shift is at most 0\.0054, and twelve of the 21 '
+                   r'that move at all lie in one\s*indel-prone stretch of '
+                   r'HSV-2 UL52 between positions 574 and 600',PAPERTEXT)),
+    True)
+
+# 5: the year attaches to a mutation, as 3.7.2 states and the hold-out builds.
+chk("5 no longer calls it a study's year",
+    "a study's year is the earliest among its references" in PAPERTEXT,False)
+chk("5 and 3.7.2 agree that it is a mutation's",
+    PAPERTEXT.count("mutation's year is the earliest among its references"),2)
+
+# 4, 3.6.1 and 5 describe two different kinds of missing structure, and had
+# been using one phrase for both. UL52's distances are populated; the six
+# unflagged rows are the empty ones, and they are Table 19's denominator.
+_st=J('reports/phase3/structure_summary.json')['HSV1:UL52']
+chk('the ligand atoms in 9nnp',_st['n_ligand_atoms'],143)
+chk('and the contacts primase has with them',_st['n_contacts'],0)
+chk('which is why its site is unresolved',_st['site_resolved'],0)
+_a=[r for r in mod if r['tier']=='A']
+_u=[r for r in _a if r['struct_site_resolved'] in ('','NA')]
+chk('primary labels with no resolved-site flag',len(_u),6)
+chk('they carry no distance or accessibility either',
+    sorted({(r['struct_dist_to_ligand'],r['struct_rsa']) for r in _u}),
+    [('','')])
+chk('so 119 less those six is Table 19 denominator',len(_a)-len(_u),113)
+_l52=[r for r in _a if r['gene']=='UL52']
+chk('UL52 primary labels',len(_l52),6)
+chk('all flagged unresolved',sorted({r['struct_site_resolved'] for r in _l52}),
+    ['0'])
+chk('yet every one carries a distance',
+    [r for r in _l52 if r['struct_dist_to_ligand'] in ('','NA')],[])
+chk('the lowest of them',
+    round(min(float(r['struct_dist_to_ligand']) for r in _l52),2),18.63,0.006)
+chk('the highest of them',
+    round(max(float(r['struct_dist_to_ligand']) for r in _l52),2),38.46,0.006)
+chk('3.6.1 no longer says the feature has nothing to measure',
+    'for primase the ligand-distance feature genuinely' in PAPERTEXT,False)
+chk('3.6.1 says it is populated and uninformative',
+    bool(re.search(r'The feature is populated and uninformative rather than '
+                   r'absent',PAPERTEXT)),True)
+chk('3.6.1 names the atoms and the contact test behind that',
+    bool(re.search(r'`9nnp` holds 143 ligand atoms, but no residue of the\s*'
+                   r'primase chain comes within 5 Å of any of them',
+                   PAPERTEXT)),True)
+chk('4 no longer says the feature measures nothing',
+    'the ligand-distance feature measures nothing' in PAPERTEXT,False)
+chk('4 says what it returns instead',
+    bool(re.search(r'the ligand-distance feature returns a\s*distance to a '
+                   r'ligand elsewhere in the structure',PAPERTEXT)),True)
+chk('5 links the six unflagged rows to the imputation and to Table 19',
+    bool(re.search(r'median-imputed wherever a structural feature\s*is used, '
+                   r'and they are the reason the structural correlations of '
+                   r'Table 19 are\s*measured on 113 rows rather than 119',
+                   PAPERTEXT)),True)
+
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
 for tag,got,exp in FAIL: print('  FAIL  %-34s paper=%-12s source=%s'%(tag,got,exp))

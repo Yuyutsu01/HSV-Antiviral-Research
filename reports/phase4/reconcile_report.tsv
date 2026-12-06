@@ -748,6 +748,45 @@ table	3.8.6 says the estimator changes	True	True	pass
 table	3.8.6 no longer calls the cost roughly a third	False	False	pass
 table	models rerun with the buffer	6	6	pass
 table	3.8.7 scopes its claim to those six	True	True	pass
+table	the no-skill floor	0.731	0.731	pass
+table	frequency ridge AP under position blocks	0.748	0.748	pass
+table	and its lift, which is positive	0.017	0.017	pass
+table	frequency ridge AP under leave-one-gene-out	0.715	0.715	pass
+table	and its lift, which is negative	-0.016	-0.016	pass
+table	4 no longer says frequency scores below its own floor	False	False	pass
+table	4 scopes the floor claim to the scheme	True	True	pass
+table	4 gives the other scheme too	True	True	pass
+table	variants that move at all	21	21	pass
+table	the largest shift	0.013688	0.0137	pass
+table	the gene it is in	HSV2:UL23	HSV2:UL23	pass
+table	the variant it is	T270P	T270P	pass
+table	its two counts	[5, 3]	[5, 3]	pass
+table	the next largest shift anywhere	0.0054	0.0054	pass
+table	shifts in the HSV-2 UL52 stretch	12	12	pass
+table	and the positions they span	[574, 600]	[574, 600]	pass
+table	the UL52 stretch is not where the largest shift is	0.0054	0.0054	pass
+table	5 no longer puts the 0.0137 shift in HSV-2 UL52	False	False	pass
+table	5 names the variant behind 0.0137	True	True	pass
+table	5 bounds every other shift and locates the stretch	True	True	pass
+table	5 no longer calls it a study's year	False	False	pass
+table	5 and 3.7.2 agree that it is a mutation's	2	2	pass
+table	the ligand atoms in 9nnp	143	143	pass
+table	and the contacts primase has with them	0	0	pass
+table	which is why its site is unresolved	0	0	pass
+table	primary labels with no resolved-site flag	6	6	pass
+table	they carry no distance or accessibility either	[('', '')]	[('', '')]	pass
+table	so 119 less those six is Table 19 denominator	113	113	pass
+table	UL52 primary labels	6	6	pass
+table	all flagged unresolved	['0']	['0']	pass
+table	yet every one carries a distance	[]	[]	pass
+table	the lowest of them	18.63	18.63	pass
+table	the highest of them	38.46	38.46	pass
+table	3.6.1 no longer says the feature has nothing to measure	False	False	pass
+table	3.6.1 says it is populated and uninformative	True	True	pass
+table	3.6.1 names the atoms and the contact test behind that	True	True	pass
+table	4 no longer says the feature measures nothing	False	False	pass
+table	4 says what it returns instead	True	True	pass
+table	5 links the six unflagged rows to the imputation and to Table 19	True	True	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass

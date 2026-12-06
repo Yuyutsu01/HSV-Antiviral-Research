@@ -1275,6 +1275,59 @@ def main():
           "as a ridge under position blocks it reaches AP 0.848" in gflat,
           True)
 
+    # MANUSCRIPT section 5.2 restates the whole benchmark table and this gate
+    # read none of it, so two cells kept their pre-tie-fix values and the
+    # heading below the table asserted the opposite of its own lift column.
+    floor = metrics["label_sets"]["primary_tier_A"]["prevalence"]
+    b52 = {"Structure only (forest)": "baseline:structure_only|forest",
+           "Structure only (ridge)": "baseline:structure_only|ridge",
+           "ESM-2 only (ridge)": "baseline:esm_only|ridge",
+           "BLOSUM62 only (forest)": "baseline:blosum_only|forest",
+           "Amino-acid properties only (ridge)":
+               "baseline:properties_only|ridge",
+           "Frequency only (ridge)": "baseline:frequency_only|ridge",
+           "Conservation only (ridge)": "baseline:conservation_only|ridge",
+           "BLOSUM62 only (ridge)": "baseline:blosum_only|ridge"}
+    seen52 = 0
+    for line in ms.split("\n"):
+        cs = [c.replace("**", "").strip() for c in line.strip().strip("|").split("|")]
+        if len(cs) != 5 or cs[0] not in b52:
+            continue
+        seen52 += 1
+        ap = pb["models"][b52[cs[0]]]["average_precision"]
+        check(f"MANUSCRIPT 5.2 {cs[0]} AP", float(cs[1].split()[0]), ap,
+              0.0006)
+        check(f"MANUSCRIPT 5.2 {cs[0]} lift",
+              float(cs[2].replace("−", "-").replace("+", "")),
+              ap - floor, 0.0006)
+    check("MANUSCRIPT 5.2 lists all eight feature sets", seen52, 8)
+    check("the two cells that were stale",
+          [round(pb["models"]["baseline:blosum_only|forest"][
+              "average_precision"], 3),
+           round(pb["models"]["baseline:blosum_only|ridge"][
+               "average_precision"], 3)], [0.798, 0.717])
+
+    # The heading under that table, and the same claim in section 8.
+    fpb = pb["models"]["baseline:frequency_only|ridge"]["average_precision"]
+    flogo = metrics["label_sets"]["primary_tier_A"]["schemes"][
+        "leave_one_gene_out"]["models"]["baseline:frequency_only|ridge"][
+            "average_precision"]
+    check("frequency is above the floor under position blocks",
+          fpb > floor, True)
+    check("and below it under leave-one-gene-out", flogo < floor, True)
+    check("the position-blocks lift", fpb - floor, 0.017, 0.0006)
+    check("the leave-one-gene-out lift", flogo - floor, -0.016, 0.0006)
+    check("MANUSCRIPT 5.2 no longer says frequency is below its floor",
+          "Frequency scores below its own no-skill floor" in msflat, False)
+    check("MANUSCRIPT 5.2 matches its own lift column",
+          "**Frequency and conservation both sit at their own no-skill "
+          "floor**, lifting it by +0.017 and −0.002" in msflat, True)
+    check("MANUSCRIPT 8 no longer says it either",
+          "it scores below its own no-skill floor" in msflat, False)
+    check("MANUSCRIPT 8 gives both schemes",
+          "it sits at its own no-skill floor under position blocks (+0.017) "
+          "and below it under leave-one-gene-out (−0.016)" in msflat, True)
+
     # The guide quotes the size of this gate, so the gate checks the quote.
     # The count includes this check, which is the fixed point to write down.
     m = re.search(r"runs \*\*(\d+) checks\*\*", guide)

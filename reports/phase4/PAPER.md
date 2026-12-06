@@ -1274,9 +1274,11 @@ baseline.
 
 **The two failing genes fail for different reasons, and only one of them fails
 for the reason the structural account would predict.** All 6 HSV-1 UL52 labels
-carry `site_resolved = 0`, so for primase the ligand-distance feature genuinely
-has nothing to measure, and an average precision of 0.444 against a 0.50 floor
-is what that produces. **All 7 HSV-1 UL5 labels carry `site_resolved = 1`.**
+carry `site_resolved = 0`: `9nnp` holds 143 ligand atoms, but no residue of the
+primase chain comes within 5 Å of any of them, so the distances recorded for
+those six (18.6 to 38.5 Å) are to another subunit's site rather than to one of
+primase's own. The feature is populated and uninformative rather than absent,
+and an average precision of 0.444 against a 0.50 floor is what that produces. **All 7 HSV-1 UL5 labels carry `site_resolved = 1`.**
 Helicase has a resolved site, and its 0.583 against a 0.571 floor — a lift of
 +0.012, inside the margin by which chance alone exceeds prevalence — therefore
 cannot be attributed to an unresolved active site. With seven labels in one
@@ -1844,9 +1846,12 @@ study, because each is a concrete and inexpensive phenotyping target chosen by
 observation rather than by a model.
 
 The predictive analysis is worth reporting chiefly for what it rules out.
-Population frequency does not predict phenotype; it scores below its own
-no-skill floor. That is not a failure of the first aim but a statement about
-disjoint populations: 128 of 644 catalogued mutations are seen in circulating
+Population frequency does not predict phenotype: it sits at its own no-skill
+floor under position blocks, which carries the headline results — 0.748 against
+a floor of 0.731, a lift of +0.017 against the 0.010 by which a
+label-independent ranking is expected to exceed prevalence at this sample
+size — and below that floor under leave-one-gene-out, at 0.715. That is not a
+failure of the first aim but a statement about disjoint populations: 128 of 644 catalogued mutations are seen in circulating
 virus, yet only 14 of 119 phenotyped ones are. The two aims barely overlap, and
 conflating them is the easiest mistake available with these results. A reader
 tempted to use these frequencies as a resistance score should note that we tried
@@ -1855,8 +1860,9 @@ exactly that, and it does not work.
 What does predict phenotype is structural context — and the boundary of that
 claim is narrower than the headline figure suggests, in two distinct ways. The
 first is mechanistic and we can demonstrate it: where no bound ligand defines
-the active site, the ligand-distance feature measures nothing, and primase is
-exactly that case (Section 3.6.1). The second is simply a limit of the data:
+the active site of the chain in question, the ligand-distance feature returns a
+distance to a ligand elsewhere in the structure rather than an active-site
+distance, and primase is exactly that case (Section 3.6.1). The second is simply a limit of the data:
 helicase scores just as poorly, its site *is* resolved, and with seven labels in
 that group we cannot say why. Both genes are among the targets of the arriving
 drug class, so the feature that carries the result is the one least able to speak
@@ -1937,8 +1943,11 @@ noise. The unresolved-site bound rests on UL52 alone.
 
 **Six of the 119 primary labels carry no resolved-site flag at all** — two each
 in HSV-1 UL23, HSV-1 UL30 and HSV-2 UL23 — where the structural annotation
-returned neither 0 nor 1. They are a twentieth of the primary set and were not
-excluded from the structure-only models reported in Section 3.6.
+returned neither 0 nor 1. These six carry no ligand distance and no relative
+accessibility either, so they are median-imputed wherever a structural feature
+is used, and they are the reason the structural correlations of Table 19 are
+measured on 113 rows rather than 119. They are a twentieth of the primary set
+and were not excluded from the structure-only models reported in Section 3.6.
 
 **Treatment exposure cannot be stratified, and the stratification was
 pre-declared.** The protocol asked for frequencies stratified by a
@@ -2029,8 +2038,10 @@ is why Section 3.7.1 nominates the opposite direction as the honest one.
 which resolves each indel without reference to the rest of the population.
 Section 2.4 reports the direct test of that choice: a codon-aware multiple
 alignment recovers every variant, adds five single-isolate variants, and moves
-no catalogued entry, with a largest frequency shift of 0.0137 confined almost
-entirely to one indel-prone stretch of HSV-2 UL52. The limitation is therefore
+no catalogued entry. The largest frequency shift anywhere is 0.0137, in HSV-2
+UL23 T270P, where the two schemes disagree on two of its five carriers; every
+other shift is at most 0.0054, and twelve of the 21 that move at all lie in one
+indel-prone stretch of HSV-2 UL52 between positions 574 and 600. The limitation is therefore
 bounded by measurement rather than argued, but it is not eliminated — a
 population with more indel diversity than HSV would not be expected to behave
 this well. The selection estimates were tested against the same alternative
@@ -2070,7 +2081,7 @@ recombinant background.
 pre-declared. All five cut-offs are reported for that reason, and the nominated
 primary cut-off is chosen on split balance rather than on performance. Reference
 years are resolved from publication metadata and cached with their retrieval
-date; a study's year is the earliest among its references.
+date; a mutation's year is the earliest among its references.
 
 **One pre-declared extension was not attempted, and the reason bounds what this
 work can be used for.** A positive-unlabelled formulation would have extended

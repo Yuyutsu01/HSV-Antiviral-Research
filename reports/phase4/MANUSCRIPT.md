@@ -895,16 +895,18 @@ No-skill floor (prevalence): **0.731**.
 | --- | --- | --- | --- | --- |
 | **Structure only (forest)** | **0.916** [0.855, 0.963] | **+0.185** | 0.790 | 0.15 |
 | Structure only (ridge) | 0.905 [0.836, 0.957] | +0.174 | 0.798 | 0.15 |
-| ESM-2 only | 0.848 | +0.116 | 0.728 | degenerate |
-| BLOSUM62 only (forest) | 0.802 | +0.071 | 0.722 | −0.10 |
-| Amino-acid properties only | 0.751 | +0.020 | 0.735 | 0.02 |
-| **Frequency only** | **0.748** | **+0.017** | 0.762 | −0.08 |
-| Conservation only | 0.729 | −0.002 | 0.743 | 0.07 |
-| BLOSUM62 only (ridge) | 0.715 | −0.016 | 0.735 | degenerate |
+| ESM-2 only (ridge) | 0.848 | +0.116 | 0.728 | degenerate |
+| BLOSUM62 only (forest) | 0.798 | +0.067 | 0.722 | −0.10 |
+| Amino-acid properties only (ridge) | 0.751 | +0.020 | 0.735 | 0.02 |
+| **Frequency only (ridge)** | **0.748** | **+0.017** | 0.762 | −0.08 |
+| Conservation only (ridge) | 0.729 | −0.002 | 0.743 | 0.07 |
+| BLOSUM62 only (ridge) | 0.717 | −0.014 | 0.735 | degenerate |
 
-**Frequency scores below its own no-skill floor, and so does conservation.**
-"The models beat the frequency baseline" is true and nearly vacuous: the
-baseline has no skill to beat. The reason is structural — only **14 of 119**
+**Frequency and conservation both sit at their own no-skill floor**, lifting it
+by +0.017 and −0.002 against the 0.010 by which a label-independent ranking is
+expected to exceed prevalence at this sample size. "The models beat the
+frequency baseline" is true and nearly vacuous: the baseline has almost no
+skill to beat. The reason is structural — only **14 of 119**
 phenotyped Tier A variants are observed in circulating virus at all, so the
 frequency features are near-constant on this set.
 
@@ -1232,8 +1234,9 @@ Forty-one are common enough that a laboratory will meet them and has nothing to
 go on.
 
 Aim 4 is worth reporting mainly for what it rules out. Population frequency does
-not predict phenotype — it scores below its own no-skill floor — and that is not
-a failure of Aim 1 but a statement about disjoint populations: 128 of 644
+not predict phenotype — it sits at its own no-skill floor under position blocks
+(+0.017) and below it under leave-one-gene-out (−0.016) — and that is not a
+failure of Aim 1 but a statement about disjoint populations: 128 of 644
 catalogued mutations are seen in circulating virus, but only 14 of 119
 phenotyped ones. The two aims barely overlap, and conflating them is the easiest
 mistake available with these results.
