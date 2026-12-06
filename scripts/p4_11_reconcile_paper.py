@@ -2173,6 +2173,26 @@ for _keep in ['Clinical isolate','recovered from a resistant isolate',
               'Serial isolate from an already-represented patient']:
     chk('the clinical sense %r survives'%_keep,_keep in PAPERTEXT,True)
 
+# Every path in the Declarations and in Table 22 is repository-relative, so
+# the section has to say what they are relative to.  The repository URL and the
+# archive DOI are not resolved yet, so the slots are reserved in the paper's
+# own convention for unresolved metadata and gated by shape rather than value:
+# a check that matched the literal placeholder would fail the moment the slot
+# was filled, which would train the author to delete the check.
+_av=PAPERTEXT[PAPERTEXT.index('### Data and code availability'):]
+_av=_av[:_av.index('### Author contributions')]
+chk('the availability section reserves a repository slot',
+    bool(re.search(r'project repository\s+at (\[REPOSITORY URL\]|https://\S+),',
+                   _av)),True)
+chk('and an archive DOI slot',
+    bool(re.search(r'archived at (\[ARCHIVE DOI\]|doi:10\.\S+);',_av)),True)
+chk('and anchors the paths it then gives',
+    'relative to the repository root' in _av,True)
+# A slot emptied rather than filled would otherwise read as a finished
+# sentence with a gap in it.
+chk('neither slot is left empty',
+    bool(re.search(r'repository\s+at\s*,|archived at\s*;',_av)),False)
+
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
 for tag,got,exp in FAIL: print('  FAIL  %-34s paper=%-12s source=%s'%(tag,got,exp))

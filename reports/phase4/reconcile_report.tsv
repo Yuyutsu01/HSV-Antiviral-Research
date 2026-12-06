@@ -896,6 +896,10 @@ table	the clinical sense 'Clinical isolate' survives	True	True	pass
 table	the clinical sense 'recovered from a resistant isolate' survives	True	True	pass
 table	the clinical sense 'interpret a patient isolate' survives	True	True	pass
 table	the clinical sense 'Serial isolate from an already-represented patient' survives	True	True	pass
+table	the availability section reserves a repository slot	True	True	pass
+table	and an archive DOI slot	True	True	pass
+table	and anchors the paths it then gives	True	True	pass
+table	neither slot is left empty	False	False	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass

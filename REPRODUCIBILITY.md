@@ -240,3 +240,11 @@ their digests are deposited alongside them.
 corresponding author, the ORCIDs, and the `[Author 1]`–`[Author 3]`
 contribution placeholders in the Declarations. Each needs a decision from the
 authors, and none has been guessed at anywhere in the repository.
+
+The first two have a reserved slot in the paper: the opening sentence of its
+Data and code availability section reads `[REPOSITORY URL]` and
+`[ARCHIVE DOI]`, and every path the Declarations and Table 22 give is relative
+to that repository's root. So resolving them means editing two files, this one
+and `reports/phase4/PAPER.md`. Gate 1 matches those slots by shape rather than
+by value, so filling them in does not fail it, while deleting or half-filling
+one does.

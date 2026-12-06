@@ -2147,7 +2147,9 @@ phenotyping-priority list derived from it, not a variant score.
 
 ### Data and code availability
 
-All analysis artefacts are released with the manuscript. Checksums are deposited
+The complete pipeline and all released artefacts are in the project repository
+at [REPOSITORY URL], archived at [ARCHIVE DOI]; every path named in this section
+and in Table 22 is relative to the repository root. Checksums are deposited
 alongside them: `reports/phase4/release_summary.json` records the SHA-256
 digest, byte count and row count of each of the three tables the release stage
 deposits — the accession list, the master variant table and the reclassification
