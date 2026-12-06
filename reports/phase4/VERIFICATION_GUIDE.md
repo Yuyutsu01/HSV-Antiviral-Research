@@ -52,11 +52,11 @@ python scripts/p4_05_verify.py --report reports/phase4/verify_report.tsv
 | Gate | Checks | Reads | What it compares |
 | --- | --- | --- | --- |
 | `p4_11_reconcile_paper.py` | 958 | **PAPER.md** | Every cell of the numbered tables, plus checks on prose: figures quoted outside any table, the wording of the headings and captions, and the *attribution* of a result — which cause, which species, which model, which label set — against the release tables, processed tables and committed summaries |
-| `p4_05_verify.py` | 908 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md, RESEARCH_GUIDE.md, FIGURE_SPECS.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, the reference list of MANUSCRIPT.md, every cell of the temporal and cross-virus tables that MANUSCRIPT.md and RESEARCH_GUIDE.md restate, and every value and form claim in FIGURE_SPECS.md against figure_data.json and the plotting source |
+| `p4_05_verify.py` | 932 | MANUSCRIPT.md, README.md, PRE_DECLARATION.md, DATA_DICTIONARY.md, RESEARCH_GUIDE.md, FIGURE_SPECS.md | Every figure quoted in those documents against its source summary; also the figure data, the released SHA-256 digests, the reference list of MANUSCRIPT.md, every cell of the temporal and cross-virus tables that MANUSCRIPT.md and RESEARCH_GUIDE.md restate, and every value and form claim in FIGURE_SPECS.md against figure_data.json and the plotting source |
 
 Each report row is `check`, the value read out of the document, the value read
 out of the artefact, and `pass` / `FAIL`. Open them in a spreadsheet, sort by
-`result`, and you have 1,866 individually inspectable comparisons.
+`result`, and you have 1,890 individually inspectable comparisons.
 
 **Gate 1 parses the tables out of PAPER.md on every run.** It does not read a
 stored snapshot. If you edit a number in the paper, the gate reads your edited
@@ -68,8 +68,8 @@ Prove that to yourself before trusting it:
 python -c "import io; p='reports/phase4/PAPER.md'; s=io.open(p,encoding='utf-8',newline='').read(); io.open(p,'w',encoding='utf-8',newline='').write(s.replace('**0.916** [0.855, 0.963]','**0.999** [0.855, 0.963]',1))"
 ```
 
-Then run gate 1 again: it must report `FAIL  T12 Structure only (forest) AP
-paper=0.999 source=0.916`. Undo with `git checkout -- reports/phase4/PAPER.md`.
+Then run gate 1 again: it must report
+`FAIL  T12 Structure only (forest) AP paper=0.999 source=0.916`. Undo with `git checkout -- reports/phase4/PAPER.md`.
 A gate you have not seen fail is not evidence of anything.
 
 ---
@@ -318,7 +318,7 @@ no gate mentions them.
    everything else.
 2. Run both gates with `--report`, then break one number on purpose and watch
    gate 1 fail (§1). Now you know the receipts mean something.
-3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 1,866
+3. Read `reconcile_report.tsv` and `verify_report.tsv` straight through — 1,890
    rows, each one a number in a document beside the number in a file.
 4. `python scripts/run_all.py --from p4`, then `git status --short`. A clean
    tree means the phase 4 metrics re-derive. Add `--from p2` when you have the

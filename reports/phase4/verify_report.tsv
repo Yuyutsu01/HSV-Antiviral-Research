@@ -797,6 +797,30 @@ the orientation table points at REPRODUCIBILITY.md	True	True	pass
 the orientation table points at data/release/DATA_DICTIONARY.md	True	True	pass
 the orientation table points at reports/phase4/PRE_DECLARATION.md	True	True	pass
 the orientation table points at reports/phase4/VERIFICATION_GUIDE.md	True	True	pass
+README asserts nothing prospective	[]	[]	pass
+the guide asserts nothing prospective	[]	[]	pass
+REPRODUCIBILITY asserts nothing prospective	[]	[]	pass
+PAPER asserts nothing prospective	[]	[]	pass
+MANUSCRIPT asserts nothing prospective	[]	[]	pass
+the verification guide asserts nothing prospective	[]	[]	pass
+the pre-declaration asserts nothing prospective	[]	[]	pass
+the figure specs asserts nothing prospective	[]	[]	pass
+the data dictionary asserts nothing prospective	[]	[]	pass
+README closes every code span on its own line	[]	[]	pass
+the guide closes every code span on its own line	[]	[]	pass
+REPRODUCIBILITY closes every code span on its own line	[]	[]	pass
+PAPER closes every code span on its own line	[]	[]	pass
+MANUSCRIPT closes every code span on its own line	[]	[]	pass
+the verification guide closes every code span on its own line	[]	[]	pass
+the pre-declaration closes every code span on its own line	[]	[]	pass
+the figure specs closes every code span on its own line	[]	[]	pass
+the data dictionary closes every code span on its own line	[]	[]	pass
+README's summary table has an Aim 3 and an Aim 4 row	2	2	pass
+the Aim 3 row scopes the zero to HSV-1's two genes	True	True	pass
+and gives HSV-2 UL5's carriage rather than omitting it	True	True	pass
+so it no longer puts both genes in one unscoped claim	False	False	pass
+the paper scopes structure's consistency to the cut-offs	True	True	pass
+and the Aim 4 row says the same	True	True	pass
 both gate reports exist	True	True	pass
 the guide quotes gate 1's size	True	True	pass
 the research guide states a size for this gate	True	True	pass
@@ -906,4 +930,4 @@ it points at the verification guide for them instead	True	True	pass
 README points at REPRODUCIBILITY.md	True	True	pass
 and so does the verification guide	True	True	pass
 and it leaves the open items open	True	True	pass
-guide states this gate's size	908	908	pass
+guide states this gate's size	932	932	pass

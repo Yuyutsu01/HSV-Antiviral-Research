@@ -1595,6 +1595,74 @@ def main():
         check("the orientation table points at %s" % _doc,
               _doc in _start, True)
 
+    # Two classes of defect that live in the prose of every document, so they
+    # are checked over all nine rather than in the one place each was found.
+    _DOCS = [
+        ("README", ROOT / "README.md"),
+        ("the guide", ROOT / "RESEARCH_GUIDE.md"),
+        ("REPRODUCIBILITY", ROOT / "REPRODUCIBILITY.md"),
+        ("PAPER", REP / "phase4" / "PAPER.md"),
+        ("MANUSCRIPT", REP / "phase4" / "MANUSCRIPT.md"),
+        ("the verification guide", REP / "phase4" / "VERIFICATION_GUIDE.md"),
+        ("the pre-declaration", REP / "phase4" / "PRE_DECLARATION.md"),
+        ("the figure specs", REP / "phase4" / "FIGURE_SPECS.md"),
+        ("the data dictionary", ROOT / "data" / "release" / "DATA_DICTIONARY.md"),
+    ]
+    # Section 3.7.2 withdraws "prospective": the split is retrospective with
+    # contemporary features.  Every legitimate use of the word is therefore
+    # either negated or quoted as the wording that was withdrawn, so an
+    # unnegated, unquoted use is an assertion of the thing the paper denies.
+    # Guarding the word rather than a phrase closes the class; the two earlier
+    # guards named p4_08_figures.py and "independent prospective splits", and
+    # README's "holds up prospectively" sat between them.
+    for _nm, _fp in _DOCS:
+        _flat = re.sub(r"\s+", " ", _fp.read_text(encoding="utf-8"))
+        _bare = [_flat[max(0, m.start() - 60):m.end()]
+                 for m in re.finditer(r"prospectiv\w*", _flat)
+                 if "not " not in _flat[max(0, m.start() - 60):m.start()]
+                 and '"' not in _flat[max(0, m.start() - 60):m.start()]]
+        check("%s asserts nothing prospective" % _nm, _bare, [])
+    # A code span that wraps across a newline renders with the newline as a
+    # space, so the path or the gate output inside it is silently wrong.  Both
+    # instances came from reflowing a paragraph around a span that was already
+    # there, which is why the check is parity per line and not a path pattern.
+    for _nm, _fp in _DOCS:
+        _odd, _fence = [], False
+        for _i, _l in enumerate(_fp.read_text(encoding="utf-8"
+                                              ).replace("\r\n", "\n"
+                                                        ).split("\n"), 1):
+            if _l.startswith("```"):
+                _fence = not _fence
+            elif not _fence and _l.count("`") % 2:
+                _odd.append(_i)
+        check("%s closes every code span on its own line" % _nm, _odd, [])
+
+    # The Aim 3 row of README's summary table.  "Baseline established for UL5
+    # and UL52" gave no species, and the zero is HSV-1's alone.
+    _aim = [_l for _l in rm.split("\n")
+            if _l.startswith("| 3 |") or _l.startswith("| 4 |")]
+    check("README's summary table has an Aim 3 and an Aim 4 row", len(_aim), 2)
+    _a3, _a4 = _aim
+    _h1u5 = hp["baseline_carriage"]["HSV1:UL5"]
+    _h1u52 = hp["baseline_carriage"]["HSV1:UL52"]
+    _h2u5 = hp["baseline_carriage"]["HSV2:UL5"]
+    check("the Aim 3 row scopes the zero to HSV-1's two genes",
+          "%d HSV-1 UL5" % _h1u5["n_isolates"] in _a3
+          and "%d HSV-1 UL52" % _h1u52["n_isolates"] in _a3, True)
+    check("and gives HSV-2 UL5's carriage rather than omitting it",
+          "%.1f%% in HSV-2 UL5" % (100.0 * _h2u5["proportion"]) in _a3, True)
+    check("so it no longer puts both genes in one unscoped claim",
+          "established for UL5 and UL52" in _a3, False)
+    # The Aim 4 row's scope is the paper's own: best at every cut-off, not
+    # prospectively.  Pinning it to the paper's wording means a change there
+    # fails here rather than leaving the two documents to drift.
+    _pap = re.sub(r"\s+", " ", (REP / "phase4" / "PAPER.md"
+                                ).read_text(encoding="utf-8"))
+    check("the paper scopes structure's consistency to the cut-offs",
+          "best at every temporal cut-off" in _pap, True)
+    check("and the Aim 4 row says the same",
+          "every temporal cut-off" in _a4, True)
+
     # VERIFICATION_GUIDE.md quotes both gate sizes, their sum, and what the
     # scope column of reconcile_report.tsv contains.  Nothing owned that file,
     # so it claimed tags (`prose`, `abstract`, `3.6.1`) that the report has

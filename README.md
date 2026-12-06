@@ -40,8 +40,8 @@ released artefacts.
 | --- | --- | --- |
 | 1 | Reclassify catalogued mutations against population frequency | **Positive.** 15 common polymorphisms, 11 majority alleles, 7 recommended for reclassification, 41 common but never assigned a measured fold change |
 | 2 | Selection asymmetry between UL23 and UL30 | **Positive.** pN/pS difference +0.1980 [+0.1664, +0.2361], 100% bootstrap support |
-| 3 | Pre-therapeutic helicase–primase baseline | **Positive.** Baseline established for UL5 and UL52 before pritelivir/amenamevir use |
-| 4 | Do sequence-based models beat a frequency-only baseline? | **Qualified.** They do, but the baseline is nearly empty, and the winning model makes no usable decision at the declared threshold. Structural context is the only feature group that holds up prospectively |
+| 3 | Pre-therapeutic helicase–primase baseline | **Positive.** No catalogued substitution in 251 HSV-1 UL5 or 299 HSV-1 UL52 sequences, and 0.8% in HSV-2 UL5, recording a baseline before pritelivir and amenamevir enter wide use |
+| 4 | Do sequence-based models beat a frequency-only baseline? | **Qualified.** They do, but the baseline is nearly empty, and the winning model makes no usable decision at the declared threshold. Structural context is the only feature group that holds up at every temporal cut-off and across both viruses |
 
 Aim 4's answer is the one to read carefully, and Sections 3.6 to 3.8 of
 `PAPER.md` say why.
@@ -161,7 +161,7 @@ those identifiers belong in the paper and which do not.
 
 Two gates run over the write-up itself rather than over the data.
 `scripts/p4_05_verify.py` re-reads every figure quoted in the manuscript,
-README, pre-declaration and data dictionary from its source summary — 908
+README, pre-declaration and data dictionary from its source summary — 932
 checks. `scripts/p4_11_reconcile_paper.py` parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the artefact it came
 from — 958 checks. Both exit non-zero on a single disagreement, and both are
@@ -182,8 +182,9 @@ the intermediates.** Only `__pycache__`, `*.pyc` and `.venv/` are ignored. A
 reviewer can clone this repository and reproduce any number in any report
 without a network connection, a GPU, or an NCBI API key.
 
-That costs about 150 MB, almost all of it `data/raw/` (131 MB, of which `data/
-raw/cds/` is 115 files and ~120 MB of coding sequences for 1,143 accessions). It is all text and compresses well
+That costs about 150 MB, almost all of it `data/raw/` (131 MB, of which
+`data/raw/cds/` is 115 files and ~120 MB of coding sequences for 1,143
+accessions). It is all text and compresses well
 in the pack, and no single file approaches GitHub's limits.
 
 The alternative, if you are forking this and would rather keep it lean: the
