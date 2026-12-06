@@ -1945,6 +1945,19 @@ chk('5 links the six unflagged rows to the imputation and to Table 19',
                    r'Table 19 are\s*measured on 113 rows rather than 119',
                    PAPERTEXT)),True)
 
+# 3.6.1's mechanistic paragraph said the same thing the two fixed above it
+# said, in the same imprecise way: the feature returns a number, and what it
+# lacks is a ligand bound to this chain's own site.
+chk('3.6.1 no longer says the feature measures nothing there either',
+    'where no ligand defines the site the feature measures nothing' in
+    PAPERTEXT,False)
+chk('3.6.1 says what the distance is to instead',
+    bool(re.search(r"where no ligand binds the chain's own site the\s*distance "
+                   r'it returns is to one elsewhere in the structure',
+                   PAPERTEXT)),True)
+chk('and no document-wide copy of the old phrase survives in the paper',
+    'the feature measures nothing' in PAPERTEXT,False)
+
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
 for tag,got,exp in FAIL: print('  FAIL  %-34s paper=%-12s source=%s'%(tag,got,exp))

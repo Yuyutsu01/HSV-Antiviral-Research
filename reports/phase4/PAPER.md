@@ -1304,8 +1304,9 @@ The row therefore bounds what the structural feature does on variants tested
 against these drugs; it is not a per-drug-class phenotype.
 
 This is mechanistically coherent rather than a curiosity. The feature is
-distance to a bound ligand, and where no ligand defines the site the feature
-measures nothing. It bounds the claim tightly, and it means the headline average
+distance to a bound ligand, and where no ligand binds the chain's own site the
+distance it returns is to one elsewhere in the structure, carrying no
+information about the site in question. It bounds the claim tightly, and it means the headline average
 precision of 0.916 should never be quoted as a property of HSV resistance
 prediction in general. The bound is set by UL52, where the site is demonstrably
 unresolved; for UL5 the claim is weaker, because the site is resolved and the

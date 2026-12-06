@@ -1328,6 +1328,16 @@ def main():
           "it sits at its own no-skill floor under position blocks (+0.017) "
           "and below it under leave-one-gene-out (−0.016)" in msflat, True)
 
+    # The same phrase stood in MANUSCRIPT twice and in the guide once, which
+    # the paper-only gate could not see.
+    for name, flat in (("MANUSCRIPT", msflat), ("guide", gflat)):
+        check(f"{name} free of the old primase phrase",
+              "the feature measures nothing" in flat, False)
+        check(f"{name} says what the distance is to instead",
+              "no ligand binds the chain's own" in flat, True)
+    check("MANUSCRIPT fixed both of its copies",
+          msflat.count("no ligand binds the chain's own"), 2)
+
     # The guide quotes the size of this gate, so the gate checks the quote.
     # The count includes this check, which is the fixed point to write down.
     m = re.search(r"runs \*\*(\d+) checks\*\*", guide)

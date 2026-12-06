@@ -787,6 +787,9 @@ table	3.6.1 names the atoms and the contact test behind that	True	True	pass
 table	4 no longer says the feature measures nothing	False	False	pass
 table	4 says what it returns instead	True	True	pass
 table	5 links the six unflagged rows to the imputation and to Table 19	True	True	pass
+table	3.6.1 no longer says the feature measures nothing there either	False	False	pass
+table	3.6.1 says what the distance is to instead	True	True	pass
+table	and no document-wide copy of the old phrase survives in the paper	False	False	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass

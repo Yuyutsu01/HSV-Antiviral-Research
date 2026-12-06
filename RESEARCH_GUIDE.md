@@ -579,8 +579,10 @@ pyrophosphate analogue 0.875, nucleotide analogue 0.927 — but **helicase–pri
 inhibitors 0.592 against a 0.57 floor**.
 
 This is mechanistically coherent rather than a curiosity. The feature is
-*distance to a bound ligand*. Where no ligand defines the site, the feature
-measures nothing. **The claim comes with a built-in test for where it applies**
+*distance to a bound ligand*. Where no ligand binds the chain's own site, the
+distance it returns is to one elsewhere in the structure and carries no
+information about the site. **The claim comes with a built-in test for where it
+applies**
 — and helicase and primase, where it does not apply, are exactly the genes
 where the new drugs are arriving.
 
@@ -903,13 +905,13 @@ Stated as the paper states them, without softening.
 
 Every figure quoted in the manuscript, README, pre-declaration and data
 dictionary is re-read from its source summary and compared, by
-`scripts/p4_05_verify.py`. It currently runs **644 checks** and the pipeline
+`scripts/p4_05_verify.py`. It currently runs **649 checks** and the pipeline
 fails if any disagrees.
 
 The paper's tables are checked separately, by
 `scripts/p4_11_reconcile_paper.py`, which parses every numbered table out of
 `reports/phase4/PAPER.md` and compares each cell against the release table,
-processed table or committed summary it came from: **845 checks**, and a
+processed table or committed summary it came from: **848 checks**, and a
 non-zero exit if any cell disagrees. The tables are read from the document on
 every run rather than from a stored copy, which matters more than it sounds:
 an earlier form of this check read a snapshot taken during drafting, so the

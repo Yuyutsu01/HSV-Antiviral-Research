@@ -962,8 +962,9 @@ pyrophosphate analogue 0.875, nucleotide analogue 0.927, but
 **helicase–primase inhibitors 0.592 against a 0.57 floor**.
 
 This is mechanistically coherent rather than a curiosity: the feature is
-distance to a bound ligand, and where no ligand defines the site the feature
-measures nothing. It bounds the claim tightly, and it means the headline AP of
+distance to a bound ligand, and where no ligand binds the chain's own site the
+distance it returns is to one elsewhere in the structure, carrying no
+information about the site in question. It bounds the claim tightly, and it means the headline AP of
 0.916 should never be quoted as a property of HSV resistance prediction in
 general. The bound is set by UL52, where the site is demonstrably unresolved;
 for UL5 the claim is weaker, because the site is resolved and the group holds
@@ -1244,8 +1245,8 @@ mistake available with these results.
 What does predict phenotype is structural context, and only where the structure
 resolves a site. That is a narrower claim than "machine learning predicts HSV
 resistance", and it comes with a built-in test for where it applies: if no
-ligand defines the active site, the feature measures nothing and the model
-should not be used. Primase is exactly that case, and helicase and primase are
+ligand binds the chain's own active site, the distance the feature returns is to
+one elsewhere in the structure and the model should not be used. Primase is exactly that case, and helicase and primase are
 together the genes where new drugs are arriving — so the feature that carries
 the result is the one least able to speak to the targets that matter next.
 

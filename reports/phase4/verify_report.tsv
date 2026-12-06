@@ -642,4 +642,9 @@ MANUSCRIPT 5.2 no longer says frequency is below its floor	False	False	pass
 MANUSCRIPT 5.2 matches its own lift column	True	True	pass
 MANUSCRIPT 8 no longer says it either	False	False	pass
 MANUSCRIPT 8 gives both schemes	True	True	pass
-guide states this gate's size	644	644	pass
+MANUSCRIPT free of the old primase phrase	False	False	pass
+MANUSCRIPT says what the distance is to instead	True	True	pass
+guide free of the old primase phrase	False	False	pass
+guide says what the distance is to instead	True	True	pass
+MANUSCRIPT fixed both of its copies	2	2	pass
+guide states this gate's size	649	649	pass
