@@ -2032,6 +2032,35 @@ chk('reference 53 no longer stops at the first clause',
     'in the viral thymidine kinase gene. Japanese Journal of' in PAPERTEXT,
     False)
 
+# The reference list: one serial, one name, and one cited object per entry.
+# Four entries cite the Journal of Infectious Diseases and one of them dropped
+# the article, which is how doi_years.json records the 1998 Crossref title.
+_jid=['10.1093/infdis/jix042','10.1086/315696','10.1086/606028',
+      '10.1086/515626']
+_rl=PAPERRAW[PAPERRAW.index('## References'):]
+_lines=[l for l in _rl.split('\n') if re.match(r'^\d+\. ',l)]
+chk('entries in the reference list',len(_lines),53)
+for _d in _jid:
+    _e=[l for l in _lines if 'doi:'+_d in l]
+    chk('one entry carries %s'%_d,len(_e),1)
+    chk('and it names the serial in full',
+        'The Journal of Infectious Diseases.' in _e[0],True)
+# Anchored on the serial field, which starts after the title's full stop, so
+# that reference 53's Japanese Journal of Infectious Diseases is not caught.
+chk('no entry drops the article from that serial',
+    len([l for l in _lines
+         if re.search(r'\. Journal of Infectious Diseases\.',l)]),0)
+chk('and the Japanese serial is a different one, still present',
+    len([l for l in _lines
+         if '. Japanese Journal of Infectious Diseases.' in l]),1)
+# Reference 18 is the proceedings version, and MANUSCRIPT had cited the
+# preprint instead, so the two documents pointed at different objects.
+_r18=[l for l in _lines if l.startswith('18. ')]
+chk('reference 18 is Meier et al.',bool(_r18) and 'Meier J' in _r18[0],True)
+chk('and cites the proceedings volume and pages',
+    'Advances in Neural Information Processing Systems. 2021;34:29287\u2013'
+    '29303' in _r18[0],True)
+
 print('PASS %d   FAIL %d'%(len(OK),len(FAIL)))
 print()
 for tag,got,exp in FAIL: print('  FAIL  %-34s paper=%-12s source=%s'%(tag,got,exp))

@@ -1372,6 +1372,23 @@ def main():
         check(f"release summary byte count, {name}", node["bytes"],
               (ROOT / name).stat().st_size)
 
+    # MANUSCRIPT cited Meier et al. as a bare volume with the preprint DOI
+    # while PAPER cited the proceedings pages, so the two disagreed on what
+    # was being cited. The pages are read out of PAPER rather than restated.
+    paper18 = [l for l in (REP / "phase4" / "PAPER.md").read_text(
+        encoding="utf-8").split("\n") if l.startswith("18. Meier J")]
+    check("PAPER has one Meier entry", len(paper18), 1)
+    m18 = re.search(r"Processing Systems\. 2021;(\d+):(\d+)\u2013(\d+)",
+                    paper18[0] if paper18 else "")
+    check("and it carries a volume and page range", bool(m18), True)
+    if m18:
+        vol, lo, hi = m18.group(1), m18.group(2), m18.group(3)
+        check("MANUSCRIPT cites the same volume and pages",
+              "Processing Systems* %s:%s\u2013%s." % (vol, lo, hi) in msflat,
+              True)
+        check("MANUSCRIPT no longer cites a bare volume",
+              "Processing Systems* %s. Preprint:" % vol in msflat, False)
+
     # The guide quotes the size of this gate, so the gate checks the quote.
     # The count includes this check, which is the fixed point to write down.
     m = re.search(r"runs \*\*(\d+) checks\*\*", guide)

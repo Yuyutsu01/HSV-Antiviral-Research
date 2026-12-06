@@ -664,4 +664,8 @@ release summary row count, data/release/master_variant_table.tsv	1263	1263	pass
 release summary byte count, data/release/master_variant_table.tsv	194271	194271	pass
 release summary row count, data/release/reclassification_table.tsv	644	644	pass
 release summary byte count, data/release/reclassification_table.tsv	90953	90953	pass
-guide states this gate's size	666	666	pass
+PAPER has one Meier entry	1	1	pass
+and it carries a volume and page range	True	True	pass
+MANUSCRIPT cites the same volume and pages	True	True	pass
+MANUSCRIPT no longer cites a bare volume	False	False	pass
+guide states this gate's size	670	670	pass

@@ -2317,7 +2317,7 @@ work.
 
 48. Schalkwijk HH, Shewakramani NR, Das K, Andrei G, Snoeck R. Combination of ganciclovir and trifluridine prevents drug-resistance emergence in HSV-1. Antimicrobial Agents and Chemotherapy. 2024;68(5):e00110-24. doi:10.1128/aac.00110-24. PMID: 38619252.
 
-49. Gaudreau A, Hill E, Balfour HH, Erice A, Boivin G. Phenotypic and genotypic characterization of acyclovir-resistant herpes simplex viruses from immunocompromised patients. Journal of Infectious Diseases. 1998;178(2):297–303. doi:10.1086/515626. PMID: 9697707.
+49. Gaudreau A, Hill E, Balfour HH, Erice A, Boivin G. Phenotypic and genotypic characterization of acyclovir-resistant herpes simplex viruses from immunocompromised patients. The Journal of Infectious Diseases. 1998;178(2):297–303. doi:10.1086/515626. PMID: 9697707.
 
 50. Bestman-Smith J, Schmit I, Papadopoulou B, Boivin G. Highly reliable heterologous system for evaluating resistance of clinical herpes simplex virus isolates to nucleoside analogues. Journal of Virology. 2001;75(7):3105–3110. doi:10.1128/JVI.75.7.3105-3110.2001. PMID: 11238837.
 

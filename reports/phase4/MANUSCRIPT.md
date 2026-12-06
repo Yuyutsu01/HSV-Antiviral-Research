@@ -1586,7 +1586,7 @@ doi:10.1016/0005-2795(75)90109-9
 
 Meier J, Rao R, Verkuil R, Liu J, Sercu T, Rives A (2021) Language models enable
 zero-shot prediction of the effects of mutations on protein function. *Advances
-in Neural Information Processing Systems* 34. Preprint:
+in Neural Information Processing Systems* 34:29287–29303. Preprint:
 doi:10.1101/2021.07.09.450648
 
 Morfin F, et al. (2000) Genetic characterization of thymidine kinase from acyclovir-resistant and -susceptible herpes simplex virus type 1 isolated from bone marrow transplant recipients. *J Infect Dis* 182(1):290–3. doi:10.1086/315696

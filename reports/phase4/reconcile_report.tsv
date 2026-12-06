@@ -820,6 +820,19 @@ table	reference 53 has one recorded title	1	1	pass
 table	and it does not end at the kinase gene	True	True	pass
 table	the paper carries its second clause	True	True	pass
 table	reference 53 no longer stops at the first clause	False	False	pass
+table	entries in the reference list	53	53	pass
+table	one entry carries 10.1093/infdis/jix042	1	1	pass
+table	and it names the serial in full	True	True	pass
+table	one entry carries 10.1086/315696	1	1	pass
+table	and it names the serial in full	True	True	pass
+table	one entry carries 10.1086/606028	1	1	pass
+table	and it names the serial in full	True	True	pass
+table	one entry carries 10.1086/515626	1	1	pass
+table	and it names the serial in full	True	True	pass
+table	no entry drops the article from that serial	0	0	pass
+table	and the Japanese serial is a different one, still present	1	1	pass
+table	reference 18 is Meier et al.	True	True	pass
+table	and cites the proceedings volume and pages	True	True	pass
 cell	T2 United States HSV1	128.0	128	pass
 cell	T2 United States HSV2	222.0	222	pass
 cell	T2 United States total	350.0	350	pass
